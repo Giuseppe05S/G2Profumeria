@@ -1,5 +1,10 @@
 <html>
+<head>
+    <title>Profumeria G2 - Home</title>
+</head>
 <body>
-<h2>Hello World!</h2>
+    <%@ include file="include/header.jsp" %>
+
+    <%@ include file="include/footer.jsp" %>
 </body>
 </html>

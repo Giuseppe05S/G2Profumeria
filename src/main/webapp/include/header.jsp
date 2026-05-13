@@ -1,0 +1,70 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: Giuseppe
+  Date: 11/05/2026
+  Time: 21:52
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profumeria G2 - Home</title>
+    <link rel="stylesheet" href="css/home-theme.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+    </symbol>
+
+    <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+    </symbol>
+
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+    </symbol>
+</svg>
+
+<main id="page">
+    <header>
+        <div class="top-header">
+            <div class="header_logo" id="header_logo">
+                <a href="index.html" title="Profumeria G2">
+                    <div class="logo">
+                        <img class="logo_profumeria" src="images/header/logo_profumeria.png" alt="Logo Profumeria">
+                    </div>
+                    <span>Profumeria artistica dal 1978</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="nav-links" id="nav-links">
+                <ul class="category">
+                    <li class="links"><a href="#">Novità</a></li>
+                    <li class="links"><a href="#">Best Seller</a></li>
+                    <li class="links"><a href="#">Profumi</a></li>
+                    <li class="links"><a href="#">Linea Corpo</a></li>
+                    <li class="links"><a href="#">Cofanetti</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#" aria-label="Wishlist">
+                    <svg class="navbar-icon"><use href="#icon-heart"></use></svg>
+                </a>
+                <a href="${pageContext.request.contextPath}/login" aria-label="Profilo">
+                    <svg class="navbar-icon"><use href="#icon-user"></use></svg>
+                </a>
+                <a href="#" aria-label="Carrello">
+                    <svg class="navbar-icon"><use href="#icon-cart"></use></svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+</main>
+</body>
+</html>
