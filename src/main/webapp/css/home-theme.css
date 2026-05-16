@@ -28,6 +28,9 @@ body {
     font-family: var(--font-body);
     background-color: #fff;
     color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* min-height permette lo scorrimento se la pagina è lunga */
 }
 
 /* =========================================
@@ -149,6 +152,176 @@ nav.navbar::before {
 
 .nav-actions a:hover {
     color: var(--accent-gold);
+}
+footer {
+    background-color: #333; /* Grigio scuro */
+    color: white;           /* Testo bianco */
+    text-align: center;     /* Centra il copyright */
+    padding: 20px 0;        /* Spazio sopra e sotto il testo */
+    width: 100%;
+    margin-top: auto;       /* Aiuta a spingerlo in fondo se usi flexbox nel body */
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/*LOGIN*/
+.container-login{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;     /* Centra verticalmente */
+    min-height: 100vh;       /* Occupa tutta l'altezza dello schermo */
+    margin: 0;
+    padding-top: 40px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+.login {
+    background-color: #f4f4f4; /* Nuovo colore di sfondo del contenitore (grigio chiarissimo) */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombra leggermente più marcata */
+    width: 300px;
+}
+
+/* 3. Stile extra per rendere più carini i campi di input (Opzionale ma consigliato) */
+/*.login input[type="email"],
+.login input[type="password"] */ .login input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px; /* Bordi arrotondati anche per i campi di testo */
+    box-sizing: border-box;
+}
+
+/* 4. Stile per il bottone di accesso */
+.login input[type="submit"] {
+    width: 100%;
+    background-color: #b8926a;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.login input[type="submit"]:hover {
+    background-color: #b38842; /* Blu più scuro quando ci passi sopra col mouse */
+}
+
+.login a {
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #b8926a;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+.login a:hover{
+    color: #b38842;
+}
+.login h1{
+    text-align: center;
+    color: #b8926a;
+    padding-bottom: 10px;
+}
+.login label{
+    color: #b8926a;
+}
+
+/* =========================================
+    Pagina di Registrazione
+   ========================================= */
+/* Allarghiamo il contenitore solo per la registrazione */
+.register-box {
+    width: 500px;
+    max-width: 95vw; /* Si rimpicciolisce sui telefoni */
+}
+
+/* Creiamo la griglia */
+.register-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Due colonne di uguale larghezza */
+    gap: 15px; /* Spazio tra i campi */
+    margin-top: 20px;
+}
+
+/* Stile per raggruppare etichetta e input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Classe magica: fa occupare all'elemento entrambe le colonne */
+.full-width {
+    grid-column: span 2;
+}
+
+/* Aggiustiamo gli input per la griglia */
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"],
+.register-form input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 0; /*Inserito perché la griglia + il margine presente per il login aumentava di tanto lo spazio*/
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Stile speciale per il bottone di registrazione */
+.register-form input[type="submit"] {
+    background-color: #b8926a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.register-form input[type="submit"]:hover {
+    background-color: #9a7854;
+}
+
+.messaggio-errore:not(:empty) {
+    background-color: #fff5f5;
+    color: #c94c4c;
+    border: none;
+    border-left: 4px solid #c94c4c;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-align: left; /* Allineato a sinistra è più elegante del centrato */
+
+    /* Usiamo Flexbox per affiancare automaticamente un'icona al testo */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    /* Un'ombra leggerissima per staccarlo dallo sfondo */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* MAGIA CSS: Aggiungiamo un'icona in automatico senza toccare l'HTML! */
+.messaggio-errore:not(:empty)::before {
+    /*content: '⚠️'; /* Puoi cambiare l'emoji con ❗️ o un'altra a tua scelta */
+    font-size: 1.1rem;
 }
 
 /* =========================================

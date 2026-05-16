@@ -15,6 +15,17 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // TODO: Elabora la richiesta
+        String password=request.getParameter("password");
+        String email=request.getParameter("email");
+        //Controlli con il db
+        /*
+        * Se corretto
+        * HTTPSession session=request.getSession()
+        * session.setAttribute("utenteLoggato", true);
+        * (Nella realtà, qui metterai l'oggetto con nome, cognome, ecc.)
+        * Rimanda poi alla home page
+        * response.sendRedirect(request.getContextPath() + "/");
+        *
+        * */
     }
 }
