@@ -1,9 +1,23 @@
+/* =========================================
+   INDICE DEL FOGLIO DI STILE "G2 PROFUMERIA"
+
+   0. IMPORTAZIONI FONT
+   1. RESET GLOBALE E VARIABILI
+   2. COMPONENTI GLOBALI (Header, NavBar, Footer)
+   3. PAGINE DI AUTENTICAZIONE (Login, Registrazione)
+   4. HOME PAGE (Banner, Filosofia, Prodotti in Evidenza)
+   5. RESPONSIVE (Media Queries per tutti gli schermi)
+   ========================================= */
+
+/* =========================================
+   0. IMPORTAZIONI FONT
+   ========================================= */
 @import url('https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900');
 @import url('https://fonts.googleapis.com/css?family=Philosopher:400,400i,700,700i');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap');
 
 /* =========================================
-   1. RESET GLOBALE
+   1. RESET GLOBALE E VARIABILI
    ========================================= */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -30,12 +44,14 @@ body {
     color: var(--text-dark);
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* min-height permette lo scorrimento se la pagina è lunga */
+    min-height: 100vh;
 }
 
 /* =========================================
-   2. TOP HEADER (Logo e Slogan)
+   2. COMPONENTI GLOBALI (Header, NavBar, Footer)
    ========================================= */
+
+/* --- Top Header (Logo) --- */
 .top-header {
     background: #fff;
     display: flex;
@@ -45,7 +61,7 @@ body {
     width: 100%;
 }
 
-.header_logo{
+.header_logo {
     padding-left: 0.6rem;
 }
 
@@ -53,7 +69,7 @@ body {
     text-decoration: none;
     display: flex;
     flex-direction: column;
-    align-items: center; /* Centra logo e testo */
+    align-items: center;
 }
 
 .logo .logo_profumeria {
@@ -72,9 +88,7 @@ body {
     align-self: flex-end;
 }
 
-/* =========================================
-   3. NAVBAR (Layout con centratura perfetta)
-   ========================================= */
+/* --- NavBar --- */
 nav.navbar {
     position: sticky;
     top: 0;
@@ -86,21 +100,19 @@ nav.navbar {
     padding: 0 5%;
     display: flex;
     align-items: center;
-    flex-wrap: wrap; /* Permette l'andata a capo */
+    flex-wrap: wrap;
     justify-content: space-between;
     z-index: 1000;
 }
 
-/* Trucco dello pseudo-elemento per bilanciare le icone a destra e centrare i link */
 nav.navbar::before {
     content: "";
-    flex: 1; /* Prende spazio a sinistra */
+    flex: 1;
     display: block;
 }
 
-/* Menu Centrale */
 .nav-links {
-    flex: 0 1 auto; /* Non cresce forzatamente, sta al centro */
+    flex: 0 1 auto;
     display: flex;
     justify-content: center;
 }
@@ -128,11 +140,10 @@ nav.navbar::before {
     border-bottom: 2px solid var(--accent-gold);
 }
 
-/* Azioni a Destra */
 .nav-actions {
-    flex: 1; /* Prende spazio a destra per bilanciare il ::before */
+    flex: 1;
     display: flex;
-    justify-content: flex-end; /* Spinge le icone all'estrema destra */
+    justify-content: flex-end;
     gap: 1.5rem;
 }
 
@@ -153,13 +164,15 @@ nav.navbar::before {
 .nav-actions a:hover {
     color: var(--accent-gold);
 }
+
+/* --- Footer --- */
 footer {
-    background-color: #333; /* Grigio scuro */
-    color: white;           /* Testo bianco */
-    text-align: center;     /* Centra il copyright */
-    padding: 20px 0;        /* Spazio sopra e sotto il testo */
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
     width: 100%;
-    margin-top: auto;       /* Aiuta a spingerlo in fondo se usi flexbox nel body */
+    margin-top: auto;
 }
 
 footer p {
@@ -167,40 +180,67 @@ footer p {
     font-size: 0.9em;
 }
 
-/*LOGIN*/
-.container-login{
+
+/* =========================================
+   3. PAGINE DI AUTENTICAZIONE (Login, Register)
+   ========================================= */
+
+/* --- Base Form e Contenitori --- */
+.container-login {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    align-items: center;     /* Centra verticalmente */
-    min-height: 100vh;       /* Occupa tutta l'altezza dello schermo */
+    align-items: center;
+    min-height: 100vh;
     margin: 0;
     padding-top: 40px;
     background-color: #ffffff;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
+
 .login {
-    background-color: #f4f4f4; /* Nuovo colore di sfondo del contenitore (grigio chiarissimo) */
+    background-color: #f4f4f4;
     padding: 40px;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombra leggermente più marcata */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     width: 300px;
 }
 
-/* 3. Stile extra per rendere più carini i campi di input (Opzionale ma consigliato) */
-/*.login input[type="email"],
-.login input[type="password"] */ .login input{
+.login h1 {
+    text-align: center;
+    color: #b8926a;
+    padding-bottom: 10px;
+}
+
+.login label {
+    color: #b8926a;
+}
+
+.login input {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
     margin-bottom: 15px;
     border: 1px solid #ccc;
-    border-radius: 5px; /* Bordi arrotondati anche per i campi di testo */
+    border-radius: 5px;
     box-sizing: border-box;
 }
 
-/* 4. Stile per il bottone di accesso */
+.login a {
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #b8926a;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.login a:hover {
+    color: #b38842;
+}
+
+/* --- Bottone Accesso --- */
 .login input[type="submit"] {
     width: 100%;
     background-color: #b8926a;
@@ -214,82 +254,42 @@ footer p {
 }
 
 .login input[type="submit"]:hover {
-    background-color: #b38842; /* Blu più scuro quando ci passi sopra col mouse */
+    background-color: #b38842;
 }
 
-.login a {
-    display: block;
-    text-align: center;
-    margin-bottom: 15px;
-    color: #b8926a;
-    text-decoration: none;
-    font-size: 0.9em;
-}
-.login a:hover{
-    color: #b38842;
-}
-.login h1{
-    text-align: center;
-    color: #b8926a;
-    padding-bottom: 10px;
-}
-.login label{
-    color: #b8926a;
-}
-
-/* =========================================
-    Pagina di Registrazione
-   ========================================= */
-/* Allarghiamo il contenitore solo per la registrazione */
+/* --- Varianti per Registrazione --- */
 .register-box {
     width: 500px;
-    max-width: 95vw; /* Si rimpicciolisce sui telefoni */
+    max-width: 95vw;
 }
 
-/* Creiamo la griglia */
 .register-form {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Due colonne di uguale larghezza */
-    gap: 15px; /* Spazio tra i campi */
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
     margin-top: 20px;
 }
 
-/* Stile per raggruppare etichetta e input */
 .form-group {
     display: flex;
     flex-direction: column;
 }
 
-/* Classe magica: fa occupare all'elemento entrambe le colonne */
 .full-width {
     grid-column: span 2;
 }
 
-/* Aggiustiamo gli input per la griglia */
+/* Annulliamo il margine basso ereditato dal login per usare il gap della griglia */
 .register-form input[type="text"],
 .register-form input[type="email"],
 .register-form input[type="password"],
 .register-form input[type="tel"] {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 0; /*Inserito perché la griglia + il margine presente per il login aumentava di tanto lo spazio*/
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box;
+    margin-bottom: 0;
 }
 
-/* Stile speciale per il bottone di registrazione */
 .register-form input[type="submit"] {
-    background-color: #b8926a;
-    color: white;
     padding: 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
     font-size: 1.1rem;
-    margin-top: 10px;
     transition: background-color 0.3s;
 }
 
@@ -297,6 +297,7 @@ footer p {
     background-color: #9a7854;
 }
 
+/* --- Messaggi di Errore --- */
 .messaggio-errore:not(:empty) {
     background-color: #fff5f5;
     color: #c94c4c;
@@ -307,57 +308,232 @@ footer p {
     margin-bottom: 20px;
     font-weight: 500;
     font-size: 0.9rem;
-    text-align: left; /* Allineato a sinistra è più elegante del centrato */
-
-    /* Usiamo Flexbox per affiancare automaticamente un'icona al testo */
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 10px;
-
-    /* Un'ombra leggerissima per staccarlo dallo sfondo */
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
-/* MAGIA CSS: Aggiungiamo un'icona in automatico senza toccare l'HTML! */
 .messaggio-errore:not(:empty)::before {
-    /*content: '⚠️'; /* Puoi cambiare l'emoji con ❗️ o un'altra a tua scelta */
     font-size: 1.1rem;
+    /* content: '⚠️'; (Decommenta per aggiungere l'icona) */
 }
+
 
 /* =========================================
-   4. RESPONSIVE
+   4. HOME PAGE
    ========================================= */
-@media (max-width: 992px) {
-    nav.navbar::before { display: none; } /* Togliamo il trucco per semplificare il wrap */
 
-    nav.navbar {
-        justify-content: center;
-        padding: 10px;
-    }
-
-    .nav-links {
-        width: 100%;
-        order: 1; /* I link vanno sotto */
-        margin-top: 10px;
-    }
-
-    .nav-actions {
-        width: 100%;
-        order: 2; /* Le icone vanno sopra */
-        justify-content: center;
-        margin-bottom: 5px;
-    }
+/* --- Banner Principale --- */
+.hero-banner {
+    width: 100%;
+    height: 60vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/banner-home.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
 }
 
-@media (max-width: 600px) {
-    .nav-links .category {
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+.banner-content h2 {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
 
-    .nav-links .links a {
-        font-size: 0.8rem;
-        padding: 5px;
-    }
+.btn-scopri {
+    display: inline-block;
+    padding: 12px 35px;
+    background-color: var(--accent-gold);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Philosopher", sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+.btn-scopri:hover {
+    background-color: #9a7854;
+    transform: translateY(-3px);
+}
+
+/* --- Descrizione Sito (Filosofia) --- */
+.site-description {
+    padding: 80px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.description-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.trattino-divisorio {
+    width: 60px;
+    height: 2px;
+    background-color: var(--accent-gold);
+    margin: 0 auto 30px auto;
+}
+
+.site-description p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* --- Prodotti in Evidenza (Vetrina) --- */
+.featured-products {
+    padding: 60px 5%;
+    background-color: #fcfcfc;
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* Card Prodotto */
+.product-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none; /* Rimuove la sottolineatura brutta dei link */
+    color: inherit;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Immagini Card */
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-bottom: 15px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.img-hover { opacity: 0; }
+.img-base { opacity: 1; }
+.product-card:hover .img-hover { opacity: 1; }
+.product-card:hover .img-base { opacity: 0; }
+
+/* Testi Card */
+.product-card h3 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.product-card .brand {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.product-card .format {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.price-container {
+    margin-bottom: 15px;
+    margin-top: auto;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--accent-gold);
+}
+
+/* Bottone Card */
+.btn-cart {
+    width: 100%;
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cart:hover {
+    background-color: var(--accent-gold);
+}
+
+
+/* =========================================
+   5. RESPONSIVE (Media Queries Globali)
+   ========================================= */
+
+/* Tablet e Schermi Medi */
+@media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+    nav.navbar::before { display: none; }
+    nav.navbar { justify-content: center; padding: 10px; }
+    .nav-links { width: 100%; order: 1; margin-top: 10px; }
+    .nav-actions { width: 100%; order: 2; justify-content: center; margin-bottom: 5px; }
+}
+
+@media (max-width: 768px) {
+    .banner-content h2 { font-size: 2.2rem; padding: 0 15px; }
+    .site-description { padding: 50px 15px; }
+    .section-title { font-size: 2rem; }
+    .site-description p { font-size: 1rem; line-height: 1.6; }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .nav-links .category { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .nav-links .links a { font-size: 0.8rem; padding: 5px; }
+    .products-grid { grid-template-columns: repeat(1, 1fr); }
 }

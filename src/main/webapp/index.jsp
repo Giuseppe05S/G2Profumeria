@@ -11,12 +11,43 @@
 </head>
 <body>
 
-<!-- Aggiunto lo slash iniziale ai percorsi -->
-<jsp:include page="/include/header.jsp" />
 
-<!-- In futuro, lo spazio tra header e footer sarà riempito dal contenuto della Home (es. lista profumi) -->
+    <jsp:include page="/include/header.jsp" />
+    <main class="home-content">
+        <section class="hero-banner">
+            <div class="banner-content">
+                <h2>Scopri l'essenza dell'esclusività</h2>
+                <a href="#prodotti" class="btn-scopri">Esplora le Fragranze</a>
+            </div>
+        </section>
+        <section class="site-description">
+            <div class="description-container">
+                <h2 class="section-title">La nostra filosofia</h2>
+                <div class="trattino-divisorio"></div>
+                <p>
+                    Dal 1978, Profumeria G2 seleziona con passione le fragranze più esclusive e ricercate del panorama internazionale.
+                    Non un semplice negozio, ma una vera e propria galleria olfattiva dove ogni profumo racconta una storia, evoca un ricordo
+                    e svela la personalità di chi lo indossa. Lasciati guidare in un viaggio sensoriale unico alla scoperta della vera Arte Profumiera.
+                </p>
+            </div>
+        </section>
+        <section id="prodotti" class="featured-products">
+            <h2 class="section-title">Prodotti in Evidenza</h2>
+            <div class="trattino-divisorio"></div>
 
-<jsp:include page="/include/footer.jsp" />
+            <div class="products-grid">
+                <jsp:include page="/include/card_prodotto.jsp" />
+                <jsp:include page="/include/card_prodotto.jsp" />
+                <jsp:include page="/include/card_prodotto.jsp" />
+                <jsp:include page="/include/card_prodotto.jsp" />
+                <jsp:include page="/include/card_prodotto.jsp" />
+            </div>
+        </section>
+    </main>
+
+
+
+    <jsp:include page="/include/footer.jsp" />
 
 </body>
 </html>
