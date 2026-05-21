@@ -60,6 +60,7 @@ body {
     align-items: center;
     padding: 1rem 0;
     width: 100%;
+    position: relative; /* Base fondamentale per centrare la barra di ricerca */
 }
 
 .header_logo {
@@ -87,6 +88,65 @@ body {
     margin-top: 5px;
     letter-spacing: 1px;
     align-self: flex-end;
+}
+
+/* --- Barra di Ricerca --- */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    height: 46px;
+    padding-left: 15px;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+
+    /* Posizionamento assoluto per centrarla al pixel */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.search-icon {
+    fill: #888;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: transparent;
+}
+
+.search-input::placeholder {
+    color: #aaa;
+}
+
+.search-btn {
+    background-color: var(--accent-gold);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    height: 36px;
+    padding: 0 20px;
+    margin-right: 5px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-btn:hover {
+    background-color: #9a7854;
 }
 
 /* --- NavBar --- */
@@ -641,16 +701,107 @@ footer p {
 }
 /* --- Stile Base del Bottone Carrello --- */
 .btn-cart {
+/* =========================================
+   6. TRUSTED BRANDS MARQUEE
+   ========================================= */
+
+.trusted-brands-section {
+    padding: 60px 20px 40px 20px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.trusted-brands-heading {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 3.5rem;
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+.brand-wrapper {
+    position: relative;
     width: 100%;
     padding: 10px;
     background-color: #333;
     color: #fff;
     border-radius: 4px;
+    max-width: 1024px;
+    margin: 0 auto;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Sfumature laterali per l'effetto dissolvenza */
+.brand-wrapper::before,
+.brand-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.brand-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+.brand-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+/* Il binario che scorre all'infinito */
+.brand-slider {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marqueeScroll 25s linear infinite;
+    will-change: transform;
+}
+
+.brand-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Ho aumentato la distanza orizzontale tra un logo e l'altro (da 40px a 70px) */
+    margin: 0 70px;
+    gap: 20px; /* Spazio tra il logo e la scritta sotto */
+}
+
+.brand-logo {
+    /* Loghi molto più grandi! Da 80px a 130px */
+    height: 130px;
+    width: auto;
+
+    /* Aumentato lo spazio massimo in larghezza per non tagliare loghi lunghi */
+    max-width: 300px;
+
+    object-fit: contain;
+    filter: grayscale(100%) opacity(0.6);
+    transform: translateZ(0);
+    transition: all 0.3s ease;
+}
+
+.brand-item:hover .brand-logo {
+    filter: grayscale(0%) opacity(1);
+}
+
+.brand-name {
+    font-size: 0.95rem; /* Ho ingrandito leggermente anche il nome per bilanciare */
+    font-family: var(--font-body);
+    color: #666;
+    font-weight: 600;
     text-transform: uppercase;
     font-size: 0.8rem;
     font-weight: bold;
     transition: background-color 0.3s ease;
     margin-top: 15px; /* Lo distanzia dal prezzo */
+    letter-spacing: 1px;
 }
 
 .btn-cart:hover {
@@ -927,4 +1078,19 @@ footer p {
     .register-form {grid-template-columns: 1fr;}
     /* Resetta il campo telefono per evitare sbavature sulla griglia a 1 colonna */
     .full-width {grid-column: span 1;}
+}
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .brand-wrapper::before,
+    .brand-wrapper::after { width: 40px; }
+    .brand-item { margin: 0 30px; }
+
+    /* Loghi belli grandi anche da smartphone */
+    .brand-logo { height: 90px; }
 }
