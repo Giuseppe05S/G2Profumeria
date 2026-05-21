@@ -5,9 +5,14 @@
    1. RESET GLOBALE E VARIABILI
    2. COMPONENTI GLOBALI (Header, NavBar, Footer)
    3. PAGINE DI AUTENTICAZIONE (Login, Registrazione)
-   4. HOME PAGE (Banner, Filosofia, Prodotti in Evidenza)
+   4. HOME PAGE E BRAND SLIDER
+   5. CARD PRODOTTO (Condivise tra Home e Catalogo)
    6. PAGINA CATALOGO
-   5. RESPONSIVE (Media Queries per tutti gli schermi)
+   7. PAGINA SINGOLO PRODOTTO (Ripristinata)
+   8. MINI CARRELLO (Side Cart)
+   9. PAGINA SINGOLO PRODOTTO
+   10. RESPONSIVE (Media Queries Globali)
+
    ========================================= */
 
 /* =========================================
@@ -15,7 +20,7 @@
    ========================================= */
 @import url('https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900');
 @import url('https://fonts.googleapis.com/css?family=Philosopher:400,400i,700,700i');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;700&display=swap');
 
 /* =========================================
    1. RESET GLOBALE E VARIABILI
@@ -52,7 +57,7 @@ body {
    2. COMPONENTI GLOBALI (Header, NavBar, Footer)
    ========================================= */
 
-/* --- Top Header (Logo e Contenitore) --- */
+/* --- Top Header --- */
 .top-header {
     background: #fff;
     display: flex;
@@ -60,7 +65,7 @@ body {
     align-items: center;
     padding: 1rem 0;
     width: 100%;
-    position: relative; /* Base fondamentale per centrare la barra di ricerca */
+    position: relative;
 }
 
 .header_logo {
@@ -103,8 +108,6 @@ body {
     width: 100%;
     max-width: 600px;
     overflow: hidden;
-
-    /* Posizionamento assoluto per centrarla al pixel */
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -126,9 +129,7 @@ body {
     background: transparent;
 }
 
-.search-input::placeholder {
-    color: #aaa;
-}
+.search-input::placeholder { color: #aaa; }
 
 .search-btn {
     background-color: var(--accent-gold);
@@ -145,11 +146,9 @@ body {
     transition: background-color 0.3s ease;
 }
 
-.search-btn:hover {
-    background-color: #9a7854;
-}
+.search-btn:hover { background-color: #9a7854; }
 
-/* --- NavBar --- */
+/* --- NavBar (Versione Fluttuante/Classica) --- */
 nav.navbar {
     position: sticky;
     top: 0;
@@ -222,9 +221,7 @@ nav.navbar::before {
     fill: none;
 }
 
-.nav-actions a:hover {
-    color: var(--accent-gold);
-}
+.nav-actions a:hover { color: var(--accent-gold); }
 
 /* --- Footer --- */
 footer {
@@ -236,16 +233,12 @@ footer {
     margin-top: auto;
 }
 
-footer p {
-    margin: 0;
-    font-size: 0.9em;
-}
+footer p { margin: 0; font-size: 0.9em; }
 
 
 /* =========================================
-   3. PAGINE DI AUTENTICAZIONE (Login, Register)
+   3. PAGINE DI AUTENTICAZIONE
    ========================================= */
-
 .container-login {
     display: flex;
     flex-direction: column;
@@ -256,38 +249,34 @@ footer p {
     padding-bottom: 60px;
 }
 
-/* Il Box del Login */
 .login {
-    background-color: #fff; /* Box bianco immacolato */
+    background-color: #fff;
     padding: 40px 50px;
-    border-radius: 8px; /* Arrotondamento elegante come le card */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Ombra molto più morbida ed espansa */
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     width: 100%;
-    max-width: 420px; /* Leggermente più largo per dare respiro */
+    max-width: 420px;
 }
 
-/* Titolo "Accedi" */
 .login h1 {
     text-align: center;
-    color: var(--text-dark); /* Scuro ed elegante */
-    font-family: var(--font-title); /* Il font dei profumi! */
+    color: var(--text-dark);
+    font-family: var(--font-title);
     font-size: 2.2rem;
     margin-bottom: 30px;
-    font-weight: 400; /* Togliamo il grassetto pesante */
+    font-weight: 400;
 }
 
-/* Etichette dei campi */
 .login label {
-    color: #555; /* Grigio scuro, molto più leggibile */
+    color: #555;
     font-size: 0.85rem;
     font-weight: 600;
     margin-bottom: 8px;
-    display: block; /* Manda a capo l'input in modo ordinato */
+    display: block;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-/* Campi di testo */
 .login input[type="text"],
 .login input[type="email"],
 .login input[type="password"],
@@ -304,17 +293,11 @@ footer p {
     outline: none;
 }
 
-/* Effetto focus (quando clicchi per scrivere) */
-/* Effetto focus (quando clicchi per scrivere) */
-.login input[type="text"]:focus,
-.login input[type="email"]:focus,
-.login input[type="password"]:focus,
-.login input[type="tel"]:focus {
+.login input:focus {
     border-color: var(--accent-gold);
     box-shadow: 0 0 5px rgba(184, 146, 106, 0.2);
 }
 
-/* Link "Clicca qui per registrarti" */
 .login a {
     display: inline-block;
     text-align: center;
@@ -326,11 +309,8 @@ footer p {
     transition: color 0.3s ease;
 }
 
-.login a:hover {
-    color: var(--accent-gold);
-}
+.login a:hover { color: var(--accent-gold); }
 
-/* Bottone di Invio */
 .login input[type="submit"] {
     width: 100%;
     background-color: var(--accent-gold);
@@ -349,80 +329,44 @@ footer p {
 
 .login input[type="submit"]:hover {
     background-color: #9a7854;
-    transform: translateY(-2px); /* Si alza leggermente quando passi il mouse */
+    transform: translateY(-2px);
 }
 
-/* --- REGISTRAZIONE (Eredita lo stile, ma si allarga) --- */
-.register-box {
-    max-width: 600px; /* Più largo perché ha i campi affiancati */
-}
+/* --- Registrazione --- */
+.register-box { max-width: 600px; }
+.register-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.form-group { display: flex; flex-direction: column; }
+.full-width { grid-column: span 2; }
 
-.register-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px; /* Spazio solo tra le colonne, i margini verticali li gestisce l'input */
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.full-width {
-    grid-column: span 2;
-}
-
+/* --- Errori --- */
 .messaggio-errore {
-    background-color: #fdf3f3; /* Uno sfondo rosso/rosato molto più tenue e pulito */
-    color: #b73e3e; /* Un rosso scuro ed elegante per il testo */
-    border: 1px solid #fad2d2; /* Un bordino delicato al posto della barra spessa */
+    background-color: #fdf3f3;
+    color: #b73e3e;
+    border: 1px solid #fad2d2;
     border-radius: 4px;
     padding: 12px 15px;
     margin-bottom: 25px;
     font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 500;
-
-    /* Layout per affiancare icona e testo */
     display: flex;
     align-items: center;
     gap: 12px;
-
-    /* Animazione di comparsa morbida */
     animation: fadeInError 0.3s ease-out forwards;
 }
 
-/* Stile dell'iconcina SVG */
-.messaggio-errore svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    stroke: #b73e3e;
-}
+.messaggio-errore svg { width: 20px; height: 20px; flex-shrink: 0; stroke: #b73e3e; }
+.messaggio-errore:empty { display: none; }
 
-/* Nasconde il blocco se è vuoto (utile per quando inserirai il codice Java) */
-.messaggio-errore:empty {
-    display: none;
-}
-
-/* L'animazione per farlo apparire delicatamente dall'alto */
 @keyframes fadeInError {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 
 /* =========================================
-   4. HOME PAGE
+   4. HOME PAGE E BRAND SLIDER
    ========================================= */
-
-/* --- Banner Principale --- */
 .hero-banner {
     width: 100%;
     height: 60vh;
@@ -436,12 +380,7 @@ footer p {
     color: #fff;
 }
 
-.banner-content h2 {
-    font-family: var(--font-title);
-    font-size: 3.5rem;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-}
+.banner-content h2 { font-family: var(--font-title); font-size: 3.5rem; margin-bottom: 25px; letter-spacing: 1px; }
 
 .btn-scopri {
     display: inline-block;
@@ -457,59 +396,52 @@ footer p {
     transition: var(--transition-smooth);
 }
 
-.btn-scopri:hover {
-    background-color: #9a7854;
-    transform: translateY(-3px);
-}
+.btn-scopri:hover { background-color: #9a7854; transform: translateY(-3px); }
 
-/* --- Descrizione Sito (Filosofia) --- */
-.site-description {
-    padding: 80px 20px;
-    background-color: #ffffff;
-    text-align: center;
-}
+.site-description { padding: 80px 20px; background-color: #ffffff; text-align: center; }
+.description-container { max-width: 800px; margin: 0 auto; }
+.section-title { font-family: var(--font-title); font-size: 2.5rem; color: var(--text-dark); margin-bottom: 20px; font-weight: 400; }
+.trattino-divisorio { width: 100px; height: 2px; background-color: var(--accent-gold); margin: 0 auto 30px auto; }
+.site-description p { font-size: 1.15rem; line-height: 1.8; color: #555; }
 
-.description-container {
-    max-width: 800px;
+.featured-products { padding: 60px 5%; background-color: #fcfcfc; text-align: center; }
+.products-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 40px; }
+
+/* --- Slider Brand --- */
+.trusted-brands-section { padding: 60px 20px 40px 20px; background-color: #fff; text-align: center; }
+.trusted-brands-heading { font-size: 1rem; color: #888; margin-bottom: 3.5rem; font-weight: 500; font-family: var(--font-body); }
+.brand-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1024px;
     margin: 0 auto;
+    overflow: hidden;
+    user-select: none;
+    background-color: transparent;
+    padding: 20px 0;
 }
 
-.section-title {
-    font-family: var(--font-title);
-    font-size: 2.5rem;
-    color: var(--text-dark);
-    margin-bottom: 20px;
-    font-weight: 400;
+.brand-wrapper::before, .brand-wrapper::after {
+    content: ""; position: absolute; top: 0; width: 80px; height: 100%; z-index: 10; pointer-events: none;
+}
+.brand-wrapper::before { left: 0; background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0)); }
+.brand-wrapper::after { right: 0; background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0)); }
+
+.brand-slider { display: flex; align-items: center; width: max-content; animation: marqueeScroll 25s linear infinite; will-change: transform; }
+.brand-item { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 70px; gap: 20px; }
+.brand-logo { height: 130px; width: auto; max-width: 300px; object-fit: contain; filter: grayscale(100%) opacity(0.6); transform: translateZ(0); transition: all 0.3s ease; }
+.brand-item:hover .brand-logo { filter: grayscale(0%) opacity(1); }
+.brand-name { font-size: 0.95rem; font-family: var(--font-body); color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
-.trattino-divisorio {
-    width: 100px;
-    height: 2px;
-    background-color: var(--accent-gold);
-    margin: 0 auto 30px auto;
-}
 
-.site-description p {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: #555;
-}
-
-/* --- Prodotti in Evidenza (Vetrina) --- */
-.featured-products {
-    padding: 60px 5%;
-    background-color: #fcfcfc;
-    text-align: center;
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 20px;
-    margin-top: 40px;
-}
-
-/* Card Prodotto (Interamente Cliccabile) */
+/* =========================================
+   5. CARD PRODOTTO (Condivise)
+   ========================================= */
 .product-card {
     background: #fff;
     padding: 20px;
@@ -524,507 +456,279 @@ footer p {
     color: inherit;
 }
 
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
 
-/* Immagini Card */
-.product-image {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    margin-bottom: 15px;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transition: opacity 0.5s ease-in-out;
-}
-
+.product-image { position: relative; width: 100%; height: 200px; margin-bottom: 15px; }
+.product-image img { width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease-in-out; }
 .img-hover { opacity: 0; }
 .img-base { opacity: 1; }
 .product-card:hover .img-hover { opacity: 1; }
 .product-card:hover .img-base { opacity: 0; }
 
-/* Testi Card */
-.product-card h3 {
-    font-family: var(--font-title);
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-    color: var(--text-dark);
-}
+.product-card h3 { font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 5px; color: var(--text-dark); }
+.product-card .brand { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.product-card .format { font-size: 0.85rem; color: #666; margin-bottom: 15px; }
+.price-container { margin-bottom: 5px; margin-top: auto; }
+.price { font-weight: bold; font-size: 1.1rem; color: var(--accent-gold); }
 
-.product-card .brand {
-    font-size: 0.8rem;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+.btn-cart {
+    width: 100%; padding: 10px; background-color: #333; color: #fff; border-radius: 4px;
+    text-transform: uppercase; font-size: 0.8rem; font-weight: bold; text-align: center;
+    transition: background-color 0.3s ease; margin-top: 15px; border: none; cursor: pointer;
 }
+.btn-cart:hover { background-color: var(--accent-gold); }
 
-.product-card .format {
-    font-size: 0.85rem;
-    color: #666;
-    margin-bottom: 15px;
-}
+/* Visibilità bottone */
+.featured-products .btn-cart { display: none; }
+.catalog-grid .btn-cart { display: block; }
 
-.price-container {
-    margin-bottom: 5px;
-    margin-top: auto;
-}
-
-.price {
-    font-weight: bold;
-    font-size: 1.1rem;
-    color: var(--accent-gold);
-}
 
 /* =========================================
    6. PAGINA CATALOGO
    ========================================= */
+.catalog-container { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 40px 5%; align-items: start; }
 
-/* Il contenitore che divide Sidebar e Prodotti */
-.catalog-container {
-    display: grid;
-    /* La sidebar è larga fissa 260px, i prodotti prendono tutto lo spazio rimanente (1fr) */
-    grid-template-columns: 260px 1fr;
-    gap: 40px; /* Spazio tra sidebar e prodotti */
-    padding: 40px 5%; /* Allinea perfettamente ai lati come la NavBar */
-    align-items: start; /* Impedisce che la sidebar si "stiri" in altezza */
-}
-
-/* --- La Sidebar dei Filtri --- */
 .catalog-sidebar {
-    background-color: #fcfcfc;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid #eee;
-    position: sticky; /* Fa in modo che la sidebar scorra col mouse! */
-    top: 120px; /* Distanza dal bordo superiore, regola se si sovrappone al menu */
-    max-height: calc(100vh - 140px); /* Previene che esca dallo schermo se ci sono molti filtri */
-    overflow-y: auto; /* Aggiunge la rotellina di scorrimento interna ai filtri se necessario */
+    background-color: #fcfcfc; padding: 20px; border-radius: 8px; border: 1px solid #eee;
+    position: sticky; top: 120px; max-height: calc(100vh - 140px); overflow-y: auto;
+}
+.catalog-sidebar h3 { font-family: var(--font-title); color: var(--accent-gold); font-size: 1.3rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+
+.catalog-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; font-size: 0.9rem; color: #666; flex-wrap: wrap; gap: 15px; }
+.controls-actions { display: flex; align-items: center; gap: 20px; }
+
+.sort-by { display: flex; align-items: center; gap: 10px; }
+.sort-by select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); color: var(--text-dark); outline: none; cursor: pointer; background-color: #fff; transition: var(--transition-smooth); }
+.sort-by select:focus { border-color: var(--accent-gold); }
+
+.view-toggles { display: flex; gap: 8px; }
+.view-btn { background: none; border: 1px solid #ddd; border-radius: 4px; padding: 6px; cursor: pointer; color: #888; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+.view-btn:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+.view-btn.active { background-color: var(--accent-gold); color: #fff; border-color: var(--accent-gold); }
+
+.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+@media (min-width: 769px) {
+    .catalog-grid.list-view { grid-template-columns: 1fr; }
+    .catalog-grid.list-view .product-card { flex-direction: row; text-align: left; align-items: center; gap: 30px; }
+    .catalog-grid.list-view .product-image { width: 150px; height: 150px; margin-bottom: 0; flex-shrink: 0; }
+    .catalog-grid.list-view .product-card h3, .catalog-grid.list-view .product-card .brand, .catalog-grid.list-view .product-card .format { margin-bottom: 0; }
+    .catalog-grid.list-view .price-container { margin-top: 0; margin-left: auto; margin-right: 20px; }
+    .catalog-grid.list-view .btn-cart { width: auto; padding: 12px 30px; margin-top: 0; white-space: nowrap; margin-left: 15px; }
+    .catalog-grid.list-view h3 { min-width: 160px; }
+    .catalog-grid.list-view .brand, .catalog-grid.list-view .format { min-width: 100px; color: #888; }
 }
 
-.catalog-sidebar h3 {
-    font-family: var(--font-title);
-    color: var(--accent-gold);
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #eee;
-}
 
-/* --- L'area Prodotti e Controlli --- */
-.catalog-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #eee;
-    font-size: 0.9rem;
-    color: #666;
-    flex-wrap: wrap; /* Per evitare problemi su schermi piccoli */
-    gap: 15px;
-}
-.controls-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-/* Menu a tendina Ordinamento */
-.sort-by {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.sort-by select {
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-family: var(--font-body);
-    color: var(--text-dark);
-    outline: none;
-    cursor: pointer;
-    background-color: #fff;
-    transition: var(--transition-smooth);
-}
-
-.sort-by select:focus {
-    border-color: var(--accent-gold);
-}
-
-/* Bottoni Griglia/Lista */
-.view-toggles {
-    display: flex;
-    gap: 8px;
-}
-
-.view-btn {
-    background: none;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 6px;
-    cursor: pointer;
-    color: #888;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.view-btn:hover {
-    color: var(--accent-gold);
-    border-color: var(--accent-gold);
-}
-
-/* Quando il bottone è selezionato diventa color oro */
-.view-btn.active {
-    background-color: var(--accent-gold);
-    color: #fff;
-    border-color: var(--accent-gold);
-}
-
-/* La griglia interna dei prodotti (3 colonne di default) */
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-/* --- Stile Base del Bottone Carrello --- */
-.btn-cart {
 /* =========================================
-   6. TRUSTED BRANDS MARQUEE
+   7. PAGINA SINGOLO PRODOTTO
    ========================================= */
+.product-page { padding: 20px 5% 80px 5%; max-width: 1400px; margin: 0 auto; }
+.breadcrumbs { font-size: 0.85rem; color: #888; margin-bottom: 30px; }
+.breadcrumbs a { color: #888; text-decoration: none; transition: color 0.3s; }
+.breadcrumbs a:hover { color: var(--accent-gold); }
 
-.trusted-brands-section {
-    padding: 60px 20px 40px 20px;
-    background-color: #fff;
-    text-align: center;
-}
+.product-detail-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; }
+.product-gallery { display: flex; gap: 20px; }
+.thumbnail-list { display: flex; flex-direction: column; gap: 15px; width: 80px; }
+.thumb { width: 100%; border: 2px solid transparent; border-radius: 6px; cursor: pointer; background-color: #fcfcfc; transition: var(--transition-smooth); }
+.thumb:hover { border-color: #ddd; }
+.thumb.active { border-color: var(--accent-gold); }
 
-.trusted-brands-heading {
-    font-size: 1rem;
-    color: #888;
-    margin-bottom: 3.5rem;
-    font-weight: 500;
-    font-family: var(--font-body);
-}
+.main-image-container { flex: 1; background-color: #fcfcfc; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 40px; }
+.main-image { width: 100%; max-width: 450px; object-fit: contain; }
 
-.brand-wrapper {
-    position: relative;
-    width: 100%;
-    padding: 10px;
-    background-color: #333;
-    color: #fff;
-    border-radius: 4px;
-    max-width: 1024px;
-    margin: 0 auto;
-    overflow: hidden;
-    user-select: none;
-}
+.product-info .brand-name { font-size: 1rem; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+.product-info .product-title { font-family: var(--font-title); font-size: 3rem; color: var(--text-dark); margin-bottom: 10px; font-weight: 400; }
+.product-rating { margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+.product-rating .stars { color: #f5b301; font-size: 1.2rem; letter-spacing: 2px; }
+.product-rating .rating-count { color: #888; font-size: 0.9rem; }
+.product-info .product-price { font-size: 2.2rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 30px; }
 
-/* Sfumature laterali per l'effetto dissolvenza */
-.brand-wrapper::before,
-.brand-wrapper::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 80px;
-    height: 100%;
-    z-index: 10;
-    pointer-events: none;
-}
+.product-options { margin-bottom: 30px; }
+.product-options label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; color: #555; }
+.product-options select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; outline: none; cursor: pointer; }
+.product-options select:focus { border-color: var(--accent-gold); }
 
-.brand-wrapper::before {
-    left: 0;
-    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
-}
+.purchase-action { display: flex; gap: 15px; margin-bottom: 20px;}
+.qty-input { width: 80px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; text-align: center; font-size: 1.2rem; font-family: var(--font-body); font-weight: bold; color: var(--text-dark); }
+.btn-add-cart-large { flex: 1; background-color: var(--text-dark); color: #fff; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; }
+.btn-add-cart-large:hover { background-color: var(--accent-gold); }
 
-.brand-wrapper::after {
-    right: 0;
-    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
-}
+.shipping-info { font-size: 0.85rem; color: #666; margin-top: 10px;}
 
-/* Il binario che scorre all'infinito */
-.brand-slider {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    animation: marqueeScroll 25s linear infinite;
-    will-change: transform;
-}
+.product-details-bottom { margin-top: 80px; padding-top: 50px; border-top: 1px solid #eee; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.product-details-bottom h3 { font-family: var(--font-title); font-size: 1.8rem; margin-bottom: 20px; color: var(--text-dark); }
+.description-section p { font-size: 1.05rem; line-height: 1.8; color: #555; }
+.olfactory-notes { background-color: #fcfcfc; padding: 30px; border-radius: 8px; border: 1px solid #eee;}
+.olfactory-notes ul { list-style: none; font-size: 1.05rem; line-height: 2; color: #555; }
+.olfactory-notes strong { color: var(--accent-gold); display: inline-block; width: 70px; }
 
-.brand-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    /* Ho aumentato la distanza orizzontale tra un logo e l'altro (da 40px a 70px) */
-    margin: 0 70px;
-    gap: 20px; /* Spazio tra il logo e la scritta sotto */
-}
 
-.brand-logo {
-    /* Loghi molto più grandi! Da 80px a 130px */
-    height: 130px;
-    width: auto;
-
-    /* Aumentato lo spazio massimo in larghezza per non tagliare loghi lunghi */
-    max-width: 300px;
-
-    object-fit: contain;
-    filter: grayscale(100%) opacity(0.6);
-    transform: translateZ(0);
-    transition: all 0.3s ease;
-}
-
-.brand-item:hover .brand-logo {
-    filter: grayscale(0%) opacity(1);
-}
-
-.brand-name {
-    font-size: 0.95rem; /* Ho ingrandito leggermente anche il nome per bilanciare */
-    font-family: var(--font-body);
-    color: #666;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-    margin-top: 15px; /* Lo distanzia dal prezzo */
-    letter-spacing: 1px;
-}
-
-.btn-cart:hover {
-    background-color: var(--accent-gold);
-}
-/* Nascondo il bottone quando è nella Home Page */
-.featured-products .btn-cart {
-    display: none;
-}
-
-/* Mostro il bottone quando si trova nel catalogo */
-.catalog-grid .btn-cart {
-    display: block;
-}
 /* =========================================
    8. MINI CARRELLO (Side Cart)
    ========================================= */
-
-/* Sfondo scuro oscurante della pagina */
 .cart-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1050;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition-smooth);
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); z-index: 1050; opacity: 0; visibility: hidden; transition: var(--transition-smooth);
 }
+.cart-overlay.active { opacity: 1; visibility: visible; }
 
-.cart-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Il pannello laterale a comparsa */
 .side-cart {
-    position: fixed;
-    top: 0; right: -450px;
-    width: 100%;
-    max-width: 400px;
-    height: 100vh;
-    background-color: #fff;
-    z-index: 1100;
-    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: fixed; top: 0; right: -450px; width: 100%; max-width: 400px; height: 100vh;
+    background-color: #fff; z-index: 1100; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    display: flex; flex-direction: column; transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+.side-cart.open { right: 0; }
 
-.side-cart.open {
-    right: 0;
-}
-
-.cart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid #eee;
-}
-
-.cart-header h3 {
-    font-family: var(--font-title);
-    font-size: 1.5rem;
-    font-weight: 400;
-}
-
-.close-cart {
-    background: none; border: none;
-    font-size: 2rem; color: #888;
-    cursor: pointer; line-height: 1;
-    transition: color 0.3s;
-}
-
+.cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #eee; }
+.cart-header h3 { font-family: var(--font-title); font-size: 1.5rem; font-weight: 400; }
+.close-cart { background: none; border: none; font-size: 2rem; color: #888; cursor: pointer; line-height: 1; transition: color 0.3s; }
 .close-cart:hover { color: var(--accent-gold); }
 
-/* Lista prodotti interna con scroll dedicato */
-.cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-}
-
-.cart-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #f5f5f5;
-    position: relative;
-}
-
-.cart-item-img {
-    width: 70px; height: 70px;
-    object-fit: cover;
-    border-radius: 4px;
-    background-color: #fcfcfc;
-}
-
+.cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+.cart-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f5f5f5; position: relative; }
+.cart-item-img { width: 70px; height: 70px; object-fit: cover; border-radius: 4px; background-color: #fcfcfc; }
 .cart-item-details h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-dark); }
 .cart-item-format { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
-
-.cart-item-price-qty {
-    display: flex; align-items: center; gap: 15px;
-}
-
+.cart-item-price-qty { display: flex; align-items: center; gap: 15px; }
 .cart-item-price-qty .price { color: var(--accent-gold); font-weight: bold; font-size: 0.9rem;}
 .cart-item-price-qty .qty { font-size: 0.85rem; color: #666;}
 
-.remove-item {
-    position: absolute; right: 0; top: 0;
-    background: none; border: none;
-    color: #ccc; font-size: 1.2rem;
-    cursor: pointer; transition: color 0.3s;
-}
+.remove-item { position: absolute; right: 0; top: 0; background: none; border: none; color: #ccc; font-size: 1.2rem; cursor: pointer; transition: color 0.3s; }
 .remove-item:hover { color: #d9534f; }
 
-/* Blocco totali e pulsanti finali */
-.cart-footer {
-    padding: 20px;
-    border-top: 1px solid #eee;
-    background-color: #fcfcfc;
-}
+.cart-footer { padding: 20px; border-top: 1px solid #eee; background-color: #fcfcfc; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; }
+.shipping-note { font-size: 0.8rem; color: #888; text-align: center; margin-bottom: 20px; }
+.cart-buttons { display: flex; flex-direction: column; gap: 10px; }
 
-.cart-total {
-    display: flex; justify-content: space-between;
-    font-size: 1.2rem; font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.shipping-note {
-    font-size: 0.8rem;
-    color: #888;
-    text-align: center;
-    margin-bottom: 20px;
-}
-.cart-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.btn-view-cart, .btn-checkout {
-    display: block;
-    text-align: center;
-    padding: 12px;
-    border-radius: 4px;
-    font-weight: bold;
-    text-transform: uppercase;
-    text-decoration: none; font-size: 0.9rem;
-    transition: var(--transition-smooth);
-}
-
+.btn-view-cart, .btn-checkout { display: block; text-align: center; padding: 12px; border-radius: 4px; font-weight: bold; text-transform: uppercase; text-decoration: none; font-size: 0.9rem; transition: var(--transition-smooth); }
 .btn-view-cart { border: 1px solid var(--text-dark); color: var(--text-dark); }
 .btn-view-cart:hover { background-color: #f5f5f5; }
-
 .btn-checkout { background-color: var(--accent-gold); color: #fff; border: 1px solid var(--accent-gold); }
 .btn-checkout:hover { background-color: #9a7854; border-color: #9a7854;}
 
-/* --- MAGIA CSS: LA VISTA A LISTA (Solo per Desktop e Tablet grandi) --- */
-@media (min-width: 769px) {
-    .catalog-grid.list-view {
-        grid-template-columns: 1fr; /* Diventa 1 sola colonna larga */
-    }
-
-    .catalog-grid.list-view .product-card {
-        flex-direction: row;
-        text-align: left;
-        align-items: center;
-        gap: 30px;
-    }
-
-    .catalog-grid.list-view .product-image {
-        width: 150px;
-        height: 150px;
-        margin-bottom: 0;
-        flex-shrink: 0;
-    }
-
-    /* FIX: Rimuove i margini inferiori per centrare il testo verticalmente */
-    .catalog-grid.list-view .product-card h3,
-    .catalog-grid.list-view .product-card .brand,
-    .catalog-grid.list-view .product-card .format {
-        margin-bottom: 0;
-    }
-
-    .catalog-grid.list-view .price-container {
-        margin-top: 0;
-        margin-left: auto;
-        margin-right: 20px;
-    }
-    /* --- FIX: BOTTONE E SPAZI NELLA VISTA A LISTA --- */
-
-    /* 1. Sistemiamo il bottone gigante */
-    .catalog-grid.list-view .btn-cart {
-        width: auto; /* Toglie il 100% e lo fa rimpicciolire */
-        padding: 12px 30px; /* Ridà un bel padding per farlo sembrare un bottone premium */
-        margin-top: 0; /* Rimuove il margine superiore */
-        white-space: nowrap; /* Impedisce che il testo vada a capo schiacciandosi */
-        margin-left: 15px; /* Lo distanzia dal prezzo */
-    }
-
-    /* 2. Diamo "respiro" ai testi affinché non si accavallino */
-    .catalog-grid.list-view h3 {
-        min-width: 160px; /* Assicura spazio al titolo */
-    }
-
-    .catalog-grid.list-view .brand,
-    .catalog-grid.list-view .format {
-        min-width: 100px; /* Assicura spazio a brand e formato */
-        color: #888;
-    }
+/* =========================================
+    9. PAGINA SINGOLO PRODOTTO
+    ========================================= */
+.product-page {
+    padding: 20px 5% 80px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
+.breadcrumbs {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.breadcrumbs a { color: #888; text-decoration: none; transition: color 0.3s; }
+.breadcrumbs a:hover { color: var(--accent-gold); }
+
+/* Layout Superiore (Immagini + Acquisto) */
+.product-detail-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Diamo un filo di spazio in più alle immagini */
+    gap: 60px;
+    align-items: start;
+}
+
+/* --- GALLERIA IMMAGINI --- */
+.product-gallery {
+    display: flex;
+    gap: 20px;
+}
+
+.thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80px; /* Larghezza delle miniature */
+}
+
+.thumb {
+    width: 100%;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #fcfcfc;
+    transition: var(--transition-smooth);
+}
+
+.thumb:hover { border-color: #ddd; }
+.thumb.active { border-color: var(--accent-gold); }
+
+.main-image-container {
+    flex: 1;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.main-image {
+    width: 100%;
+    max-width: 450px;
+    object-fit: contain;
+}
+
+/* --- INFO PRODOTTO (Colonna Destra) --- */
+.product-info .brand-name { font-size: 1rem; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+.product-info .product-title { font-family: var(--font-title); font-size: 3rem; color: var(--text-dark); margin-bottom: 10px; font-weight: 400; }
+
+.product-rating { margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+.product-rating .stars { color: #f5b301; font-size: 1.2rem; letter-spacing: 2px; }
+.product-rating .rating-count { color: #888; font-size: 0.9rem; }
+
+.product-info .product-price { font-size: 2.2rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 30px; }
+
+/* Formato e Acquisto */
+.product-options { margin-bottom: 30px; }
+.product-options label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; color: #555; }
+.product-options select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; outline: none; cursor: pointer; }
+.product-options select:focus { border-color: var(--accent-gold); }
+
+.purchase-action { display: flex; gap: 15px; margin-bottom: 20px;}
+.qty-input { width: 80px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; text-align: center; font-size: 1.2rem; font-family: var(--font-body); font-weight: bold; color: var(--text-dark); }
+.btn-add-cart-large { flex: 1; background-color: var(--text-dark); color: #fff; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; }
+.btn-add-cart-large:hover { background-color: var(--accent-gold); }
+
+.shipping-info { font-size: 0.85rem; color: #666; margin-top: 10px;}
+
+/* --- SEZIONE INFERIORE (Descrizione e Note) --- */
+.product-details-bottom {
+    margin-top: 80px;
+    padding-top: 50px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Affianca descrizione e note */
+    gap: 60px;
+}
+
+.product-details-bottom h3 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.description-section p { font-size: 1.05rem; line-height: 1.8; color: #555; }
+
+.olfactory-notes { background-color: #fcfcfc; padding: 30px; border-radius: 8px; border: 1px solid #eee;}
+.olfactory-notes ul { list-style: none; font-size: 1.05rem; line-height: 2; color: #555; }
+.olfactory-notes strong { color: var(--accent-gold); display: inline-block; width: 70px; }
+
+
 /* =========================================
-   5. RESPONSIVE (Media Queries Globali)
+   10. RESPONSIVE (Media Queries Globali)
    ========================================= */
 
-/* Tablet e Schermi Medi */
 @media (max-width: 1100px) {
     .products-grid { grid-template-columns: repeat(3, 1fr); }
-    /* Aggiunta per il catalogo: da 3 passiamo a 2 colonne */
     .catalog-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -1033,64 +737,47 @@ footer p {
     nav.navbar { justify-content: center; padding: 10px; }
     .nav-links { width: 100%; order: 1; margin-top: 10px; }
     .nav-actions { width: 100%; order: 2; justify-content: center; margin-bottom: 5px; }
-    /* Aggiunta per il catalogo: Sidebar va sopra, i prodotti sotto */
-    .catalog-container {grid-template-columns: 1fr;}
-    .catalog-sidebar {position: static; /* Toglie l'effetto sticky sui tablet */}
+
+    .catalog-container { grid-template-columns: 1fr; }
+    .catalog-sidebar { position: static; }
+
+    .product-detail-container, .product-details-bottom { grid-template-columns: 1fr; gap: 40px; }
+    .product-gallery { flex-direction: column-reverse; }
+    .thumbnail-list { flex-direction: row; width: 100%; justify-content: center; }
+    .thumb { width: 70px; }
+    /* Il layout a due colonne diventa a colonna singola */
+    .product-detail-container, .product-details-bottom {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
 }
 
 @media (max-width: 768px) {
-    .top-header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .search-container {
-        position: relative;
-        left: 0;
-        transform: none;
-        width: 90%;
-    }
+    .top-header { flex-direction: column; gap: 15px; }
+    .search-container { position: relative; left: 0; transform: none; width: 90%; }
 
     .banner-content h2 { font-size: 2.2rem; padding: 0 15px; }
     .site-description { padding: 50px 15px; }
     .section-title { font-size: 2rem; }
     .site-description p { font-size: 1rem; line-height: 1.6; }
-    /* Nasconde le icone Griglia/Lista da mobile */
-    .view-toggles {
-        display: none;
-    }
-    /* Evita lo scorrimento laterale su schermi piccoli */
-    .catalog-container {
-        padding: 30px 15px; /* Riduciamo i margini laterali */
-        width: 100%;
-        overflow-x: hidden; /* Taglia via qualsiasi sbavatura laterale */
-    }
+
+    .view-toggles { display: none; }
+    .catalog-container { padding: 30px 15px; width: 100%; overflow-x: hidden; }
+    .brand-wrapper::before, .brand-wrapper::after { width: 40px; }
+    .brand-item { margin: 0 30px; }
+    .brand-logo { height: 90px; }
+    .header_logo { padding-left: 0; }
 }
 
-/* Smartphone */
 @media (max-width: 600px) {
     .nav-links .category { gap: 1rem; flex-wrap: wrap; justify-content: center; }
     .nav-links .links a { font-size: 0.8rem; padding: 5px; }
+
     .products-grid { grid-template-columns: repeat(1, 1fr); }
-    /* Aggiunta per il catalogo: 1 sola colonna per i prodotti */
     .catalog-grid { grid-template-columns: repeat(1, 1fr); }
-    /* Passa il form di registrazione a una singola colonna */
-    .register-form {grid-template-columns: 1fr;}
-    /* Resetta il campo telefono per evitare sbavature sulla griglia a 1 colonna */
-    .full-width {grid-column: span 1;}
-}
 
-@keyframes marqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
+    .register-form { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .brand-wrapper::before,
-    .brand-wrapper::after { width: 40px; }
-    .brand-item { margin: 0 30px; }
-
-    /* Loghi belli grandi anche da smartphone */
-    .brand-logo { height: 90px; }
+    .product-info .product-title { font-size: 2.2rem; }
 }
