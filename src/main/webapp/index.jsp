@@ -43,10 +43,21 @@
                 <jsp:include page="/include/card_prodotto.jsp" />
             </div>
         </section>
+        <section class="trusted-brands-section">
+            <h2 class="section-title">I nostri brand</h2>
+            <div class="trattino-divisorio"></div>
+            <h3 class="trusted-brands-heading">Scelti e approvati dai migliori marchi, tra cui —</h3>
+            <div class="brand-wrapper">
+                <div class="brand-slider" id="brand-slider">
+                    <!-- I loghi verranno iniettati qui da JavaScript -->
+                </div>
+            </div>
+        </section>
     </main>
-
-
-
+    <script>
+        var contextPath = "${pageContext.request.contextPath}";
+    </script>
+    <script src="${pageContext.request.contextPath}/js/brand-slider.js"></script>
     <jsp:include page="/include/footer.jsp" />
 
 </body>
