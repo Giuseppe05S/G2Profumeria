@@ -6,12 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%--<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profumeria G2 - Home</title>
-    <link rel="stylesheet" href="css/home-theme.css">
-</head>--%>
+
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
     <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
@@ -44,7 +39,7 @@
                 <ul class="category">
                     <li class="links"><a href="#">Novità</a></li>
                     <li class="links"><a href="#">Best Seller</a></li>
-                    <li class="links"><a href="#">Profumi</a></li>
+                    <li class="links"><a href="${pageContext.request.contextPath}/catalogo">Profumi</a></li>
                     <li class="links"><a href="#">Linea Corpo</a></li>
                     <li class="links"><a href="#">Cofanetti</a></li>
                 </ul>
@@ -57,10 +52,72 @@
                 <a href="${pageContext.request.contextPath}/login" aria-label="Profilo">
                     <svg class="navbar-icon"><use href="#icon-user"></use></svg>
                 </a>
-                <a href="#" aria-label="Carrello">
+                <a href="#" id="cartIconBtn" aria-label="Carrello">
                     <svg class="navbar-icon"><use href="#icon-cart"></use></svg>
                 </a>
             </div>
         </nav>
     </header>
 </main>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="side-cart" id="sideCart">
+    <div class="cart-header">
+        <h3>Il tuo carrello</h3>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+
+    <div class="cart-items">
+        <div class="cart-item">
+            <img src="${pageContext.request.contextPath}/images/profumo-base.jpg" alt="Profumo" class="cart-item-img">
+            <div class="cart-item-details">
+                <h4>Eternal Vanille</h4>
+                <p class="cart-item-format">50 ML</p>
+                <div class="cart-item-price-qty">
+                    <span class="price">€ 150,00</span>
+                    <span class="qty">Qtà: 1</span>
+                </div>
+            </div>
+            <button class="remove-item" title="Rimuovi">&times;</button>
+        </div>
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Subtotale:</span>
+            <span class="total-price">€ 150,00</span>
+        </div>
+        <p class="shipping-note">Spedizione calcolata al checkout.</p>
+        <div class="cart-buttons">
+            <a href="${pageContext.request.contextPath}/view/carrello.jsp" class="btn-view-cart">Vedi Carrello completo</a>
+            <a href="#" class="btn-checkout">Checkout</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartBtn = document.getElementById('cartIconBtn');
+        const sideCart = document.getElementById('sideCart');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeBtn = document.getElementById('closeCartBtn');
+
+        function openCart(e) {
+            e.preventDefault();
+            sideCart.classList.add('open');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            sideCart.classList.remove('open');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (cartBtn) cartBtn.addEventListener('click', openCart);
+        if (closeBtn) closeBtn.addEventListener('click', closeCart);
+        if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
+    });
+</script>

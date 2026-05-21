@@ -6,6 +6,7 @@
    2. COMPONENTI GLOBALI (Header, NavBar, Footer)
    3. PAGINE DI AUTENTICAZIONE (Login, Registrazione)
    4. HOME PAGE (Banner, Filosofia, Prodotti in Evidenza)
+   6. PAGINA CATALOGO
    5. RESPONSIVE (Media Queries per tutti gli schermi)
    ========================================= */
 
@@ -51,7 +52,7 @@ body {
    2. COMPONENTI GLOBALI (Header, NavBar, Footer)
    ========================================= */
 
-/* --- Top Header (Logo) --- */
+/* --- Top Header (Logo e Contenitore) --- */
 .top-header {
     background: #fff;
     display: flex;
@@ -185,89 +186,121 @@ footer p {
    3. PAGINE DI AUTENTICAZIONE (Login, Register)
    ========================================= */
 
-/* --- Base Form e Contenitori --- */
 .container-login {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding-top: 40px;
-    background-color: #ffffff;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    background-color: #fcfcfc;
+    min-height: calc(100vh - 160px);
+    padding-top: 60px;
+    padding-bottom: 60px;
 }
 
+/* Il Box del Login */
 .login {
-    background-color: #f4f4f4;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    width: 300px;
+    background-color: #fff; /* Box bianco immacolato */
+    padding: 40px 50px;
+    border-radius: 8px; /* Arrotondamento elegante come le card */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Ombra molto più morbida ed espansa */
+    width: 100%;
+    max-width: 420px; /* Leggermente più largo per dare respiro */
 }
 
+/* Titolo "Accedi" */
 .login h1 {
     text-align: center;
-    color: #b8926a;
-    padding-bottom: 10px;
+    color: var(--text-dark); /* Scuro ed elegante */
+    font-family: var(--font-title); /* Il font dei profumi! */
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    font-weight: 400; /* Togliamo il grassetto pesante */
 }
 
+/* Etichette dei campi */
 .login label {
-    color: #b8926a;
+    color: #555; /* Grigio scuro, molto più leggibile */
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block; /* Manda a capo l'input in modo ordinato */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.login input {
+/* Campi di testo */
+.login input[type="text"],
+.login input[type="email"],
+.login input[type="password"],
+.login input[type="tel"] {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: var(--transition-smooth);
+    outline: none;
 }
 
+/* Effetto focus (quando clicchi per scrivere) */
+/* Effetto focus (quando clicchi per scrivere) */
+.login input[type="text"]:focus,
+.login input[type="email"]:focus,
+.login input[type="password"]:focus,
+.login input[type="tel"]:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 5px rgba(184, 146, 106, 0.2);
+}
+
+/* Link "Clicca qui per registrarti" */
 .login a {
-    display: block;
+    display: inline-block;
     text-align: center;
-    margin-bottom: 15px;
-    color: #b8926a;
+    width: 100%;
+    margin-bottom: 25px;
+    color: #888;
     text-decoration: none;
-    font-size: 0.9em;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
 }
 
 .login a:hover {
-    color: #b38842;
+    color: var(--accent-gold);
 }
 
-/* --- Bottone Accesso --- */
+/* Bottone di Invio */
 .login input[type="submit"] {
     width: 100%;
-    background-color: #b8926a;
+    background-color: var(--accent-gold);
     color: white;
-    padding: 10px;
+    padding: 14px;
     border: none;
-    border-radius: 5px;
+    border-radius: 4px;
     cursor: pointer;
     font-weight: bold;
-    margin-top: 10px;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .login input[type="submit"]:hover {
-    background-color: #b38842;
+    background-color: #9a7854;
+    transform: translateY(-2px); /* Si alza leggermente quando passi il mouse */
 }
 
-/* --- Varianti per Registrazione --- */
+/* --- REGISTRAZIONE (Eredita lo stile, ma si allarga) --- */
 .register-box {
-    width: 500px;
-    max-width: 95vw;
+    max-width: 600px; /* Più largo perché ha i campi affiancati */
 }
 
 .register-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 0 20px; /* Spazio solo tra le colonne, i margini verticali li gestisce l'input */
 }
 
 .form-group {
@@ -279,45 +312,49 @@ footer p {
     grid-column: span 2;
 }
 
-/* Annulliamo il margine basso ereditato dal login per usare il gap della griglia */
-.register-form input[type="text"],
-.register-form input[type="email"],
-.register-form input[type="password"],
-.register-form input[type="tel"] {
-    margin-bottom: 0;
-}
-
-.register-form input[type="submit"] {
-    padding: 12px;
-    font-size: 1.1rem;
-    transition: background-color 0.3s;
-}
-
-.register-form input[type="submit"]:hover {
-    background-color: #9a7854;
-}
-
-/* --- Messaggi di Errore --- */
-.messaggio-errore:not(:empty) {
-    background-color: #fff5f5;
-    color: #c94c4c;
-    border: none;
-    border-left: 4px solid #c94c4c;
+.messaggio-errore {
+    background-color: #fdf3f3; /* Uno sfondo rosso/rosato molto più tenue e pulito */
+    color: #b73e3e; /* Un rosso scuro ed elegante per il testo */
+    border: 1px solid #fad2d2; /* Un bordino delicato al posto della barra spessa */
     border-radius: 4px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-    font-weight: 500;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    font-family: var(--font-body);
     font-size: 0.9rem;
-    text-align: left;
+    font-weight: 500;
+
+    /* Layout per affiancare icona e testo */
     display: flex;
     align-items: center;
-    gap: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    gap: 12px;
+
+    /* Animazione di comparsa morbida */
+    animation: fadeInError 0.3s ease-out forwards;
 }
 
-.messaggio-errore:not(:empty)::before {
-    font-size: 1.1rem;
-    /* content: '⚠️'; (Decommenta per aggiungere l'icona) */
+/* Stile dell'iconcina SVG */
+.messaggio-errore svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke: #b73e3e;
+}
+
+/* Nasconde il blocco se è vuoto (utile per quando inserirai il codice Java) */
+.messaggio-errore:empty {
+    display: none;
+}
+
+/* L'animazione per farlo apparire delicatamente dall'alto */
+@keyframes fadeInError {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -386,7 +423,7 @@ footer p {
 }
 
 .trattino-divisorio {
-    width: 60px;
+    width: 100px;
     height: 2px;
     background-color: var(--accent-gold);
     margin: 0 auto 30px auto;
@@ -412,7 +449,7 @@ footer p {
     margin-top: 40px;
 }
 
-/* Card Prodotto */
+/* Card Prodotto (Interamente Cliccabile) */
 .product-card {
     background: #fff;
     padding: 20px;
@@ -423,7 +460,7 @@ footer p {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    text-decoration: none; /* Rimuove la sottolineatura brutta dei link */
+    text-decoration: none;
     color: inherit;
 }
 
@@ -478,7 +515,7 @@ footer p {
 }
 
 .price-container {
-    margin-bottom: 15px;
+    margin-bottom: 5px;
     margin-top: auto;
 }
 
@@ -488,25 +525,346 @@ footer p {
     color: var(--accent-gold);
 }
 
-/* Bottone Card */
+/* =========================================
+   6. PAGINA CATALOGO
+   ========================================= */
+
+/* Il contenitore che divide Sidebar e Prodotti */
+.catalog-container {
+    display: grid;
+    /* La sidebar è larga fissa 260px, i prodotti prendono tutto lo spazio rimanente (1fr) */
+    grid-template-columns: 260px 1fr;
+    gap: 40px; /* Spazio tra sidebar e prodotti */
+    padding: 40px 5%; /* Allinea perfettamente ai lati come la NavBar */
+    align-items: start; /* Impedisce che la sidebar si "stiri" in altezza */
+}
+
+/* --- La Sidebar dei Filtri --- */
+.catalog-sidebar {
+    background-color: #fcfcfc;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    position: sticky; /* Fa in modo che la sidebar scorra col mouse! */
+    top: 120px; /* Distanza dal bordo superiore, regola se si sovrappone al menu */
+    max-height: calc(100vh - 140px); /* Previene che esca dallo schermo se ci sono molti filtri */
+    overflow-y: auto; /* Aggiunge la rotellina di scorrimento interna ai filtri se necessario */
+}
+
+.catalog-sidebar h3 {
+    font-family: var(--font-title);
+    color: var(--accent-gold);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- L'area Prodotti e Controlli --- */
+.catalog-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #666;
+    flex-wrap: wrap; /* Per evitare problemi su schermi piccoli */
+    gap: 15px;
+}
+.controls-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Menu a tendina Ordinamento */
+.sort-by {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-by select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    outline: none;
+    cursor: pointer;
+    background-color: #fff;
+    transition: var(--transition-smooth);
+}
+
+.sort-by select:focus {
+    border-color: var(--accent-gold);
+}
+
+/* Bottoni Griglia/Lista */
+.view-toggles {
+    display: flex;
+    gap: 8px;
+}
+
+.view-btn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px;
+    cursor: pointer;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+/* Quando il bottone è selezionato diventa color oro */
+.view-btn.active {
+    background-color: var(--accent-gold);
+    color: #fff;
+    border-color: var(--accent-gold);
+}
+
+/* La griglia interna dei prodotti (3 colonne di default) */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+/* --- Stile Base del Bottone Carrello --- */
 .btn-cart {
     width: 100%;
     padding: 10px;
     background-color: #333;
     color: #fff;
-    border: none;
     border-radius: 4px;
-    cursor: pointer;
     text-transform: uppercase;
     font-size: 0.8rem;
     font-weight: bold;
     transition: background-color 0.3s ease;
+    margin-top: 15px; /* Lo distanzia dal prezzo */
 }
 
 .btn-cart:hover {
     background-color: var(--accent-gold);
 }
+/* Nascondo il bottone quando è nella Home Page */
+.featured-products .btn-cart {
+    display: none;
+}
 
+/* Mostro il bottone quando si trova nel catalogo */
+.catalog-grid .btn-cart {
+    display: block;
+}
+/* =========================================
+   8. MINI CARRELLO (Side Cart)
+   ========================================= */
+
+/* Sfondo scuro oscurante della pagina */
+.cart-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Il pannello laterale a comparsa */
+.side-cart {
+    position: fixed;
+    top: 0; right: -450px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: #fff;
+    z-index: 1100;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.side-cart.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h3 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.close-cart {
+    background: none; border: none;
+    font-size: 2rem; color: #888;
+    cursor: pointer; line-height: 1;
+    transition: color 0.3s;
+}
+
+.close-cart:hover { color: var(--accent-gold); }
+
+/* Lista prodotti interna con scroll dedicato */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f5f5f5;
+    position: relative;
+}
+
+.cart-item-img {
+    width: 70px; height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: #fcfcfc;
+}
+
+.cart-item-details h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-dark); }
+.cart-item-format { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+
+.cart-item-price-qty {
+    display: flex; align-items: center; gap: 15px;
+}
+
+.cart-item-price-qty .price { color: var(--accent-gold); font-weight: bold; font-size: 0.9rem;}
+.cart-item-price-qty .qty { font-size: 0.85rem; color: #666;}
+
+.remove-item {
+    position: absolute; right: 0; top: 0;
+    background: none; border: none;
+    color: #ccc; font-size: 1.2rem;
+    cursor: pointer; transition: color 0.3s;
+}
+.remove-item:hover { color: #d9534f; }
+
+/* Blocco totali e pulsanti finali */
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background-color: #fcfcfc;
+}
+
+.cart-total {
+    display: flex; justify-content: space-between;
+    font-size: 1.2rem; font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.shipping-note {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.cart-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-view-cart, .btn-checkout {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none; font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-view-cart { border: 1px solid var(--text-dark); color: var(--text-dark); }
+.btn-view-cart:hover { background-color: #f5f5f5; }
+
+.btn-checkout { background-color: var(--accent-gold); color: #fff; border: 1px solid var(--accent-gold); }
+.btn-checkout:hover { background-color: #9a7854; border-color: #9a7854;}
+
+/* --- MAGIA CSS: LA VISTA A LISTA (Solo per Desktop e Tablet grandi) --- */
+@media (min-width: 769px) {
+    .catalog-grid.list-view {
+        grid-template-columns: 1fr; /* Diventa 1 sola colonna larga */
+    }
+
+    .catalog-grid.list-view .product-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .catalog-grid.list-view .product-image {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    /* FIX: Rimuove i margini inferiori per centrare il testo verticalmente */
+    .catalog-grid.list-view .product-card h3,
+    .catalog-grid.list-view .product-card .brand,
+    .catalog-grid.list-view .product-card .format {
+        margin-bottom: 0;
+    }
+
+    .catalog-grid.list-view .price-container {
+        margin-top: 0;
+        margin-left: auto;
+        margin-right: 20px;
+    }
+    /* --- FIX: BOTTONE E SPAZI NELLA VISTA A LISTA --- */
+
+    /* 1. Sistemiamo il bottone gigante */
+    .catalog-grid.list-view .btn-cart {
+        width: auto; /* Toglie il 100% e lo fa rimpicciolire */
+        padding: 12px 30px; /* Ridà un bel padding per farlo sembrare un bottone premium */
+        margin-top: 0; /* Rimuove il margine superiore */
+        white-space: nowrap; /* Impedisce che il testo vada a capo schiacciandosi */
+        margin-left: 15px; /* Lo distanzia dal prezzo */
+    }
+
+    /* 2. Diamo "respiro" ai testi affinché non si accavallino */
+    .catalog-grid.list-view h3 {
+        min-width: 160px; /* Assicura spazio al titolo */
+    }
+
+    .catalog-grid.list-view .brand,
+    .catalog-grid.list-view .format {
+        min-width: 100px; /* Assicura spazio a brand e formato */
+        color: #888;
+    }
+}
 
 /* =========================================
    5. RESPONSIVE (Media Queries Globali)
@@ -515,6 +873,8 @@ footer p {
 /* Tablet e Schermi Medi */
 @media (max-width: 1100px) {
     .products-grid { grid-template-columns: repeat(3, 1fr); }
+    /* Aggiunta per il catalogo: da 3 passiamo a 2 colonne */
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 992px) {
@@ -522,13 +882,38 @@ footer p {
     nav.navbar { justify-content: center; padding: 10px; }
     .nav-links { width: 100%; order: 1; margin-top: 10px; }
     .nav-actions { width: 100%; order: 2; justify-content: center; margin-bottom: 5px; }
+    /* Aggiunta per il catalogo: Sidebar va sopra, i prodotti sotto */
+    .catalog-container {grid-template-columns: 1fr;}
+    .catalog-sidebar {position: static; /* Toglie l'effetto sticky sui tablet */}
 }
 
 @media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .search-container {
+        position: relative;
+        left: 0;
+        transform: none;
+        width: 90%;
+    }
+
     .banner-content h2 { font-size: 2.2rem; padding: 0 15px; }
     .site-description { padding: 50px 15px; }
     .section-title { font-size: 2rem; }
     .site-description p { font-size: 1rem; line-height: 1.6; }
+    /* Nasconde le icone Griglia/Lista da mobile */
+    .view-toggles {
+        display: none;
+    }
+    /* Evita lo scorrimento laterale su schermi piccoli */
+    .catalog-container {
+        padding: 30px 15px; /* Riduciamo i margini laterali */
+        width: 100%;
+        overflow-x: hidden; /* Taglia via qualsiasi sbavatura laterale */
+    }
 }
 
 /* Smartphone */
@@ -536,4 +921,10 @@ footer p {
     .nav-links .category { gap: 1rem; flex-wrap: wrap; justify-content: center; }
     .nav-links .links a { font-size: 0.8rem; padding: 5px; }
     .products-grid { grid-template-columns: repeat(1, 1fr); }
+    /* Aggiunta per il catalogo: 1 sola colonna per i prodotti */
+    .catalog-grid { grid-template-columns: repeat(1, 1fr); }
+    /* Passa il form di registrazione a una singola colonna */
+    .register-form {grid-template-columns: 1fr;}
+    /* Resetta il campo telefono per evitare sbavature sulla griglia a 1 colonna */
+    .full-width {grid-column: span 1;}
 }

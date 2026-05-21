@@ -21,9 +21,9 @@
             <h1>Accedi</h1>
             <form action="${pageContext.request.contextPath}/login" method="post">
                 <label for="email">Email</label><br>
-                <input type="email" id="email" name="email"><br>
+                <input type="email" id="email" name="email" required><br>
                 <label for="password">Password</label><br>
-                <input type="password" name="password"><br>
+                <input type="password" name="password" required><br>
                 <a href="${pageContext.request.contextPath}/register">Clicca qui per registrarti</a><br>
                 <input type="submit" value="Accedi">
             </form>

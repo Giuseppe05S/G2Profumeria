@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profumeria G2 - Home</title>
-    <!-- Bravissimo ad aver usato il contextPath qui! -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home-theme.css">
-
 </head>
 <body>
 

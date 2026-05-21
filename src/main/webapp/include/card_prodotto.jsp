@@ -7,7 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-<a href="#" class="product-card">
+<a href="${pageContext.request.contextPath}/view/product_page.jsp" class="product-card">
     <div class="product-image">
         <img src="${pageContext.request.contextPath}/images/profumo-base.jpg" alt="Profumo" class="img-base">
 
@@ -22,5 +22,5 @@
         <span class="price">€ 150,00</span>
     </div>
 
-    <%--<button class="btn-cart">Aggiungi al carrello</button>--%>
+    <div class="btn-cart">Aggiungi al carrello</div>
 </a>

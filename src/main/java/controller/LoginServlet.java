@@ -22,10 +22,9 @@ public class LoginServlet extends HttpServlet {
         * Se corretto
         * HTTPSession session=request.getSession()
         * session.setAttribute("utenteLoggato", true);
-        * (Nella realtà, qui metterai l'oggetto con nome, cognome, ecc.)
-        * Rimanda poi alla home page
-        * response.sendRedirect(request.getContextPath() + "/");
-        *
-        * */
+        * (Nella realtà, qui metterai l'oggetto utente e non la scritta utenteloggato)
+        */
+        //Rimanda poi alla home page
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }
