@@ -507,7 +507,187 @@ footer p { margin: 0; font-size: 0.9em; }
 .view-btn.active { background-color: var(--accent-gold); color: #fff; border-color: var(--accent-gold); }
 
 .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* =========================================
+   9. PAGINA CARRELLO PRINCIPALE
+   ========================================= */
+.cart-page-main {
+    padding: 40px 5% 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
 
+/* Intestazione pagina */
+.cart-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--text-dark);
+}
+
+.cart-page-header h1 {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+.continue-shopping {
+    color: #888;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.continue-shopping:hover {
+    color: var(--accent-gold);
+}
+
+/* Layout a 2 colonne */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* --- COLONNA SINISTRA (Prodotti) --- */
+.cart-table-header {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.cart-product-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-col-product {
+    display: flex;
+    gap: 20px;
+}
+
+.cart-product-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    background-color: #fcfcfc;
+    border-radius: 4px;
+}
+
+.cart-product-info h3 { font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 5px; color: var(--text-dark); }
+.cart-product-info .brand { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 5px; }
+.cart-product-info .format { font-size: 0.85rem; color: #666; margin-bottom: 10px; }
+
+.btn-remove-text {
+    background: none; border: none; color: #b73e3e; font-size: 0.8rem;
+    text-decoration: underline; cursor: pointer; padding: 0;
+}
+
+.cart-col-price, .cart-col-total {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.cart-col-total {
+    font-weight: bold;
+}
+
+.cart-qty-input {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    font-family: var(--font-body);
+}
+
+/* Nasconde le etichette mobile su PC */
+.mobile-label { display: none; }
+
+
+/* --- COLONNA DESTRA (Riepilogo) --- */
+.cart-summary-box {
+    background-color: #fcfcfc;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    position: sticky;
+    top: 100px;
+}
+
+.cart-summary-box h2 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.tax-note {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.btn-checkout-large {
+    width: 100%;
+    background-color: var(--accent-gold);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.btn-checkout-large:hover {
+    background-color: #9a7854;
+}
+
+.secure-checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #888;
+    font-size: 0.85rem;
+}
 @media (min-width: 769px) {
     .catalog-grid.list-view { grid-template-columns: 1fr; }
     .catalog-grid.list-view .product-card { flex-direction: row; text-align: left; align-items: center; gap: 30px; }
@@ -750,6 +930,10 @@ footer p { margin: 0; font-size: 0.9em; }
         grid-template-columns: 1fr;
         gap: 40px;
     }
+    /* Il carrello passa a singola colonna sui tablet */
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 768px) {
@@ -767,6 +951,25 @@ footer p { margin: 0; font-size: 0.9em; }
     .brand-item { margin: 0 30px; }
     .brand-logo { height: 90px; }
     .header_logo { padding-left: 0; }
+    /* Carrello Mobile: Distrugge l'intestazione della tabella e riorganizza le righe */
+    .cart-page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cart-table-header { display: none; }
+
+    .cart-product-row {
+        grid-template-columns: 1fr; /* 1 singola colonna per riga prodotto */
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    .cart-col-price, .cart-col-qty, .cart-col-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Mostra le etichette nascoste (es: "Prezzo:", "Qtà:") */
+    .mobile-label { display: block; color: #888; font-size: 0.85rem; }
 }
 
 @media (max-width: 600px) {

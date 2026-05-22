@@ -99,7 +99,7 @@
         </div>
         <p class="shipping-note">Spedizione calcolata al checkout.</p>
         <div class="cart-buttons">
-            <a href="${pageContext.request.contextPath}/view/carrello.jsp" class="btn-view-cart">Vedi Carrello completo</a>
+            <a href="${pageContext.request.contextPath}/carrello" class="btn-view-cart">Vedi Carrello completo</a>
             <a href="#" class="btn-checkout">Checkout</a>
         </div>
     </div>
