@@ -1,0 +1,285 @@
+/* =========================================
+   CSS FOOTER
+   =========================================
+*/
+.custom-footer {
+    background-color: var(--color-onyx);
+    color: #e5e2e1;
+    font-family: 'Manrope', sans-serif;
+    padding: 80px 0 30px 0;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* Titoli footer */
+.footer-title {
+    font-family: 'Philosopher', serif;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-subtitle {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Blocco newsletter */
+.footer-newsletter {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 60px auto;
+}
+
+.footer-newsletter p {
+    color: #c4c7c7;
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border-muted);
+    transition: border-color 0.3s;
+    position: relative;
+}
+
+.newsletter-form:focus-within {
+    border-color: var(--accent-primary);
+}
+
+.newsletter-form input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 15px;
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: #8b8e8f;
+}
+
+.newsletter-form button {
+    background: transparent;
+    border: none;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.3s;
+}
+
+.newsletter-form button:hover {
+    color: #fff;
+}
+
+/* Struttura a griglia centrale */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+}
+
+/* Bordo laterale (nascosto da mobile in giù) */
+@media (min-width: 993px) {
+    .footer-col:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -20px;
+        top: 10%;
+        height: 80%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Colonna del logo */
+.brand-col .footer-logo {
+    max-width: 320px;
+    height: auto;
+    margin-bottom: 20px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.brand-tagline {
+    color: #c4c7c7;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 90%;
+}
+
+
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    color: #ffffff;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-icon svg {
+    width: 16px;
+    height: 16px;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.15);
+}
+
+.social-icon.facebook:hover { color: #1877F2; }
+.social-icon.instagram:hover { color: #E4405F; }
+.social-icon.tiktok:hover { color: #ff0050; }
+.social-icon.x-twitter:hover { color: #aaaaaa; }
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #c4c7c7;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+/* Sottolineatura animata al passaggio del mouse */
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Copyright e icone pagamento */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+    gap: 20px;
+}
+
+.footer-copyright {
+    font-size: 13px;
+    color: rgba(196, 199, 199, 0.6);
+}
+
+
+/* Stili carte di pagamento */
+.footer-payments {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.payment-img {
+    height: 30px;
+    width: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-img.invert-on-dark {
+    filter: brightness(0) invert(1);
+}
+
+.payment-img:hover {
+    transform: scale(1.15);
+}
+/* Media queries per il footer */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-col {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-col:not(:last-child)::after {
+        display: none;
+    }
+    .brand-col .footer-logo {
+        max-width: 320px;
+        height: auto;
+    margin-bottom: 20px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+    .brand-tagline {
+        margin: 0 auto 25px auto;
+        text-align: center;
+    }
+    .footer-socials {
+        justify-content: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

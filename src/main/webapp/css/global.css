@@ -1,0 +1,112 @@
+/* =========================================
+   0. IMPORTAZIONI FONT E MODULI GLOBALI
+   ========================================= */
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900');
+@import url('https://fonts.googleapis.com/css?family=Philosopher:400,400i,700,700i');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap');
+@import url('footer.css');
+
+/* =========================================
+   1. RESET E DEFINIZIONE DELLO STILE E DELLE VARIABILI GLOBALI
+   =========================================
+*/
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: clip;
+}
+
+:root {
+    /* Palette colori */
+    --color-onyx: #0a100d;
+    --color-ash-grey: #b9baa3;
+    --color-bone: #d6d5c9;
+    --color-brown-red: #a22c29;
+    --color-chestnut: #902923;
+
+    /* Colori extra per sfondi e testi */
+    --color-warm-white: #ffffff;
+    --color-soft-rose: #e0b3b1;
+    --color-dark-charcoal: #151a17;
+
+    /* Assegnazione colori al tema */
+    --text-dark: var(--color-onyx);
+    --accent-gold: var(--color-brown-red);
+    --accent-primary: var(--color-brown-red);
+    --accent-hover: var(--color-chestnut);
+    --bg-light: var(--color-warm-white);
+    --bg-neutral: var(--color-warm-white);
+    --border-muted: var(--color-ash-grey);
+
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+/* =========================================
+   7. BACK TO TOP BUTTON
+   =========================================
+*/
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-onyx);
+    color: var(--color-warm-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 1000;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--color-brown-red); /* Effetto hover rossoà */
+    color: var(--color-warm-white);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Codice css per porre il 2 apice di G^2 */
+sup {
+    top: -0.2em;
+    position: relative;
+    vertical-align: super;
+    font-size: 0.65em;
+}
+
+
+
+
+
