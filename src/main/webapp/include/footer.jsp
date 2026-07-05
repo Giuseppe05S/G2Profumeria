@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <footer class="custom-footer">
     <div class="footer-container">
         
@@ -82,49 +82,20 @@
             </div>
             <div class="footer-payments">
                 <img src="${pageContext.request.contextPath}/images/payments/amex.svg" alt="American Express" title="American Express" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/mastercard.svg?v=3" alt="Mastercard" title="Mastercard" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/maestro.svg?v=4" alt="Maestro" title="Maestro" class="payment-img">
+                <img src="${pageContext.request.contextPath}/images/payments/mastercard.svg" alt="Mastercard" title="Mastercard" class="payment-img">
+                <img src="${pageContext.request.contextPath}/images/payments/maestro.svg" alt="Maestro" title="Maestro" class="payment-img payment-img-boxed">
                 <img src="${pageContext.request.contextPath}/images/payments/visa.svg" alt="Visa" title="Visa" class="payment-img">
                 <img src="${pageContext.request.contextPath}/images/payments/paypal.svg" alt="PayPal" title="PayPal" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/klarna.svg?v=4" alt="Klarna" title="Klarna" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/googlepay.svg?v=5" alt="Google Pay" title="Google Pay" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/applepay.svg?v=3" alt="Apple Pay" title="Apple Pay" class="payment-img">
-                <img src="${pageContext.request.contextPath}/images/payments/amazonpay.svg?v=3" alt="Amazon Pay" title="Amazon Pay" class="payment-img">
+                <img src="${pageContext.request.contextPath}/images/payments/klarna.svg" alt="Klarna" title="Klarna" class="payment-img payment-img-boxed">
+                <img src="${pageContext.request.contextPath}/images/payments/googlepay.svg" alt="Google Pay" title="Google Pay" class="payment-img payment-img-boxed">
+                <img src="${pageContext.request.contextPath}/images/payments/applepay.svg" alt="Apple Pay" title="Apple Pay" class="payment-img payment-img-boxed">
+                <img src="${pageContext.request.contextPath}/images/payments/amazonpay.svg" alt="Amazon Pay" title="Amazon Pay" class="payment-img payment-img-boxed">
                 <img src="${pageContext.request.contextPath}/images/payments/satispay.svg" alt="Satispay" title="Satispay" class="payment-img">
             </div>
         </div>
     </div>
 </footer>
 
-<script>
-// Gestione aggiunta ai preferiti
-document.addEventListener("click", function(e) {
-    const wishlistTrigger = e.target.closest(".add-to-wishlist-trigger");
-    if (wishlistTrigger) {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        // Aggiungo o tolgo il cuore pieno
-        wishlistTrigger.classList.toggle("added");
-        
-        // Fa partire l'animazione solo se l'ho aggiunto (non se rimosso)
-        if (wishlistTrigger.classList.contains("added")) {
-            const navWishlistIcon = document.getElementById("wishlistIconBtn");
-            if (navWishlistIcon) {
-                navWishlistIcon.classList.remove("wishlist-bounce");
-                void navWishlistIcon.offsetWidth; // Forza il reflow del browser
-                navWishlistIcon.classList.add("wishlist-bounce");
-            }
-            
-            // Mostra il pallino di notifica e lo spegne poco dopo
-            const wishlistDot = document.getElementById("wishlistDot");
-            if (wishlistDot) {
-                wishlistDot.style.display = "block";
-                setTimeout(() => {
-                    wishlistDot.style.display = "none";
-                }, 3000);
-            }
-        }
-    }
-});
-</script>
+
+
+

@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", () => {
 
     // Usiamo la variabile contextPath passata dalla JSP!
     // Questo garantisce che il percorso sia sempre corretto al 100%

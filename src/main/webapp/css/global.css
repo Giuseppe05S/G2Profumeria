@@ -110,3 +110,51 @@ sup {
 
 
 
+
+/* GENERIC CAROUSEL (extracted from product.css) */
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.carousel-track {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 10px;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    cursor: default;
+}
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+.carousel-track:active {
+    cursor: default;
+}
+.carousel-nav {
+    position: absolute;
+    background: #fff;
+    border: 1px solid rgba(185, 186, 163, 0.2);
+    color: var(--color-onyx);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.carousel-nav:hover {
+    background: var(--color-brown-red);
+    color: #fff;
+    transform: scale(1.05);
+}
+.carousel-prev { left: -20px; }
+.carousel-next { right: -20px; }

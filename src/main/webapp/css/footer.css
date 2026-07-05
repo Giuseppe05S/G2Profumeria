@@ -126,9 +126,8 @@
     height: auto;
     margin-bottom: 20px;
     object-fit: contain;
-    background: white;
-    padding: 10px;
-    border-radius: 8px;
+    filter: invert(1);
+    mix-blend-mode: screen;
 }
 
 .brand-tagline {
@@ -240,6 +239,10 @@
     width: auto;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-img-boxed {
+    height: 38px;
 }
 
 .payment-img.invert-on-dark {
