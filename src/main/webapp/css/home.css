@@ -1,0 +1,901 @@
+﻿/* =========================================
+   4. HOME PAGE (Hero Banner, Filosofia, Vetrina)
+   ========================================= */
+
+/* --- Banner Principale --- */
+
+/* Nuvole animate */
+.hero-banner::before,
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+    animation: floatAura 12s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+.hero-banner::before {
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, var(--color-soft-rose) 0%, transparent 60%);
+    top: -20%;
+    right: -10%;
+}
+
+.hero-banner::after {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--color-ash-grey) 0%, transparent 60%);
+    bottom: -20%;
+    left: -5%;
+    animation-duration: 18s;
+    animation-delay: 2s;
+    opacity: 0.65;
+}
+
+@keyframes floatAura {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 60px) scale(1.1); }
+    66% { transform: translate(60px, 20px) scale(0.95); }
+    100% { transform: translate(40px, -70px) scale(1.15); }
+}
+
+.hero-banner {
+    width: 100vw;
+    height: 100vh;
+    margin-left: calc(-50vw + 50%);
+    background-image: linear-gradient(
+        90deg,
+        rgba(10, 16, 13, 0.85) 0%,      /* PiÃ¹ scuro a sinistra per far risaltare il testo */
+        rgba(10, 16, 13, 0.5) 50%,
+        rgba(10, 16, 13, 0.3) 100%       /* PiÃ¹ chiaro a destra per valorizzare il prodotto sullo sfondo */
+    ), url('../images/hero-banner.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 8%; /* Spostamento a sinistra */
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-content {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+/* Etichetta superiore */
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--color-ash-grey);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 25px;
+    height: 1px;
+    background-color: var(--accent-primary);
+}
+
+.banner-content h2 {
+    font-family: var(--font-title);
+    font-size: 4.5rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    font-weight: 400;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+}
+
+/* Sottotitolo */
+.hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 520px;
+    border-left: 3px solid var(--accent-primary);
+    padding-left: 20px;
+}
+
+/* Pulsante con animazione */
+.btn-scopri {
+    display: inline-block;
+    padding: 16px 45px;
+    background-color: var(--accent-primary);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border: 1px solid var(--accent-primary);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-scopri::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    transition: var(--transition-smooth);
+    z-index: -1;
+}
+
+.btn-scopri:hover {
+    color: var(--color-onyx) !important;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.btn-scopri:hover::before {
+    left: 0;
+}
+
+/* --- Animazione Fade In --- */
+.fade-in {
+    animation: fadeInUp 1.2s ease-out both;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Indicatore Scorrimento --- */
+.scroll-indicator {
+    position: absolute;
+    bottom: 45px;
+    left: 8%; /* Allineato al testo */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    z-index: 3;
+}
+
+.scroll-indicator,
+.scroll-indicator:visited,
+.scroll-indicator:link {
+    color: rgba(255, 255, 255, 0.5) !important;
+    text-decoration: none;
+}
+
+.scroll-indicator:hover {
+    color: #ffffff !important;
+}
+
+.scroll-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.scroll-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounceDown 2s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* --- Sezione Statistiche Brand --- */
+.brand-stats {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background-color: #ffffff;
+    padding: 60px 0;
+    border-bottom: 1px solid rgba(185, 186, 163, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    position: relative;
+    z-index: 10;
+}
+
+.stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding: 0 40px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Divisore verticale tra le statistiche */
+.stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background-color: rgba(185, 186, 163, 0.25);
+}
+
+.stat-num-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    line-height: 1;
+}
+
+.stat-suffix {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--accent-primary);
+    margin-left: 2px;
+}
+
+.stat-label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-onyx);
+    line-height: 1.4;
+}
+
+/* --- Animazioni allo Scorrimento --- */
+
+/* --- Filosofia --- */
+.site-description {
+    padding: 100px 20px;
+    background-color: var(--color-onyx);
+    text-align: center;
+    color: var(--color-warm-white);
+}
+
+.site-description .section-title {
+    color: var(--color-warm-white);
+}
+
+.description-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 400;
+    color: var(--color-onyx);
+}
+
+.trattino-divisorio {
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-primary);
+    margin: 0 auto 30px auto;
+}
+
+.site-description p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* --- Prodotti in Evidenza --- */
+.featured-products {
+    padding: 60px 5%;
+    background-color: transparent;
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    padding: 15px;
+}
+
+/* Badge Sconto */
+.card-discount-badge {
+    background-color: var(--color-brown-red);
+    color: var(--color-warm-white);
+    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: normal;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    box-shadow: 0 1px 3px rgba(162, 44, 41, 0.3);
+}
+
+/* --- Famiglie Olfattive --- */
+.olfactive-section {
+    padding: 80px 5%;
+    background-color: #f4f4f2;
+    text-align: center;
+}
+
+.olfactive-section .trattino-divisorio {
+    width: 150px;
+}
+
+.olfactive-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.olfactive-tabs {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+    margin: 30px 0 50px 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.tab-item {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    cursor: pointer;
+    padding-bottom: 10px;
+    position: relative; /* Per linea animata */
+    border-bottom: none;
+    transition: var(--transition-smooth);
+    font-weight: 500;
+    user-select: none;
+}
+
+.tab-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; /* Inizia invisibile a sinistra */
+    height: 2px;
+    background-color: var(--accent-primary);
+    transition: width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.tab-item:hover::after,
+.tab-item.active::after {
+    width: 100%; /* Si estende verso destra */
+}
+
+.tab-item:hover,
+.tab-item.active {
+    color: var(--text-dark);
+}
+
+.tab-item.active {
+    font-weight: 700;
+}
+
+.olfactive-card {
+    display: flex;
+    background-color: #ffffff; /* Sfondo bianco unificato */
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    min-height: 480px;
+}
+
+.olfactive-visual-side {
+    flex: 1.1;
+    background-color: #e9e9e9; /* Colore di fallback per lo sfondo */
+    display: flex;
+    align-items: stretch; /* Occupa tutta l'altezza */
+    justify-content: center;
+    overflow: hidden;
+}
+
+.olfactive-burst-container {
+    width: 100%;
+    height: 100%; /* Occupa tutta l'altezza */
+    transition: opacity 0.35s ease-in-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#olfactive-burst-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Adatta l'immagine per riempire lo spazio */
+    display: block;
+}
+
+.olfactive-text-side {
+    flex: 0.9;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.olfactive-text-content {
+    text-align: center;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra il pulsante */
+}
+
+.olfactive-description {
+    font-family: var(--font-body);
+    font-size: 1.45rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 300;
+    transition: opacity 0.35s ease-in-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.olfactive-fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.btn-olfactive-explore {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: var(--color-onyx);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1px solid var(--color-onyx);
+    transition: var(--transition-smooth);
+    text-align: center;
+}
+
+.btn-olfactive-explore:hover {
+    background-color: transparent;
+    color: var(--color-onyx);
+    transform: translateY(-2px);
+}
+
+.olfactive-footer {
+    margin-top: 50px;
+}
+
+.btn-scopri-tutte {
+    display: inline-block;
+    padding: 14px 40px;
+    background-color: var(--color-onyx);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1px solid var(--color-onyx);
+    transition: var(--transition-smooth);
+}
+
+.btn-scopri-tutte:hover {
+    background-color: transparent;
+    color: var(--color-onyx);
+    transform: translateY(-2px);
+}
+
+.olfactive-fade-out {
+    opacity: 0;
+}
+
+/* --- La Nostra Profumeria --- */
+.boutique-showcase {
+    padding: 80px 5%;
+    background-color: transparent;
+    text-align: center;
+}
+
+.boutique-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-subtitle-description {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.boutique-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.boutique-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(185, 186, 163, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.boutique-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    border-color: rgba(162, 44, 41, 0.25);
+}
+
+.boutique-img-wrapper {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-onyx);
+}
+
+.boutique-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.boutique-card:hover .boutique-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.boutique-info {
+    padding: 25px;
+    text-align: left;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.boutique-info h3 {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.boutique-info p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.home-content {
+    overflow-x: hidden;
+}
+
+/* =========================================
+   9. RESPONSIVE HOMEPAGE
+   ========================================= */
+@media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    
+/* Nuvole animate */
+.hero-banner::before,
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+    animation: floatAura 12s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+.hero-banner::before {
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, var(--color-soft-rose) 0%, transparent 60%);
+    top: -20%;
+    right: -10%;
+}
+
+.hero-banner::after {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--color-ash-grey) 0%, transparent 60%);
+    bottom: -20%;
+    left: -5%;
+    animation-duration: 18s;
+    animation-delay: 2s;
+    opacity: 0.65;
+}
+
+@keyframes floatAura {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 60px) scale(1.1); }
+    66% { transform: translate(60px, 20px) scale(0.95); }
+    100% { transform: translate(40px, -70px) scale(1.15); }
+}
+
+.hero-banner {
+        height: 100vh;
+        background-attachment: scroll; /* Parallax disattivato su mobile */
+        justify-content: center;
+        padding: 0 20px;
+        text-align: center;
+        background-image: linear-gradient(
+            180deg,
+            rgba(10, 16, 13, 0.8) 0%,
+            rgba(10, 16, 13, 0.7) 100%
+        ), url('../images/hero-banner.webp');
+    }
+    .banner-content {
+        align-items: center;
+        text-align: center;
+        max-width: 100%;
+    }
+    .hero-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+    .hero-eyebrow::before {
+        display: none;
+    }
+    .banner-content h2 {
+        font-size: 2.6rem;
+        padding: 0;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+    .hero-subtitle {
+        font-size: 0.95rem;
+        padding-left: 0;
+        border-left: none;
+        margin-bottom: 30px;
+    }
+    .scroll-indicator {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 30px;
+    }
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        padding: 0 20px;
+    }
+    .stat-item:not(:last-child)::after {
+        display: none;
+    }
+    .stat-number {
+        font-size: 2.8rem;
+    }
+    .stat-suffix {
+        font-size: 1.8rem;
+    }
+    .stat-label {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+    }
+    .boutique-gallery {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .boutique-img-wrapper {
+        height: 300px;
+    }
+    .olfactive-tabs {
+        gap: 20px;
+        margin: 20px 0 30px 0;
+    }
+    .tab-item {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        padding-bottom: 5px;
+    }
+    .olfactive-card {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .olfactive-visual-side {
+        flex: none;
+        width: 100%;
+        height: 320px;
+    }
+    .olfactive-text-side {
+        flex: none;
+        width: 100%;
+        padding: 40px 20px;
+    }
+    .olfactive-description {
+        font-size: 1.15rem;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+    .olfactive-text-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .site-description { padding: 50px 15px; }
+    .section-title { font-size: 2rem; }
+    .site-description p {
+        font-size: 1rem;
+    line-height: 1.6;
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid { grid-template-columns: repeat(1, 1fr); }
+}
+
+@media (max-width: 500px) {
+    .brand-stats {
+        padding: 40px 0;
+    }
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* --- PROMO CAMPIONCINI --- */
+.promo-campioncini {
+    background-color: #ffffff;
+}
+
+.promo-container {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.promo-image-side {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.promo-image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    min-height: 400px; /* Assicura un'altezza minima */
+}
+.promo-image-side:hover img {
+    transform: scale(1.03);
+}
+
+.promo-text-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 8%;
+}
+
+.promo-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.promo-title {
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.promo-desc {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+.promo-desc strong {
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .promo-container {
+        flex-direction: column;
+    }
+    .promo-image-side, .promo-text-side {
+        width: 100%;
+    }
+    .promo-text-side {
+        padding: 60px 5%;
+    }
+    .promo-title {
+        font-size: 2.2rem;
+    }
+}
+
+.hero-eyebrow sup {
+    margin-left: -0.8em;
+}
+
+
