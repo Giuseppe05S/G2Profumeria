@@ -1,13 +1,11 @@
-﻿/* CARD PRODOTTI E CARD COLLEZIONI */
+/* CARD PRODOTTI E CARD COLLEZIONI */
 
-/* Card Prodotto (Design Minimal) */
+/* Card Prodotto */
 .carousel-track .product-card {
     flex: 0 0 280px;
     width: 280px;
-
-    height: 100%;
-
-    width: 100%;
+    align-self: stretch;
+    height: auto;
 }
 
 .product-card {
@@ -32,7 +30,6 @@
 
 .product-card:hover {
     transform: translateY(-4px);
-    /* Bagliore caldo al posto dell'ombra grigia */
     box-shadow: 0 10px 25px rgba(224, 179, 177, 0.2), 0 4px 10px rgba(185, 186, 163, 0.1);
     background-color: #ffffff;
     border-color: var(--color-soft-rose, #e0b3b1);
@@ -215,7 +212,6 @@
     cursor: pointer;
     color: #111;
     transition: all 0.3s ease;
-    color: #111;
 }
 
 .action-btn:hover {
@@ -234,6 +230,9 @@
     width: 100%;
     position: relative;
     min-height: 130px; /* per evitare salti di layout */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 /* Informazioni Prodotto */
@@ -243,12 +242,11 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    flex-grow: 1;
     transition: opacity 0.3s ease, transform 0.3s ease;
     opacity: 1;
     transform: translateY(0);
 }
-
-
 
 .card-info-wrapper .brand {
     font-size: 0.75rem;
@@ -267,6 +265,13 @@
     margin-bottom: 8px;
     color: var(--color-onyx);
     font-weight: 700;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.8rem;
+    line-height: 1.4rem;
 }
 
 .card-info-wrapper .format {
@@ -298,6 +303,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    margin-top: auto;
 }
 
 .price-old {

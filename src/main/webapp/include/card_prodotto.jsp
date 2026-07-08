@@ -69,6 +69,9 @@
    data-price="<%= price.replace(",", ".") %>" 
    data-format="<%= format %>" 
    data-id-formato="${requestScope.currentProfumo.formati[0].id}"
+   data-brand="${requestScope.currentProfumo != null ? requestScope.currentProfumo.nomeBrand : param.brand}"
+   data-collection="${requestScope.currentProfumo != null ? requestScope.currentProfumo.collezione : ''}"
+   data-pricemax='<%= priceMax != null ? priceMax : "" %>'
    data-image="<%= image %>">
     <%-- Immagine e Azioni Hover --%>
     <div class="card-image-wrapper">
@@ -129,38 +132,21 @@
             <div class="card-rating" style="display: flex; align-items: center; gap: 4px;">
                 <span class="rating-value" style="font-weight: 600; font-size: 0.9rem; color: var(--color-onyx);"><%= String.format(java.util.Locale.US, "%.1f", rating) %></span>
                 <div class="stars" style="display: flex; margin-left: 2px;">
-                <% for(int i=1; i<=5; i++) { 
-                    if(rating >= i) { %>
-                        <span class="star filled" style="color: var(--color-brown-red); font-size: 1.1rem;">&#9733;</span>
-                    <% } else if(rating >= i - 0.5) { %>
-                        <span class="star half" style="color: var(--color-brown-red); font-size: 1.1rem;">&#9733;</span>
-                    <% } else { %>
-                        <span class="star empty" style="color: #e0e0e0; font-size: 1.1rem;">&#9733;</span>
-                    <% } 
-                } %>
+                <span class="stars-outer" style="position: relative; display: inline-block; color: #e0e0e0; font-size: 1.1rem; line-height: 1;">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                  <span class="stars-inner" style="position: absolute; top: 0; left: 0; white-space: nowrap; overflow: hidden; color: var(--color-brown-red); width: <%= String.format(java.util.Locale.US, "%.1f", rating * 20) %>%;">
+                    &#9733;&#9733;&#9733;&#9733;&#9733;
+                  </span>
+                </span>
                 </div>
                 <span class="rating-count" style="font-size: 0.75rem; color: #999; margin-left: 4px;">(<%= reviews %>)</span>
             </div>
             <p class="format"><%= format %> - <%= ml %> ML</p>
             <div class="price-container">
-                <% 
-                boolean showRange = false;
-                if (priceMax != null && !priceMax.isEmpty() && !priceMax.equals("null")) {
-                    try {
-                        double pVal = Double.parseDouble(price.replace(",", "."));
-                        double pMaxVal = Double.parseDouble(priceMax.replace(",", "."));
-                        if (pMaxVal > pVal) showRange = true;
-                    } catch(Exception e) {}
-                }
-                if (showRange) { 
-                %>
-                    <span class="price-new">Da &euro; <%= price %> a &euro; <%= priceMax.replace(".", ",") %></span>
-                <% } else { %>
-                    <% if (oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
-                    <span class="price-old">&euro; <%= oldPrice %></span>
-                    <% } %>
-                    <span class="price-new">&euro; <%= price %></span>
+                <% if (oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
+                <span class="price-old">&euro; <%= oldPrice %></span>
                 <% } %>
+                <span class="price-new">&euro; <%= price %></span>
             </div>
         </div>
 
