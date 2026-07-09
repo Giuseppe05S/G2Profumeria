@@ -26,7 +26,7 @@
     
     <div class="breadcrumbs">
       <a href="${pageContext.request.contextPath}/">Home</a> /
-      <a href="${pageContext.request.contextPath}/view/catalog.jsp">Profumi</a> /
+      <a href="${pageContext.request.contextPath}/catalogo">Profumi</a> /
       <span>${profumo.nome}</span>
     </div>
 
@@ -421,7 +421,7 @@
                                     <div id="tab-performance" class="tab-content" style="display: none;">
                 <div class="community-stats-container" style="display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: -10px auto 0;">
                     <div class="community-stat-group">
-                        <h5 class="stat-title" style="margin-top: 0; text-align: left; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">LongevitÃ  <span class="info-tooltip"><i class="fa-solid fa-circle-info info-icon"></i><span class="tooltip-text">Indica quanto tempo il profumo rimane percettibile sulla pelle dopo l'applicazione.</span></span></h5>
+                        <h5 class="stat-title" style="margin-top: 0; text-align: left; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Longevità<span class="info-tooltip"><i class="fa-solid fa-circle-info info-icon"></i><span class="tooltip-text">Indica quanto tempo il profumo rimane percettibile sulla pelle dopo l'applicazione.</span></span></h5>
                         <div style="display: inline-block; width: 100%;">
                             <div class="stat-cards-row" style="flex-wrap: nowrap; justify-content: flex-start; gap: 15px;">
                                 <div class="stat-card" style="flex: 1;"><i class="fa-solid fa-battery-empty card-icon" style="color: #ccc;"></i><span class="card-title">Molto debole</span><span class="card-votes">306 voti</span></div>
@@ -661,6 +661,7 @@
                         <c:if test="${f.prezzo > pMax}"><c:set var="pMax" value="${f.prezzo}"/></c:if>
                     </c:forEach>
                     
+                    <c:set var="currentProfumo" value="${coll}" scope="request" />
                     <jsp:include page="/include/card_prodotto.jsp">
                             <jsp:param name="id" value="${coll.idProfumo}" />
                             <jsp:param name="name" value="${coll.nome}" />
@@ -690,8 +691,17 @@
         <p class="brand-story-subtitle">Scopri la storia</p>
         <h2 class="brand-story-title" itemprop="name">Chi &egrave; <c:out value="${brand != null ? brand.nome : profumo.nomeBrand}" /></h2>
       </div>
-    <div class="brand-story-image-container">
-        <img alt="Brand story and heritage" src="${pageContext.request.contextPath}/images/banner-home.png" class="brand-story-image">
+    <div class="brand-story-image-container" id="brandBannersContainer" style="position: relative;" data-brand-id="${brand != null ? brand.id : profumo.idMarchio}" data-ctx="${pageContext.request.contextPath}">
+        <c:choose>
+            <c:when test="${not empty brandBanners}">
+                <c:forEach items="${brandBanners}" var="banner" varStatus="status">
+                    <img alt="Brand story banner" src="${pageContext.request.contextPath}${banner}" class="brand-story-image brand-banner-slide ${status.first ? 'active' : ''}">
+                </c:forEach>
+            </c:when>
+            <c:otherwise>
+                <img alt="Brand story and heritage" src="${pageContext.request.contextPath}/images/banner-home.png" class="brand-story-image active" id="fallbackBrandBanner">
+            </c:otherwise>
+        </c:choose>
         <div class="brand-story-overlay"></div>
     </div>
     <div class="brand-story-content-box">
@@ -714,10 +724,9 @@
               </div>
               <button class="read-more-toggle" onclick="toggleReadMore('brandDescWrapper', this)">Leggi di pi&ugrave;</button>
           </div>
-        
-        <div style="margin-top: 10px;">
-            <a href="/brands" class="brand-story-btn">Scopri di pi&ugrave; su <c:out value="${brand != null ? brand.nome : profumo.nomeBrand}" /></a>
-        </div>
+                <div class="brand-story-actions" style="margin-top: 30px;">
+                <a href="${pageContext.request.contextPath}/catalogo?brand=${profumo.idMarchio}" class="brand-story-btn">Scopri di pi&ugrave; su <c:out value="${brand != null ? brand.nome : profumo.nomeBrand}" /></a>
+            </div>
     </div>
 </section>
 
@@ -739,6 +748,7 @@
                         <c:if test="${f.prezzo > pMax}"><c:set var="pMax" value="${f.prezzo}"/></c:if>
                     </c:forEach>
                     
+                    <c:set var="currentProfumo" value="${pBrand}" scope="request" />
                     <jsp:include page="/include/card_prodotto.jsp">
                             <jsp:param name="id" value="${pBrand.idProfumo}" />
                             <jsp:param name="name" value="${pBrand.nome}" />
@@ -760,8 +770,8 @@
         </div>
         
         <c:if test="${hasMoreBrandPerfumes}">
-            <div style="text-align: center; margin-top: 30px;">
-                <a href="${pageContext.request.contextPath}/brands?id=${brand != null ? brand.id : profumo.idMarchio}" class="brand-story-btn">Scopri tutti i profumi di <c:out value="${brand != null ? brand.nome : profumo.nomeBrand}" /></a>
+            <div class="brand-slider-header" style="text-align: center; margin-bottom: 25px; margin-top: 25px;">
+                <a href="${pageContext.request.contextPath}/catalogo?brand=${profumo.idMarchio}" class="brand-story-btn" style="display: inline-block;">Scopri tutti i profumi di <c:out value="${profumo.nomeBrand}"/></a>
             </div>
         </c:if>
     </section>
@@ -853,7 +863,7 @@
                 <div class="brand-slider" id="brand-slider" style="animation-duration: ${allBrands.size() * 2.5}s;">
                     <c:forEach begin="1" end="2">
                         <c:forEach items="${allBrands}" var="b">
-                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalog?brandId=${b.id}'" style="cursor: pointer;">
+                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brand=${b.id}'" style="cursor: pointer;">
                                 <img src="${pageContext.request.contextPath}/${b.urlLogo}" alt="${b.nome}" class="brand-logo" draggable="false">
                                 <span class="brand-name">${b.nome}</span>
                             </div>
@@ -889,7 +899,7 @@
     const profumoStatsJSON = ${empty profumo.statisticheCommunity ? 'null' : profumo.statisticheCommunity};
     const profumoProControJSON = ${empty profumo.proEContro ? 'null' : profumo.proEContro};
 </script>
-<script src="${pageContext.request.contextPath}/js/product-stats.js?v=fix"></script>
+<script src="${pageContext.request.contextPath}/js/product-stats.js"></script>
 
 
 <script>

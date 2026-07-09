@@ -1,49 +1,36 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
     const filterForm = document.getElementById('filter-form');
     const catalogContentWrapper = document.getElementById('catalog-content-wrapper');
 
     if (!filterForm || !catalogContentWrapper) return;
 
-    // Funzione per inviare i filtri attraverso ajax
-    async function applyFilters() {
-        const formData = new FormData(filterForm);
-        const params = new URLSearchParams();
-
-        for (const [key, value] of formData.entries()) {
-            if (value && value.trim() !== '') {
-                params.append(key, value);
-            }
-        }
-        
-        // Aggiunge un parametro per dire alla servlet che è una richiesta AJAX
+    // Invia i filtri tramite AJAX
+    const applyFilters = async () => {
+        const params = new URLSearchParams(new FormData(filterForm));
         params.append('ajax', 'true');
+        // Rimuove parametri vuoti per mantenere l'URL pulito (opzionale)
+        for (const [k, v] of [...params.entries()]) if (!v.trim()) params.delete(k);
 
         try {
-            const response = await fetch('catalogo?' + params.toString());
-            const html = await response.text();
-            catalogContentWrapper.innerHTML = html;
-            rebindViewToggles();
-            rebindPagination();
-            if (typeof window.initProductCardsHover === 'function') { window.initProductCardsHover(); }
+            const res = await fetch('catalogo?' + params.toString());
+            catalogContentWrapper.innerHTML = await res.text();
+            window.initProductCardsHover?.();
         } catch (error) {
-            console.error('Errore durante il filtraggio:', error);
+            console.error('Errore filtraggio:', error);
         }
-    }
+    };
 
-    // Ascolta i cambiamenti su input, select e checkbox
-    filterForm.addEventListener('change', function(e) {
-        // Se cambio filtro, torno a pagina 1
-        if (e.target.name !== 'page') {
+    // Cambiamenti form (select, checkbox)
+    filterForm.addEventListener('change', e => {
+        if (e.target.name !== 'page')
             document.getElementById('filter-page').value = 1;
-        }
         applyFilters();
     });
 
-    // Ascolta l'input di testo sui prezzi (debounce di 600ms)
+    // Debounce sugli input di prezzo ogni 600ms
     let priceTimeout;
-    const priceInputs = filterForm.querySelectorAll('input[type="number"]');
-    priceInputs.forEach(input => {
-        input.addEventListener('input', function() {
+    filterForm.querySelectorAll('input[type="number"]').forEach(input => {
+        input.addEventListener('input', () => {
             clearTimeout(priceTimeout);
             priceTimeout = setTimeout(() => {
                 document.getElementById('filter-page').value = 1;
@@ -52,45 +39,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Funzione per riassociare i bottoni List/Grid dopo il ricaricamento AJAX
-    function rebindViewToggles() {
-        const btnGrid = document.getElementById('btn-grid');
-        const btnList = document.getElementById('btn-list');
-        const catalogGrid = document.querySelector('.catalog-grid');
+    // --- Funzioni globali esportate (richiamate da onclick inline in JSP) ---
+    window.toggleView = viewType => {
+        const isList = viewType === 'list';
+        document.querySelector('.catalog-grid')?.classList.toggle('list-view', isList);
+        document.getElementById('btn-list')?.classList.toggle('active', isList);
+        document.getElementById('btn-grid')?.classList.toggle('active', !isList);
+    };
 
-        if (btnGrid && btnList && catalogGrid) {
-            btnList.addEventListener('click', function() {
-                catalogGrid.classList.add('list-view');
-                btnList.classList.add('active');
-                btnGrid.classList.remove('active');
-            });
+    window.changePage = pageNum => {
+        document.getElementById('filter-page').value = pageNum;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
-            btnGrid.addEventListener('click', function() {
-                catalogGrid.classList.remove('list-view');
-                btnGrid.classList.add('active');
-                btnList.classList.remove('active');
-            });
-        }
-    }
-
-    // Funzione per gestire i click sulla paginazione via AJAX
-    function rebindPagination() {
-        const pageBtns = document.querySelectorAll('.pagination a');
-        pageBtns.forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                const pageNum = this.getAttribute('data-page');
-                if (pageNum) {
-                    document.getElementById('filter-page').value = pageNum;
-                    applyFilters();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            });
-        });
-    }
-
-    // Bind iniziale
-    rebindViewToggles();
-                rebindPagination();
-                if (typeof window.initProductCardsHover === 'function') { window.initProductCardsHover(); }
+    window.initProductCardsHover?.();
 });
