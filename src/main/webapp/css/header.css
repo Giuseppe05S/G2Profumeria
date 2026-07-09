@@ -1,19 +1,18 @@
-﻿/* =========================================
+/* =========================================
    HEADER & NAVBAR
    ========================================= */
-
-/* Container principale header */
+/* Contenitore principale dell'header */
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #ffffff; /* Default: bianco solido */
+    background-color: #ffffff;
     transition: background-color 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease, box-shadow 0.4s ease;
     border-bottom: 1px solid transparent;
 }
 
 header.scrolled {
-    background-color: rgba(255, 255, 255, 0.7); /* Effetto vetro quando si scorre */
+    background-color: rgba(255, 255, 255, 0.7); /* Per dare l'effetto vetro quando si scrolla */
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
@@ -44,9 +43,6 @@ header:hover, header.scrolled:hover {
 }
 
 
-.header_logo span {
-    display: none;
-}
 
 /* --- Barra di Ricerca --- */
 .search-container {
@@ -59,13 +55,99 @@ header:hover, header.scrolled:hover {
     padding-left: 15px;
     gap: 10px;
     width: 100%;
-    overflow: hidden;
+    position: relative;
 }
 
-.search-icon {
-    fill: #888;
-    flex-shrink: 0;
+.search-results-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin-top: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
 }
+
+.search-results-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--color-onyx);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background-color 0.2s ease;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.search-result-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.search-result-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-result-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.search-result-brand {
+    font-size: 0.8rem;
+    color: var(--color-ash-grey);
+}
+
+.search-result-item.no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-ash-grey);
+    font-style: italic;
+    justify-content: center;
+}
+
+.search-result-all {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    background-color: var(--color-soft-rose, #e0b3b1);
+    color: var(--color-brown-red, #a52a2a);
+    font-weight: 600;
+    text-decoration: none;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-result-all:hover {
+    background-color: var(--color-brown-red, #a52a2a);
+    color: #ffffff;
+}
+
 
 .search-input {
     flex: 1;
@@ -115,7 +197,9 @@ header:hover, header.scrolled:hover {
     align-items: center;
     padding: 0 5%;
     transform: translateY(-100%);
-    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    visibility: hidden;       /* nasconde contenuto incluse icone */
+    pointer-events: none;     /* impedisce click accidentali */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), visibility 0.4s;
     border-bottom: 1px solid rgba(0,0,0,0.1);
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
@@ -133,7 +217,9 @@ header:hover, header.scrolled:hover {
     align-items: center;
     padding: 0 5%;
     transform: translateY(0);
-    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), visibility 0s;
     border-bottom: 1px solid rgba(0,0,0,0.1);
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
@@ -164,7 +250,7 @@ header:hover, header.scrolled:hover {
 
 .close-search-btn:hover {
     transform: rotate(90deg);
-    color: var(--accent-gold);
+    color: var(--accent-primary);
 }
 
 .close-search-btn .navbar-icon {
@@ -232,12 +318,12 @@ nav.navbar::before {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: var(--accent-gold);
+    background-color: var(--accent-primary);
     transition: width 0.3s ease;
 }
 
 .nav-links .links a:hover {
-    color: var(--accent-gold);
+    color: var(--accent-primary);
 }
 
 .nav-links .links a:hover::after {
@@ -267,7 +353,7 @@ nav.navbar::before {
 }
 
 .nav-actions a:hover {
-    color: var(--accent-gold);
+    color: var(--accent-primary);
 }
 
 .nav-actions a:hover .navbar-icon {
@@ -373,7 +459,7 @@ nav.navbar::before {
     background-color: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    z-index: 2000; /* Z-index alto per metterlo in primo piano */
+    z-index: 2000;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -449,9 +535,6 @@ nav.navbar::before {
 }
 
 
-/* --- NEW SIDE CART REDESIGN --- */
-
-/* --- NEW SIDE CART REDESIGN --- */
 .side-cart {
     position: fixed;
     top: 0;
@@ -516,50 +599,9 @@ nav.navbar::before {
     border-radius: 4px;
 }
 
-/* Free Shipping Progress */
-.cart-free-shipping {
-    padding: 0 0 25px 0;
-}
-.cart-free-shipping-text {
-    font-size: 0.95rem;
-    color: #444;
-    margin-bottom: 15px;
-}
-.cart-free-shipping-progress {
-    width: 100%;
-    height: 6px;
-    background: #f0f0f0;
-    border-radius: 4px;
-    position: relative;
-}
-.cart-free-shipping-progress .progress-fill {
-    height: 100%;
-    background: repeating-linear-gradient(45deg, #000, #000 4px, #444 4px, #444 8px);
-    border-radius: 4px;
-    transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    position: relative;
-}
-.progress-star {
-    position: absolute;
-    right: -10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 20px;
-    height: 20px;
-    background: #000;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px #000;
-}
-.progress-star svg {
-    width: 10px;
-    height: 10px;
-}
 
-/* Notification Cart */
+
+/* Popup di notifica del carrello */
 .cart-notify-popup {
     display: none;
     align-items: center;
@@ -583,7 +625,7 @@ nav.navbar::before {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Cart Items */
+/* Voci del carrello */
 .cart-items {
     display: flex;
     flex-direction: column;
@@ -594,6 +636,7 @@ nav.navbar::before {
     padding: 15px;
     margin-bottom: 15px;
     border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: relative;
     border-radius: 8px;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
     background: #fff;
@@ -685,12 +728,14 @@ nav.navbar::before {
     display: flex;
     align-items: flex-start;
 }
-.cart-mini-item-remove:hover {
-    color: var(--color-brown-red, #a52a2a);
-    transform: scale(1.05);
+.cart-mini-item-remove:hover,
+.cart-mini-item-remove-icon:hover,
+.wishlist-remove-icon:hover {
+    color: var(--color-brown-red, #a52a2a) !important;
+    transform: scale(1.1);
 }
 
-/* Recommendations */
+/* Prodotti consigliati */
 .cart-recommendations {
     margin-bottom: 30px;
     padding: 20px 0 0;
@@ -891,7 +936,7 @@ nav.navbar::before {
 }
 
 
-/* Order Note Drawer */
+/* Note dell'ordine */
 .order-note-drawer {
     position: absolute;
     max-height: 75%;
@@ -986,11 +1031,11 @@ nav.navbar::before {
     pointer-events: none;
 }
 
-/* Make cart items scrollable and recommendations fixed at bottom of cart body */
+
 .side-cart .cart-body {
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* we want inner elements to scroll */
+    overflow: hidden;
 }
 
 .side-cart .cart-items {
@@ -1010,7 +1055,7 @@ nav.navbar::before {
     z-index: 5;
 }
 
-/* Thinner recommendations */
+
 .cart-recommendations-header {
     margin-bottom: 8px !important;
 }
@@ -1038,13 +1083,13 @@ nav.navbar::before {
     pointer-events: none;
 }
 
-/* Make cart items scrollable and recommendations fixed at bottom of cart body */
+
 .side-cart .cart-body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    flex: 1; /* CRITICAL for scrolling */
-    padding-bottom: 0; /* Removing extra padding at the bottom */
+    flex: 1;
+    padding-bottom: 0;
 }
 
 .side-cart .cart-items {

@@ -6,85 +6,92 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profumeria G2 - Catalogo</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product_cards.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <jsp:include page="/include/header.jsp" />
     <main class="catalog-container">
 
+        
         <aside class="catalog-sidebar">
-            <h3>Filtra per</h3>
-            <p style="color: #888; font-size: 0.9rem;">(Filtri in costruzione...)</p>
+            <h3 style="margin-bottom: 20px; font-family: 'Philosopher', serif; font-size: 1.5rem;">Filtri</h3>
+            <form id="filter-form">
+                <input type="hidden" name="page" id="filter-page" value="${currentPage != null ? currentPage : 1}">
+                <input type="hidden" name="brandId" value="${param.brandId != null ? param.brandId : ''}">
+                
+                <div class="filter-group">
+                    <h4>Ordina per</h4>
+                    <select name="sort" class="filter-select">
+                        <option value="pop">Popolarità (Voti alti)</option>
+                        <option value="price_asc">Prezzo: Crescente</option>
+                        <option value="price_desc">Prezzo: Decrescente</option>
+                        <option value="name_asc">Nome: A-Z</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Prezzo</h4>
+                    <div class="price-inputs">
+                        <input type="number" name="prezzoMinimo" placeholder="Min &euro;" min="0" step="1">
+                        <span>-</span>
+                        <input type="number" name="prezzoMassimo" placeholder="Max &euro;" min="0" step="1">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Genere</h4>
+                    <label class="filter-checkbox"><input type="checkbox" name="genere" value="Maschile"> Uomo</label>
+                    <label class="filter-checkbox"><input type="checkbox" name="genere" value="Femminile"> Donna</label>
+                    <label class="filter-checkbox"><input type="checkbox" name="genere" value="Unisex"> Unisex</label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Concentrazione</h4>
+                    <label class="filter-checkbox"><input type="checkbox" name="concentrazione" value="Eau de Parfum"> EDP</label>
+                    <label class="filter-checkbox"><input type="checkbox" name="concentrazione" value="Eau de Toilette"> EDT</label>
+                    <label class="filter-checkbox"><input type="checkbox" name="concentrazione" value="Extrait de Parfum"> Extrait</label>
+                    <label class="filter-checkbox"><input type="checkbox" name="concentrazione" value="Acqua di Colonia"> Cologne</label>
+                </div>
+
+                <c:if test="${empty param.brandId}">
+                <div class="filter-group">
+                    <h4>Brand</h4>
+                    <div class="brand-scroll-list">
+                        <c:forEach items="${allBrands}" var="b">
+                            <label class="filter-checkbox"><input type="checkbox" name="brandIds" value="${b.id}"> ${b.nome}</label>
+                        </c:forEach>
+                    </div>
+                </div>
+                </c:if>
+            </form>
         </aside>
 
-        <section class="catalog-content">
 
-            <div class="catalog-controls">
-                <div class="results-count">
-                    <span>Risultati: 9 fragranze</span>
-                </div>
-
-                <div class="controls-actions">
-                    <div class="sort-by">
-                        <label for="ordinamento">Ordina per:</label>
-                        <select id="ordinamento" name="ordinamento">
-                            <option value="rilevanza">Rilevanza</option>
-                            <option value="prezzo_asc">Prezzo: Crescente</option>
-                            <option value="prezzo_desc">Prezzo: Decrescente</option>
-                            <option value="novita">Novità</option>
-                        </select>
-                    </div>
-
-                    <div class="view-toggles">
-                        <button class="view-btn active" id="btn-grid" title="Vista a Griglia">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                        </button>
-                        <button class="view-btn" id="btn-list" title="Vista a Lista">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="catalog-grid">
-                <jsp:include page="/include/card_prodotto.jsp" />
-                <jsp:include page="/include/card_prodotto.jsp" />
-                <jsp:include page="/include/card_prodotto.jsp" />
-                <jsp:include page="/include/card_prodotto.jsp" />
-                <jsp:include page="/include/card_prodotto.jsp" />
-                <jsp:include page="/include/card_prodotto.jsp" />
-            </div>
-
+        
+        <section class="catalog-content" id="catalog-content-wrapper">
+            <jsp:include page="/include/catalog_results.jsp" />
         </section>
+
 
     </main>
 
     <jsp:include page="/include/footer.jsp" />
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const btnGrid = document.getElementById('btn-grid');
-            const btnList = document.getElementById('btn-list');
-            const catalogGrid = document.querySelector('.catalog-grid');
-
-            // Quando clicco "Lista"
-            btnList.addEventListener('click', function() {
-                catalogGrid.classList.add('list-view'); // Attiva lo stile lista nel CSS
-                btnList.classList.add('active');        // Colora il bottone di oro
-                btnGrid.classList.remove('active');     // Spegne l'altro bottone
-            });
-
-            // Quando clicco "Griglia"
-            btnGrid.addEventListener('click', function() {
-                catalogGrid.classList.remove('list-view'); // Torna alla griglia
-                btnGrid.classList.add('active');           // Colora il bottone di oro
-                btnList.classList.remove('active');        // Spegne l'altro bottone
-            });
-        });
-    </script>
+    
+    <script src="${pageContext.request.contextPath}/js/catalog_filters.js"></script>
 </body>
+
 </html>
+

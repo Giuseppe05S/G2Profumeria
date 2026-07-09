@@ -68,7 +68,7 @@
    data-name="<%= name %>" 
    data-price="<%= price.replace(",", ".") %>" 
    data-format="<%= format %>" 
-   data-id-formato="${requestScope.currentProfumo.formati[0].id}"
+   data-id-formato="${requestScope.currentProfumo != null && requestScope.currentProfumo.defaultFormato != null ? requestScope.currentProfumo.defaultFormato.id : (not empty param.idFormato ? param.idFormato : '')}"
    data-brand="${requestScope.currentProfumo != null ? requestScope.currentProfumo.nomeBrand : param.brand}"
    data-collection="${requestScope.currentProfumo != null ? requestScope.currentProfumo.collezione : ''}"
    data-pricemax='<%= priceMax != null ? priceMax : "" %>'

@@ -291,7 +291,7 @@
     font-size: 1rem;
     color: #e0e0e0;
 }
-.card-rating .star.filled, .card-rating .star.half { color: var(--accent-gold); }
+.card-rating .star.filled, .card-rating .star.half { color: var(--accent-primary); }
 .card-rating .rating-count {
     font-size: 0.75rem;
     color: #999;
