@@ -88,16 +88,18 @@
         </c:if>
         
         <li class="brand-item" data-name="${fn:toLowerCase(brand.nome)}" data-origin="${not empty brand.paese ? fn:toLowerCase(brand.paese) : 'sconosciuto'}">
-            <div class="custom-card">
-                <div class="custom-card-img-wrap">
-                    <img src="${pageContext.request.contextPath}/${brand.urlLogo}" alt="${brand.nome}" loading="lazy">
+            <a href="${pageContext.request.contextPath}/catalogo?brandId=${brand.id}" title="${brand.nome}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="custom-card">
+                    <div class="custom-card-img-wrap">
+                        <img src="${pageContext.request.contextPath}/${brand.urlLogo}" alt="${brand.nome}" loading="lazy">
+                    </div>
+                    <div class="custom-card-body">
+                        <h3 class="custom-card-title">
+                            <span>${brand.nome}</span>
+                        </h3>
+                    </div>
                 </div>
-                <div class="custom-card-body">
-                    <h3 class="custom-card-title">
-                        <a href="${pageContext.request.contextPath}/catalog?brandId=${brand.id}" title="${brand.nome}"><span>${brand.nome}</span></a>
-                    </h3>
-                </div>
-            </div>
+            </a>
         </li>
     </c:forEach>
     <c:if test="${not empty currentLetter}">
