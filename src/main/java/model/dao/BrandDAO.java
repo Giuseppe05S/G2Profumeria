@@ -75,4 +75,67 @@ public class BrandDAO {
 
         return marchio;
     }
+
+    public void doSave(BrandBean marchio) {
+        String querySql = "INSERT INTO brand (id, nome, url, url_logo, paese, attivita_principale, sito_web, societa_controllante, descrizione, conteggio_profumi) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(querySql)) {
+             
+            if (marchio.getId() == null || marchio.getId().trim().isEmpty()) {
+                marchio.setId("BR" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+            }
+
+            dichiarazione.setString(1, marchio.getId());
+            dichiarazione.setString(2, marchio.getNome());
+            dichiarazione.setString(3, marchio.getUrl());
+            dichiarazione.setString(4, marchio.getUrlLogo());
+            dichiarazione.setString(5, marchio.getPaese());
+            dichiarazione.setString(6, marchio.getAttivitaPrincipale());
+            dichiarazione.setString(7, marchio.getSitoWeb());
+            dichiarazione.setString(8, marchio.getSocietaControllante());
+            dichiarazione.setString(9, marchio.getDescrizione());
+            dichiarazione.setInt(10, marchio.getConteggioProfumi());
+
+            dichiarazione.executeUpdate();
+        } catch (SQLException eccezione) {
+            eccezione.printStackTrace();
+            throw new RuntimeException("Errore durante l'inserimento del brand.", eccezione);
+        }
+    }
+
+    public void doUpdate(BrandBean marchio) {
+        String querySql = "UPDATE brand SET nome=?, url=?, url_logo=?, paese=?, attivita_principale=?, sito_web=?, societa_controllante=?, descrizione=?, conteggio_profumi=? WHERE id=?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(querySql)) {
+
+            dichiarazione.setString(1, marchio.getNome());
+            dichiarazione.setString(2, marchio.getUrl());
+            dichiarazione.setString(3, marchio.getUrlLogo());
+            dichiarazione.setString(4, marchio.getPaese());
+            dichiarazione.setString(5, marchio.getAttivitaPrincipale());
+            dichiarazione.setString(6, marchio.getSitoWeb());
+            dichiarazione.setString(7, marchio.getSocietaControllante());
+            dichiarazione.setString(8, marchio.getDescrizione());
+            dichiarazione.setInt(9, marchio.getConteggioProfumi());
+            dichiarazione.setString(10, marchio.getId());
+
+            dichiarazione.executeUpdate();
+        } catch (SQLException eccezione) {
+            eccezione.printStackTrace();
+            throw new RuntimeException("Errore durante l'aggiornamento del brand.", eccezione);
+        }
+    }
+
+    public void doDelete(String id) {
+        String querySql = "DELETE FROM brand WHERE id=?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(querySql)) {
+            
+            dichiarazione.setString(1, id);
+            dichiarazione.executeUpdate();
+        } catch (SQLException eccezione) {
+            eccezione.printStackTrace();
+            throw new RuntimeException("Errore durante l'eliminazione del brand.", eccezione);
+        }
+    }
 }

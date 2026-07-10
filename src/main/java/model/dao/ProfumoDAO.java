@@ -40,7 +40,7 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveAll() {
         List<ProfumoBean> lista = new ArrayList<>();
-        String sql = "SELECT * FROM profumi LIMIT 50"; // Limitato per evitare sovraccarichi in visualizzazione iniziale
+        String sql = "SELECT * FROM profumi LIMIT 100";
         try (Connection connessione = ConPool.getConnection();
              PreparedStatement dichiarazione = connessione.prepareStatement(sql);
              ResultSet risultato = dichiarazione.executeQuery()) {
@@ -530,6 +530,94 @@ public class ProfumoDAO {
             throw new RuntimeException("Errore ricerca ajax", e);
         }
         return lista;
+    }
+
+    public void doSave(ProfumoBean profumo) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO profumi (id_profumo, nome, id_marchio, anno_uscita, genere, concentrazione, collezione, foto_principale, scheda_info, descrizione, citazione, media_voti, numero_voti, statistiche_community, pro_e_contro, immagini_prodotto) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+            
+            // Generate a random ID if it's missing (assuming the format PR-xxx)
+            if (profumo.getIdProfumo() == null || profumo.getIdProfumo().trim().isEmpty()) {
+                profumo.setIdProfumo("PR" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+            }
+
+            ps.setString(1, profumo.getIdProfumo());
+            ps.setString(2, profumo.getNome());
+            ps.setString(3, profumo.getIdMarchio());
+            ps.setString(4, profumo.getAnnoUscita());
+            ps.setString(5, profumo.getGenere());
+            ps.setString(6, profumo.getConcentrazione());
+            ps.setString(7, profumo.getCollezione());
+            ps.setString(8, profumo.getFotoPrincipale());
+            ps.setString(9, profumo.getSchedaInfo());
+            ps.setString(10, profumo.getDescrizione());
+            ps.setString(11, profumo.getCitazione());
+            ps.setDouble(12, profumo.getMediaVoti());
+            ps.setInt(13, profumo.getNumeroVoti());
+            ps.setString(14, profumo.getStatisticheCommunity());
+            ps.setString(15, profumo.getProEContro());
+            ps.setString(16, profumo.getImmaginiProdotto());
+
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore inserimento profumo", e);
+        }
+    }
+
+    public void doUpdate(ProfumoBean profumo) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                    "UPDATE profumi SET nome=?, id_marchio=?, anno_uscita=?, genere=?, concentrazione=?, collezione=?, foto_principale=?, scheda_info=?, descrizione=?, citazione=?, media_voti=?, numero_voti=?, statistiche_community=?, pro_e_contro=?, immagini_prodotto=? WHERE id_profumo=?");
+            
+            ps.setString(1, profumo.getNome());
+            ps.setString(2, profumo.getIdMarchio());
+            ps.setString(3, profumo.getAnnoUscita());
+            ps.setString(4, profumo.getGenere());
+            ps.setString(5, profumo.getConcentrazione());
+            ps.setString(6, profumo.getCollezione());
+            ps.setString(7, profumo.getFotoPrincipale());
+            ps.setString(8, profumo.getSchedaInfo());
+            ps.setString(9, profumo.getDescrizione());
+            ps.setString(10, profumo.getCitazione());
+            ps.setDouble(11, profumo.getMediaVoti());
+            ps.setInt(12, profumo.getNumeroVoti());
+            ps.setString(13, profumo.getStatisticheCommunity());
+            ps.setString(14, profumo.getProEContro());
+            ps.setString(15, profumo.getImmaginiProdotto());
+            ps.setString(16, profumo.getIdProfumo());
+
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore aggiornamento profumo", e);
+        }
+    }
+
+    public void doDelete(String idProfumo) {
+        try (Connection con = ConPool.getConnection()) {
+            // Eliminiamo anche le dipendenze nella tabella ponte (opzionale, ma sicuro se DB non ha cascade)
+            PreparedStatement psNotes = con.prepareStatement("DELETE FROM profumi_note WHERE id_profumo=?");
+            psNotes.setString(1, idProfumo);
+            psNotes.executeUpdate();
+
+            PreparedStatement psAccords = con.prepareStatement("DELETE FROM profumi_accordi WHERE id_profumo=?");
+            psAccords.setString(1, idProfumo);
+            psAccords.executeUpdate();
+            
+            PreparedStatement psProfumieri = con.prepareStatement("DELETE FROM profumi_profumieri WHERE id_profumo=?");
+            psProfumieri.setString(1, idProfumo);
+            psProfumieri.executeUpdate();
+            
+            PreparedStatement psFormati = con.prepareStatement("DELETE FROM formati_prodotto WHERE id_profumo=?");
+            psFormati.setString(1, idProfumo);
+            psFormati.executeUpdate();
+
+            PreparedStatement ps = con.prepareStatement("DELETE FROM profumi WHERE id_profumo=?");
+            ps.setString(1, idProfumo);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore eliminazione profumo", e);
+        }
     }
 }
 

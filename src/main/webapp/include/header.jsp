@@ -55,8 +55,8 @@
                 <svg class="navbar-icon"><use href="#icon-heart"></use></svg>
                 <span class="wishlist-dot" id="overlayWishlistDot"></span>
             </a>
-            <a href="${pageContext.request.contextPath}${empty sessionScope.utente ? '/login' : '/profilo'}"
-               aria-label="${empty sessionScope.utente ? 'Accedi' : 'Profilo'}"
+            <a href="${pageContext.request.contextPath}${empty sessionScope.utente ? '/login' : (sessionScope.utente.ruolo eq 'admin' ? '/view/admin_dashboard.jsp' : '/profilo')}"
+               aria-label="${empty sessionScope.utente ? 'Accedi' : (sessionScope.utente.ruolo eq 'admin' ? 'Amministrazione' : 'Profilo')}"
                class="nav-icon-container user-nav-link">
                 <svg class="navbar-icon"><use href="#icon-user"></use></svg>
             </a>
@@ -115,8 +115,8 @@
                 <svg class="navbar-icon"><use href="#icon-heart"></use></svg>
                 <span class="wishlist-dot" id="wishlistDot"></span>
             </a>
-            <a href="${pageContext.request.contextPath}${empty sessionScope.utente ? '/login' : '/profilo'}"
-               aria-label="${empty sessionScope.utente ? 'Accedi' : 'Profilo'}"
+            <a href="${pageContext.request.contextPath}${empty sessionScope.utente ? '/login' : (sessionScope.utente.ruolo eq 'admin' ? '/view/admin_dashboard.jsp' : '/profilo')}"
+               aria-label="${empty sessionScope.utente ? 'Accedi' : (sessionScope.utente.ruolo eq 'admin' ? 'Amministrazione' : 'Profilo')}"
                class="nav-icon-container user-nav-link">
                 <svg class="navbar-icon"><use href="#icon-user"></use></svg>
             </a>

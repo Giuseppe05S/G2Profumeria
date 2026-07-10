@@ -15,16 +15,26 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String password=request.getParameter("password");
-        String email=request.getParameter("email");
-        //Controlli con il db
-        /*
-        * Se corretto
-        * HTTPSession session=request.getSession()
-        * session.setAttribute("utenteLoggato", true);
-        * (Nella realtà, qui metterai l'oggetto utente e non la scritta utenteloggato)
-        */
-        //Rimanda poi alla home page
-        response.sendRedirect(request.getContextPath() + "/");
+        String password = request.getParameter("password");
+        String email = request.getParameter("email");
+        
+        model.dao.UtenteDAO utenteDAO = new model.dao.UtenteDAO();
+        model.bean.UtenteBean utente = utenteDAO.doRetrieveByEmail(email);
+        
+        // Per ora facciamo un controllo semplice della password
+        if (utente != null && utente.getPasswordHash().equals(password)) {
+            HttpSession session = request.getSession();
+            session.setAttribute("utente", utente);
+            session.setAttribute("utenteLoggato", true);
+            
+            if ("admin".equalsIgnoreCase(utente.getRuolo())) {
+                response.sendRedirect(request.getContextPath() + "/view/admin_dashboard.jsp");
+            } else {
+                response.sendRedirect(request.getContextPath() + "/");
+            }
+        } else {
+            request.setAttribute("errore", "Email o password errati");
+            request.getRequestDispatcher("/view/login.jsp").forward(request, response);
+        }
     }
 }
