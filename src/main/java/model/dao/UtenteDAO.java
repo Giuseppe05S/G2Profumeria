@@ -70,7 +70,7 @@ public class UtenteDAO {
             dichiarazione.setString(5, utente.getTelefono());
             dichiarazione.setString(6, utente.getRuolo() != null ? utente.getRuolo() : "cliente");
             dichiarazione.executeUpdate();
-            
+
             try (ResultSet rs = dichiarazione.getGeneratedKeys()) {
                 if (rs.next()) {
                     utente.setId(rs.getInt(1));
