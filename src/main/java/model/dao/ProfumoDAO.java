@@ -127,8 +127,7 @@ public class ProfumoDAO {
         return null;
     }
 
-    
-                public List<ProfumoBean> doRetrieveCollezione(String collezione, String idMarchio, String idProfumoEscluso, int limit) {
+    public List<ProfumoBean> doRetrieveCollezione(String collezione, String idMarchio, String idProfumoEscluso, int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
         String query = "SELECT p.*, b.nome as brand_name " +
                        "FROM profumi p " +
@@ -232,7 +231,7 @@ public class ProfumoDAO {
         }
     }
 
-    private int setFilterParameters(java.sql.PreparedStatement stmt, int startIndex, List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo) throws java.sql.SQLException {
+    private int setFilterParameters(PreparedStatement stmt, int startIndex, List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo) throws java.sql.SQLException {
         int index = startIndex;
         if (brandIds != null && !brandIds.isEmpty()) {
             for (String b : brandIds) {
@@ -446,8 +445,8 @@ public class ProfumoDAO {
         return null;
     }
 
-    private java.util.List<AccordoBean> doRetrieveAccordi(String idProfumo, Connection connessione) throws SQLException {
-        java.util.List<AccordoBean> lista = new java.util.ArrayList<>();
+    private List<AccordoBean> doRetrieveAccordi(String idProfumo, Connection connessione) throws SQLException {
+        List<AccordoBean> lista = new ArrayList<>();
         String sql = "SELECT a.*, pa.intensita FROM accordi a JOIN profumi_accordi pa ON a.id = pa.id_accordo WHERE pa.id_profumo = ? ORDER BY pa.intensita DESC";
         try (PreparedStatement stmt = connessione.prepareStatement(sql)) {
             stmt.setString(1, idProfumo);
@@ -466,8 +465,8 @@ public class ProfumoDAO {
         return lista;
     }
 
-    private java.util.List<ProfumiereBean> doRetrieveProfumieri(String idProfumo, Connection connessione) throws SQLException {
-        java.util.List<ProfumiereBean> lista = new java.util.ArrayList<>();
+    private List<ProfumiereBean> doRetrieveProfumieri(String idProfumo, Connection connessione) throws SQLException {
+        List<ProfumiereBean> lista = new ArrayList<>();
         String sql = "SELECT p.* FROM profumieri p JOIN profumi_profumieri pp ON p.id = pp.id_profumiere WHERE pp.id_profumo = ?";
         try (PreparedStatement stmt = connessione.prepareStatement(sql)) {
             stmt.setString(1, idProfumo);

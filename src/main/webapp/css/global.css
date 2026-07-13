@@ -37,7 +37,6 @@ html {
 
     /* Assegnazione colori al tema */
     --text-dark: var(--color-onyx);
-    --accent-gold: var(--color-brown-red);
     --accent-primary: var(--color-brown-red);
     --accent-hover: var(--color-chestnut);
     --bg-light: var(--color-warm-white);
@@ -107,11 +106,6 @@ sup {
 }
 
 
-
-
-
-
-/* GENERIC CAROUSEL (extracted from product.css) */
 .carousel-wrapper {
     position: relative;
     display: flex;
@@ -125,8 +119,8 @@ sup {
     overflow-x: auto;
     scroll-behavior: smooth;
     padding: 20px 10px;
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
     cursor: default;
 }
 .carousel-track::-webkit-scrollbar {

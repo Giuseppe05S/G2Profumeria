@@ -707,101 +707,7 @@
     color: var(--color-onyx);
 }
 
-/* --- MODALE LIGHTBOX --- */
-.lightbox-modal {
-    display: none;
-    position: fixed;
-    z-index: 99999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(20, 20, 20, 0.95);
-    backdrop-filter: blur(8px);
-}
-.lightbox-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.lightbox-close {
-    position: absolute;
-    top: 25px;
-    right: 40px;
-    color: #fff;
-    font-size: 45px;
-    font-weight: 300;
-    cursor: pointer;
-    z-index: 100000;
-    transition: color 0.3s ease;
-}
-.lightbox-close:hover {
-    color: #fff;
-}
-.lightbox-content-container {
-    position: relative;
-    max-width: 85vw;
-    max-height: 90vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.lightbox-image {
-    max-width: 100%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 4px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    animation: zoomInModal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes zoomInModal {
-    from {
-        transform: scale(0.9);
-    opacity: 0;
-    }
-    to {
-        transform: scale(1);
-    opacity: 1;
-    }
-}
-.lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255,255,255,0.08);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    font-size: 24px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100000;
-}
-.lightbox-nav:hover {
-    background: rgba(255,255,255,0.2);
-    transform: translateY(-50%) scale(1.05);
-}
-.lightbox-prev {
-    left: 40px;
-}
-.lightbox-next {
-    right: 40px;
-}
-.lightbox-counter {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #fff;
-    font-size: 1.15rem;
-    letter-spacing: 2px;
-    font-family: 'Playfair Display', serif;
-}
+
 
 /* --- CAROSELLO COLLEZIONE --- */
 .collection-carousel-section {
@@ -984,7 +890,7 @@
     font-weight: 500 !important;
 }
 
-/* --- FIX LONGEVITY TOOLTIP CLIPPING (OVERFLOW HIDDEN IN ACCORDION) --- */
+/* Tooltip Longevità */
 .community-stats-container .community-stat-group:first-child .info-tooltip .tooltip-text {
     bottom: auto !important;
     top: 150% !important;
@@ -1449,21 +1355,6 @@
     color: var(--color-brown-red);
 }
 
-/* Fix Lightbox Nav */
-.lightbox-nav {
-    position: fixed !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    z-index: 100000 !important;
-}
-
-.lightbox-prev {
-    left: 20px !important;
-}
-
-.lightbox-next {
-    right: 20px !important;
-}
 
 /* ========================================================================= */
 /*  LAYOUT COLONNA DESTRA */
@@ -1920,14 +1811,6 @@
     box-shadow: 0 6px 15px rgba(162, 44, 41, 0.25), 0 3px 8px rgba(224, 179, 177, 0.15);
 }
 
-/* --- ICONA CONFRONTA CON HOVER ROSSO --- */
-.compare-hover-btn {
-    transition: color 0.3s ease;
-}
-.compare-hover-btn:hover .compare-icon,
-.compare-hover-btn:hover .compare-text {
-    color: var(--color-brown-red, red) !important;
-}
 
 /* -------------------------------------------------------- */
 
@@ -2056,14 +1939,14 @@
 }
 
 
-/* FIX CUORE WISHLIST COLORATO */
+/* Cuore Wishlist Attivo */
 .add-to-wishlist-trigger.added svg, .heart-icon.icon-filled {
     stroke: var(--color-brown-red) !important;
     fill: var(--color-brown-red) !important;
     color: var(--color-brown-red) !important;
 }
 
-/* FIX ANIMAZIONE HOVER PULSANTI FORMATO */
+/* Hover Formato */
 .variant-button:hover {
     border-color: var(--color-onyx, #333) !important;
     background-color: var(--color-warm-white, #fdfbf7) !important;
@@ -2074,7 +1957,7 @@
     transition: all 0.3s ease !important;
 }
 
-/* FIX STATO ATTIVO PULSANTI FORMATO */
+/* Formato Attivo */
 .variant-button.active {
     background-color: var(--color-onyx, #333) !important;
     border-color: var(--color-onyx, #333) !important;
@@ -2085,7 +1968,7 @@
     color: #ffffff !important;
 }
 
-/* FIX HOVER CUORE CON RIEMPIMENTO */
+/* Hover Cuore Pieno */
 .product-info-wishlist:hover svg {
     fill: var(--color-brown-red) !important;
     stroke: var(--color-brown-red) !important;
@@ -2126,7 +2009,7 @@
     height: 300px;
     border-radius: 20px;
     overflow: hidden;
-    margin-bottom: -100px;
+    margin-bottom: -50px;
     z-index: 1;
 }
 
@@ -2134,7 +2017,7 @@
     .brand-story-image-container {
         height: 450px;
         border-radius: 32px;
-        margin-bottom: -150px;
+        margin-bottom: -70px;
     }
     
     .brand-story-title {
@@ -2159,7 +2042,7 @@
     width: 90%;
     box-shadow: 0 15px 40px rgba(0,0,0,0.08);
     text-align: center;
-    margin: -80px auto 0 auto;
+    margin: -40px auto 0 auto;
 }
 
 .brand-story-logo-circle {
@@ -2305,3 +2188,4 @@
 .brand-banner-slide.active {
     opacity: 1;
 }
+
