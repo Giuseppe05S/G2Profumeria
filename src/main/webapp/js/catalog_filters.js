@@ -54,4 +54,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.initProductCardsHover?.();
+    
+    // Script per apertura e chiusura dei filtri
+    const mobileFilterOpen = document.getElementById('mobile-filter-open');
+    const mobileFilterClose = document.getElementById('mobile-filter-close');
+    const mobileFilterOverlay = document.getElementById('mobile-filter-overlay');
+    const catalogSidebar = document.getElementById('catalog-sidebar');
+    
+    const toggleFilters = () => {
+        if(catalogSidebar) catalogSidebar.classList.toggle('open');
+        if(mobileFilterOverlay) mobileFilterOverlay.classList.toggle('show');
+    };
+    
+    if(mobileFilterOpen) mobileFilterOpen.addEventListener('click', toggleFilters);
+    if(mobileFilterClose) mobileFilterClose.addEventListener('click', toggleFilters);
+    if(mobileFilterOverlay) mobileFilterOverlay.addEventListener('click', toggleFilters);
 });

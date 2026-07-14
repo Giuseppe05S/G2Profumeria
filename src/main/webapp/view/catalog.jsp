@@ -17,17 +17,26 @@
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product_cards.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog.css?v=2">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <jsp:include page="/include/header.jsp" />
     <main class="catalog-container">
-
         
-        <aside class="catalog-sidebar">
-            <h3 style="margin-bottom: 20px; font-family: 'Philosopher', serif; font-size: 1.5rem;">Filtri</h3>
+        <!-- Bottone apertura filtri (solo mobile) -->
+        <button type="button" id="mobile-filter-open" class="mobile-filter-open-btn">
+            <i class="fa-solid fa-sliders"></i> Filtra e Ordina
+        </button>
+        <!-- Overlay scuro -->
+        <div id="mobile-filter-overlay" class="filter-overlay"></div>
+
+        <aside class="catalog-sidebar" id="catalog-sidebar">
+            <div class="sidebar-header-mobile">
+                <h3 style="margin-bottom: 20px; font-family: 'Philosopher', serif; font-size: 1.5rem;">Filtri</h3>
+                <button type="button" id="mobile-filter-close" class="mobile-filter-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
             <form id="filter-form">
                 <input type="hidden" name="page" id="filter-page" value="${currentPage != null ? currentPage : 1}">
                 
@@ -152,7 +161,7 @@
 
     <jsp:include page="/include/footer.jsp" />
     
-    <script src="${pageContext.request.contextPath}/js/catalog_filters.js"></script>
+    <script src="${pageContext.request.contextPath}/js/catalog_filters.js?v=3"></script>
 </body>
 
 </html>

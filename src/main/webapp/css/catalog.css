@@ -337,3 +337,123 @@
     background-color: #c7a17a;
     border-radius: 3px;
 }
+
+/* =========================================
+   OFF-CANVAS FILTERS (Mobile)
+   ========================================= */
+
+.mobile-filter-open-btn,
+.mobile-filter-close-btn,
+.filter-overlay,
+.sidebar-header-mobile {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE (Mobile & Tablet)
+   ========================================= */
+
+@media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 992px) {
+    .catalog-container { grid-template-columns: 1fr; position: relative; }
+    
+    /* Bottone Apertura */
+    .mobile-filter-open-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 15px;
+        background: #111;
+        color: #fff;
+        border: none;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin-bottom: 25px;
+        border-radius: 4px;
+        transition: background 0.2s;
+    }
+    .mobile-filter-open-btn:active { background: #333; }
+    
+    /* Overlay */
+    .filter-overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1040;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .filter-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Sidebar Off-Canvas */
+    .catalog-sidebar {
+        position: fixed;
+        top: 0;
+        left: -320px; /* Nascosta fuori schermo */
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background: #fff;
+        z-index: 1050;
+        overflow-y: auto;
+        padding: 20px;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+    }
+    .catalog-sidebar.open {
+        left: 0;
+    }
+    
+    /* Header della Sidebar con la X */
+    .sidebar-header-mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+    .sidebar-header-mobile h3 { margin-bottom: 0 !important; }
+    
+    .mobile-filter-close-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.6rem;
+        cursor: pointer;
+        color: #333;
+        padding: 5px;
+    }
+    
+    /* Nascondo il vecchio h3 statico se serve, ma avendolo messo dentro sidebar-header-mobile va bene tenerlo lì */
+    .catalog-sidebar > h3:not(.sidebar-header-mobile h3) { display: none; }
+}
+
+@media (max-width: 768px) {
+    .view-toggles { display: none; }
+    .catalog-container {
+        padding: 30px 15px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid { grid-template-columns: repeat(1, 1fr); }
+    .catalog-grid { grid-template-columns: repeat(1, 1fr); }
+}

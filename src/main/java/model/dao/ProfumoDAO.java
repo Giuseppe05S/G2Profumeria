@@ -14,6 +14,7 @@ import model.bean.AccordoBean;
 import model.dao.FormatoProdottoDAO;
 import model.bean.NotaOlfattivaBean;
 import model.bean.ProfumiereBean;
+import model.bean.FormatoProdottoBean;
 
 public class ProfumoDAO {
     
@@ -91,7 +92,7 @@ public class ProfumoDAO {
                     bean.setNomeBrand(risultato.getString("brand_name"));
                     
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -137,12 +138,12 @@ public class ProfumoDAO {
             ps_stmt.setString(3, idProfumoEscluso);
             ps_stmt.setInt(4, limit);
             try (ResultSet rs = ps_stmt.executeQuery()) {
-                model.dao.FormatoProdottoDAO fDao = new model.dao.FormatoProdottoDAO();
-                while (rs.next()) {
+                FormatoProdottoDAO fDao = new FormatoProdottoDAO();
+                while (rs.next()){
                     ProfumoBean bean = mappaRisultato(rs);
                     bean.setNomeBrand(rs.getString("brand_name"));
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -170,7 +171,7 @@ public class ProfumoDAO {
             ps_stmt.setString(1, idProfumo);
             ps_stmt.setInt(2, limit);
             try (ResultSet rs = ps_stmt.executeQuery()) {
-                model.dao.FormatoProdottoDAO fDao = new model.dao.FormatoProdottoDAO();
+                FormatoProdottoDAO fDao = new FormatoProdottoDAO();
                 while (rs.next()) {
                     ProfumoBean bean = mappaRisultato(rs);
                     bean.setNomeBrand(rs.getString("brand_name"));
@@ -349,12 +350,14 @@ public class ProfumoDAO {
                     bean.setNomeBrand(risultato.getString("nomeBrand"));
                     bean.setPrezzoMinimo(risultato.getDouble("prezzoMinimo"));
                     double ps = risultato.getDouble("prezzoScontato");
-                    if (!risultato.wasNull()) bean.setPrezzoScontato(ps);
+                    if (!risultato.wasNull())
+                        bean.setPrezzoScontato(ps);
                     int fml = risultato.getInt("formatoMl");
-                    if (!risultato.wasNull()) bean.setFormatoMl(fml);
+                    if (!risultato.wasNull())
+                        bean.setFormatoMl(fml);
                     
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -450,7 +453,7 @@ public class ProfumoDAO {
                     FormatoProdottoDAO fDao = new FormatoProdottoDAO();
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
                     
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());

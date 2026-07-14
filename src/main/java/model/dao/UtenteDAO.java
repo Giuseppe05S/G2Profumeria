@@ -56,7 +56,7 @@ public class UtenteDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Errore recupero utente per id", e);
+            throw new RuntimeException("Errore recupero utente by id", e);
         }
         return null;
     }

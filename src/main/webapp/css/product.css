@@ -2189,3 +2189,24 @@
     opacity: 1;
 }
 
+
+
+/* =========================================
+   RESPONSIVE (Mobile & Tablet)
+   ========================================= */
+@media (max-width: 992px) {
+    .product-detail-container, .product-details-bottom {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .product-gallery { flex-direction: column-reverse; }
+    .thumbnail-list {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+    }
+    .thumb { width: 70px; }
+}
+@media (max-width: 600px) {
+    .product-info .product-title { font-size: 2.2rem; }
+}

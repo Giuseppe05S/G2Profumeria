@@ -41,7 +41,8 @@
 
                 <label>Stato Ordine</label>
                 <select name="stato" class="form-control" required>
-                    <option value="in elaborazione" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("in elaborazione") ? "selected" : "" %>>In elaborazione</option>
+                    <option value="in_attesa" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("in_attesa") ? "selected" : "" %>>In attesa</option>
+                    <option value="pagato" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("pagato") ? "selected" : "" %>>Pagato</option>
                     <option value="spedito" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("spedito") ? "selected" : "" %>>Spedito</option>
                     <option value="consegnato" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("consegnato") ? "selected" : "" %>>Consegnato</option>
                     <option value="annullato" <%= isEdit && o.getStato() != null && o.getStato().equalsIgnoreCase("annullato") ? "selected" : "" %>>Annullato</option>
