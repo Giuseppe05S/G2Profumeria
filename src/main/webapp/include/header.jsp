@@ -8,7 +8,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
 
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css?v=<%= System.currentTimeMillis() %>">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
     <symbol id="icon-search" viewBox="0 0 24 24" stroke-width="1.5">
@@ -88,6 +88,12 @@
             <button id="cartNotificationOpen" class="cart-notification-link">VISUALIZZA CARRELLO</button>
         </div>
 
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Apri menu">
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
         <div class="header_logo main-nav-logo">
             <a href="${pageContext.request.contextPath}/" title="Profumeria G2">
                 <div class="logo">
@@ -96,7 +102,29 @@
             </a>
         </div>
 
+        <div class="mobile-menu-overlay-backdrop" id="mobileMenuOverlay"></div>
+
         <div class="nav-links" id="nav-links">
+            <div class="mobile-menu-header">
+                <a href="${pageContext.request.contextPath}${empty sessionScope.utente ? '/login' : (sessionScope.utente.ruolo eq 'admin' ? '/view/admin_dashboard.jsp' : '/profilo')}"
+                   class="mobile-user-link">
+                    <svg class="navbar-icon" width="24" height="24"><use href="#icon-user"></use></svg>
+                    <span>${empty sessionScope.utente ? 'Accedi' : (sessionScope.utente.ruolo eq 'admin' ? 'Amministrazione' : 'Profilo')}</span>
+                </a>
+                <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Chiudi menu">
+                    <svg class="navbar-icon" width="24" height="24"><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            
+            <div class="mobile-search-container">
+                <form action="${pageContext.request.contextPath}/catalogo" method="GET" class="mobile-search-form">
+                    <input type="text" name="q" placeholder="Cerca una fragranza..." class="mobile-search-input" required autocomplete="off">
+                    <button type="submit" class="mobile-search-btn" aria-label="Cerca">
+                        <svg class="navbar-icon" width="20" height="20"><use href="#icon-search"></use></svg>
+                    </button>
+                </form>
+            </div>
+
             <ul class="category">
                 <li class="links"><a href="#">Novit&agrave;</a></li>
                 <li class="links"><a href="#">Best Seller</a></li>
@@ -210,3 +238,45 @@
 <script src="${pageContext.request.contextPath}/js/mock-cart.js?v=8" defer></script>
 <script src="${pageContext.request.contextPath}/js/shop-interactions.js?v=3" defer></script>
 <script src="${pageContext.request.contextPath}/js/search_overlay.js" defer></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const navLinks = document.getElementById('nav-links');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const navbar = document.querySelector('nav.navbar');
+        const navActions = document.querySelector('.nav-actions');
+
+        function openMobileMenu() {
+            // Spostiamo il menu nel body per evitare problemi di CSS (sticky/backdrop-filter bug)
+            document.body.appendChild(mobileMenuOverlay);
+            document.body.appendChild(navLinks);
+            
+            // Forza il reflow
+            navLinks.offsetHeight; 
+            
+            navLinks.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeMobileMenu() {
+            navLinks.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Riposizioniamo nell'header dopo l'animazione per non rompere il layout desktop
+            setTimeout(() => {
+                if (!navLinks.classList.contains('active')) {
+                    navbar.insertBefore(mobileMenuOverlay, navActions);
+                    navbar.insertBefore(navLinks, navActions);
+                }
+            }, 400); 
+        }
+
+        if(mobileMenuToggle) mobileMenuToggle.addEventListener('click', openMobileMenu);
+        if(mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+        if(mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+    });
+</script>

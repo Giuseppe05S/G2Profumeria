@@ -107,4 +107,37 @@ public class UtenteDAO {
             throw new RuntimeException("Errore aggiornamento password utente", e);
         }
     }
+    public java.util.List<UtenteBean> doRetrieveAll() {
+        String sql = "SELECT * FROM utenti";
+        java.util.List<UtenteBean> list = new java.util.ArrayList<>();
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql);
+             ResultSet risultato = dichiarazione.executeQuery()) {
+            while (risultato.next()) {
+                UtenteBean utente = new UtenteBean();
+                utente.setId(risultato.getInt("id"));
+                utente.setEmail(risultato.getString("email"));
+                utente.setPasswordHash(risultato.getString("password_hash"));
+                utente.setNome(risultato.getString("nome"));
+                utente.setCognome(risultato.getString("cognome"));
+                utente.setTelefono(risultato.getString("telefono"));
+                utente.setRuolo(risultato.getString("ruolo"));
+                utente.setDataCreazione(risultato.getTimestamp("data_creazione"));
+                list.add(utente);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore recupero tutti gli utenti", e);
+        }
+        return list;
+    }
+    public void doDelete(int id) {
+        String sql = "DELETE FROM utenti WHERE id=?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setInt(1, id);
+            dichiarazione.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore eliminazione utente", e);
+        }
+    }
 }

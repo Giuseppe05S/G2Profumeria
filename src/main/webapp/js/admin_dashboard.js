@@ -41,7 +41,7 @@ const adminConfig = {
         fields: [
             { key: "id", label: "ID Ordine", type: "text", required: true },
             { key: "idUtente", label: "Utente", type: "fk", fkEntity: "utenti", required: true },
-            { key: "stato", label: "Stato", type: "select", options: ["In elaborazione", "Spedito", "Consegnato", "Annullato"] },
+            { key: "stato", label: "Stato", type: "select", options: ["in_attesa", "pagato", "spedito", "consegnato", "annullato"] },
             { key: "importoTotale", label: "Importo Totale", type: "number" },
             { key: "costoSpedizione", label: "Costo Sped.", type: "number" },
             { key: "dataOrdine", label: "Data Ordine", type: "text" },
@@ -287,8 +287,8 @@ function renderTable(searchTerm = "") {
         if (config.canEdit) {
             const tdAzioni = document.createElement('td');
             tdAzioni.innerHTML = 
-                '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-primary" style="margin-right: 5px;">Modifica</a> ' +
-                '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-danger" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');">Elimina</a>';
+                '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-primary" style="margin-right: 5px;" title="Modifica"><i class="fa-solid fa-pencil"></i></a> ' +
+                '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-danger" title="Elimina" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');"><i class="fa-solid fa-trash"></i></a>';
             tr.appendChild(tdAzioni);
         }
         

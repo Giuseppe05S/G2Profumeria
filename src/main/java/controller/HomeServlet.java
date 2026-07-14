@@ -9,6 +9,7 @@ import java.util.List;
 
 import model.bean.ProfumoBean;
 import model.dao.ProfumoDAO;
+import model.dao.BrandDAO;
 
 @WebServlet(name = "HomeServlet", value = {"", "/home", "/index"})
 public class HomeServlet extends HttpServlet {
@@ -18,7 +19,7 @@ public class HomeServlet extends HttpServlet {
         List<ProfumoBean> novita = profumoDAO.doRetrieveNovita(8);
         request.setAttribute("novita", novita);
         
-        model.dao.BrandDAO brandDAO = new model.dao.BrandDAO();
+        BrandDAO brandDAO = new BrandDAO();
         request.setAttribute("allBrands", brandDAO.doRetrieveAll());
         
         request.getRequestDispatcher("/view/home.jsp").forward(request, response);
