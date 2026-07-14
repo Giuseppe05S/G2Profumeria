@@ -10,14 +10,14 @@ import model.dao.UtenteDAO;
 
 import java.io.IOException;
 
-@WebServlet("/GestioneUtenteServlet")
+@WebServlet("/admin/GestioneUtenteServlet")
 public class GestioneUtenteServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String azione = req.getParameter("azione");
         if (azione == null) {
-            resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+            resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             return;
         }
 
@@ -26,7 +26,7 @@ public class GestioneUtenteServlet extends HttpServlet {
         try {
             switch (azione) {
                 case "aggiungi":
-                    req.getRequestDispatcher("/view/admin_utente_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_utente_form.jsp").forward(req, resp);
                     break;
                 case "modifica":
                     String idModifica = req.getParameter("id");
@@ -34,17 +34,17 @@ public class GestioneUtenteServlet extends HttpServlet {
                         UtenteBean utenteToEdit = utenteDAO.doRetrieveById(Integer.parseInt(idModifica));
                         req.setAttribute("utente", utenteToEdit);
                     }
-                    req.getRequestDispatcher("/view/admin_utente_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_utente_form.jsp").forward(req, resp);
                     break;
                 case "elimina":
                     String idElimina = req.getParameter("id");
                     if(idElimina != null) {
                         utenteDAO.doDelete(Integer.parseInt(idElimina));
                     }
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
                     break;
                 default:
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             }
         } catch (Exception e) {
             throw new ServletException("Errore in GestioneUtenteServlet", e);
@@ -84,6 +84,6 @@ public class GestioneUtenteServlet extends HttpServlet {
             dao.doSave(u);
         }
         
-        resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+        resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
     }
 }

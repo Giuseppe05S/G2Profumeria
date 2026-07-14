@@ -11,14 +11,14 @@ import model.dao.ProfumoDAO;
 
 import java.io.IOException;
 
-@WebServlet("/GestioneProfumoServlet")
+@WebServlet("/admin/GestioneProfumoServlet")
 public class GestioneProfumoServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String azione = req.getParameter("azione");
         if (azione == null) {
-            resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+            resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             return;
         }
 
@@ -29,22 +29,22 @@ public class GestioneProfumoServlet extends HttpServlet {
             switch (azione) {
                 case "aggiungi":
                     req.setAttribute("brands", brandDAO.doRetrieveAll());
-                    req.getRequestDispatcher("/view/admin_profumo_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_profumo_form.jsp").forward(req, resp);
                     break;
                 case "modifica":
                     String idModifica = req.getParameter("id");
                     ProfumoBean profumoToEdit = profumoDAO.doRetrieveById(idModifica);
                     req.setAttribute("profumo", profumoToEdit);
                     req.setAttribute("brands", brandDAO.doRetrieveAll());
-                    req.getRequestDispatcher("/view/admin_profumo_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_profumo_form.jsp").forward(req, resp);
                     break;
                 case "elimina":
                     String idElimina = req.getParameter("id");
                     profumoDAO.doDelete(idElimina);
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
                     break;
                 default:
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             }
         } catch (Exception e) {
             throw new ServletException("Errore in GestioneProfumoServlet", e);
@@ -86,6 +86,6 @@ public class GestioneProfumoServlet extends HttpServlet {
             dao.doSave(p);
         }
         
-        resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+        resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
     }
 }

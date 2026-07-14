@@ -17,6 +17,8 @@ import model.bean.ProfumiereBean;
 
 public class ProfumoDAO {
     
+    private static final String FAM_PRINCIPALE_SUBQUERY = "(SELECT a.famiglia_olfattiva FROM profumi_accordi pa JOIN accordi a ON pa.id_accordo = a.id WHERE pa.id_profumo = p.id_profumo ORDER BY pa.intensita DESC LIMIT 1) AS famigliaPrincipale";
+
     private ProfumoBean mappaRisultato(ResultSet risultato) throws SQLException {
         ProfumoBean bean = new ProfumoBean();
         bean.setIdProfumo(risultato.getString("id_profumo"));
@@ -35,12 +37,15 @@ public class ProfumoDAO {
         bean.setStatisticheCommunity(risultato.getString("statistiche_community"));
         bean.setProEContro(risultato.getString("pro_e_contro"));
         bean.setImmaginiProdotto(risultato.getString("immagini_prodotto"));
+        try {
+            bean.setFamigliaPrincipaleStr(risultato.getString("famigliaPrincipale"));
+        } catch (SQLException ignore) {}
         return bean;
     }
 
     public List<ProfumoBean> doRetrieveAll() {
         List<ProfumoBean> lista = new ArrayList<>();
-        String sql = "SELECT * FROM profumi LIMIT 100";
+        String sql = "SELECT p.*, " + FAM_PRINCIPALE_SUBQUERY + " FROM profumi p LIMIT 100";
         try (Connection connessione = ConPool.getConnection();
              PreparedStatement dichiarazione = connessione.prepareStatement(sql);
              ResultSet risultato = dichiarazione.executeQuery()) {
@@ -56,7 +61,7 @@ public class ProfumoDAO {
     
     public List<ProfumoBean> doRetrieveByBrand(String idMarchio, String idProfumoEscluso, String collezioneEsclusa, int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
-        String query = "SELECT p.*, b.nome as brand_name " +
+        String query = "SELECT p.*, b.nome as brand_name, " + FAM_PRINCIPALE_SUBQUERY + " " +
                        "FROM profumi p " +
                        "LEFT JOIN brand b ON p.id_marchio = b.id " +
                        "WHERE p.id_marchio = ? AND p.id_profumo != ?";
@@ -82,17 +87,8 @@ public class ProfumoDAO {
             try (ResultSet risultato = dichiarazione.executeQuery()) {
                 FormatoProdottoDAO fDao = new FormatoProdottoDAO();
                 while (risultato.next()) {
-                    ProfumoBean bean = new ProfumoBean();
-                    bean.setIdProfumo(risultato.getString("id_profumo"));
-                    bean.setNome(risultato.getString("nome"));
-                    bean.setIdMarchio(risultato.getString("id_marchio"));
+                    ProfumoBean bean = mappaRisultato(risultato);
                     bean.setNomeBrand(risultato.getString("brand_name"));
-                    bean.setCollezione(risultato.getString("collezione"));
-                    bean.setFotoPrincipale(risultato.getString("foto_principale"));
-                    bean.setImmaginiProdotto(risultato.getString("immagini_prodotto"));
-                    bean.setMediaVoti(risultato.getDouble("media_voti"));
-                    bean.setNumeroVoti(risultato.getInt("numero_voti"));
-                    bean.setGenere(risultato.getString("genere"));
                     
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
                     model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
@@ -129,7 +125,7 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveCollezione(String collezione, String idMarchio, String idProfumoEscluso, int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
-        String query = "SELECT p.*, b.nome as brand_name " +
+        String query = "SELECT p.*, b.nome as brand_name, " + FAM_PRINCIPALE_SUBQUERY + " " +
                        "FROM profumi p " +
                        "LEFT JOIN brand b ON p.id_marchio = b.id " +
                        "WHERE p.collezione = ? AND p.id_marchio = ? AND p.id_profumo != ? " +
@@ -163,7 +159,7 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveSimili(String idProfumo, int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
-        String query = "SELECT p.*, b.nome as brand_name " +
+        String query = "SELECT p.*, b.nome as brand_name, " + FAM_PRINCIPALE_SUBQUERY + " " +
                        "FROM profumi_simili ps " +
                        "JOIN profumi p ON ps.id_profumo_simile = p.id_profumo " +
                        "LEFT JOIN brand b ON p.id_marchio = b.id " +
@@ -197,7 +193,7 @@ public class ProfumoDAO {
     
     
     
-    private void appendFilters(StringBuilder sql, List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo) {
+    private void appendFilters(StringBuilder sql, List<String> brandIds, List<String> generi, List<String> concentrazioni, List<String> famiglieOlfattive, Double prezzoMinimo, Double prezzoMassimo) {
         if (brandIds != null && !brandIds.isEmpty()) {
             sql.append(" AND p.id_marchio IN (");
             for (int i = 0; i < brandIds.size(); i++) {
@@ -222,6 +218,18 @@ public class ProfumoDAO {
             }
             sql.append(") ");
         }
+        if (famiglieOlfattive != null && !famiglieOlfattive.isEmpty()) {
+            sql.append(" AND p.id_profumo IN (");
+            sql.append("   SELECT pa.id_profumo FROM profumi_accordi pa ");
+            sql.append("   JOIN accordi a ON pa.id_accordo = a.id ");
+            sql.append("   WHERE (SELECT COUNT(*) FROM profumi_accordi pa2 WHERE pa2.id_profumo = pa.id_profumo AND pa2.intensita >= pa.intensita) <= 3 ");
+            sql.append("   AND a.famiglia_olfattiva IN (");
+            for (int i = 0; i < famiglieOlfattive.size(); i++) {
+                sql.append("?");
+                if (i < famiglieOlfattive.size() - 1) sql.append(",");
+            }
+            sql.append(") ) ");
+        }
         // Filtro prezzo tramite subquery su formati_prodotto
         if (prezzoMinimo != null || prezzoMassimo != null) {
             sql.append(" AND EXISTS (SELECT 1 FROM formati_prodotto fp WHERE fp.id_profumo = p.id_profumo AND fp.formato_ml > 5 ");
@@ -231,7 +239,7 @@ public class ProfumoDAO {
         }
     }
 
-    private int setFilterParameters(PreparedStatement stmt, int startIndex, List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo) throws java.sql.SQLException {
+    private int setFilterParameters(PreparedStatement stmt, int startIndex, List<String> brandIds, List<String> generi, List<String> concentrazioni, List<String> famiglieOlfattive, Double prezzoMinimo, Double prezzoMassimo) throws java.sql.SQLException {
         int index = startIndex;
         if (brandIds != null && !brandIds.isEmpty()) {
             for (String b : brandIds) {
@@ -248,6 +256,11 @@ public class ProfumoDAO {
                 stmt.setString(index++, c);
             }
         }
+        if (famiglieOlfattive != null && !famiglieOlfattive.isEmpty()) {
+            for (String f : famiglieOlfattive) {
+                stmt.setString(index++, f);
+            }
+        }
         if (prezzoMinimo != null || prezzoMassimo != null) {
             if (prezzoMinimo != null) stmt.setDouble(index++, prezzoMinimo);
             if (prezzoMassimo != null) stmt.setDouble(index++, prezzoMassimo);
@@ -255,14 +268,14 @@ public class ProfumoDAO {
         return index;
     }
 
-    public int doRetrieveCatalogoCount(List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo) {
+    public int doRetrieveCatalogoCount(List<String> brandIds, List<String> generi, List<String> concentrazioni, List<String> famiglieOlfattive, Double prezzoMinimo, Double prezzoMassimo) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM profumi p WHERE 1=1 ");
-        appendFilters(sql, brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo);
+        appendFilters(sql, brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo);
         
         try (Connection connessione = ConPool.getConnection();
              PreparedStatement dichiarazione = connessione.prepareStatement(sql.toString())) {
             
-            setFilterParameters(dichiarazione, 1, brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo);
+            setFilterParameters(dichiarazione, 1, brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo);
             
             try (ResultSet risultato = dichiarazione.executeQuery()) {
                 if (risultato.next()) {
@@ -275,10 +288,23 @@ public class ProfumoDAO {
         return 0;
     }
 
-    public List<ProfumoBean> doRetrieveCatalogo(List<String> brandIds, List<String> generi, List<String> concentrazioni, Double prezzoMinimo, Double prezzoMassimo, String sort, int limit, int offset) {
+    public List<ProfumoBean> doRetrieveCatalogo(List<String> brandIds, List<String> generi, List<String> concentrazioni, List<String> famiglieOlfattive, Double prezzoMinimo, Double prezzoMassimo, String sort, int limit, int offset) {
         List<ProfumoBean> lista = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT p.*, b.nome AS nomeBrand, ");
+        
+        String subquery = FAM_PRINCIPALE_SUBQUERY;
+        if (famiglieOlfattive != null && !famiglieOlfattive.isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            sb.append("(SELECT a.famiglia_olfattiva FROM profumi_accordi pa JOIN accordi a ON pa.id_accordo = a.id WHERE pa.id_profumo = p.id_profumo ORDER BY CASE WHEN a.famiglia_olfattiva IN (");
+            for (int i = 0; i < famiglieOlfattive.size(); i++) {
+                sb.append("?");
+                if (i < famiglieOlfattive.size() - 1) sb.append(",");
+            }
+            sb.append(") THEN 0 ELSE 1 END ASC, pa.intensita DESC LIMIT 1) AS famigliaPrincipale");
+            subquery = sb.toString();
+        }
+        
+        sql.append("SELECT p.*, b.nome AS nomeBrand, " + subquery + ", ");
         sql.append("(SELECT prezzo FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo ORDER BY prezzo ASC LIMIT 1) AS prezzoMinimo, ");
         sql.append("(SELECT prezzo_scontato FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo ORDER BY prezzo ASC LIMIT 1) AS prezzoScontato, ");
         sql.append("(SELECT MAX(formato_ml) FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo) AS formatoMl ");
@@ -286,7 +312,7 @@ public class ProfumoDAO {
         sql.append("LEFT JOIN brand b ON p.id_marchio = b.id ");
         sql.append("WHERE 1=1 ");
         
-        appendFilters(sql, brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo);
+        appendFilters(sql, brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo);
         
         // Ordinamento
         if ("price_asc".equals(sort)) {
@@ -305,7 +331,14 @@ public class ProfumoDAO {
         try (Connection connessione = ConPool.getConnection();
              PreparedStatement dichiarazione = connessione.prepareStatement(sql.toString())) {
             
-            int index = setFilterParameters(dichiarazione, 1, brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo);
+            int index = 1;
+            if (famiglieOlfattive != null && !famiglieOlfattive.isEmpty()) {
+                for (String f : famiglieOlfattive) {
+                    dichiarazione.setString(index++, f);
+                }
+            }
+            
+            index = setFilterParameters(dichiarazione, index, brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo);
             dichiarazione.setInt(index++, limit);
             dichiarazione.setInt(index++, offset);
             
@@ -338,7 +371,7 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveNovita(int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
-        String sql = "SELECT p.*, b.nome AS nomeBrand, " +
+        String sql = "SELECT p.*, b.nome AS nomeBrand, " + FAM_PRINCIPALE_SUBQUERY + ", " +
                      "(SELECT prezzo FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo ORDER BY prezzo ASC LIMIT 1) AS prezzoMinimo, " +
                      "(SELECT prezzo_scontato FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo ORDER BY prezzo ASC LIMIT 1) AS prezzoScontato, " +
                      "(SELECT MAX(formato_ml) FROM formati_prodotto f WHERE f.id_profumo = p.id_profumo) AS formatoMl " +
@@ -400,7 +433,7 @@ public class ProfumoDAO {
     }
 
     public ProfumoBean doRetrieveCompletoById(String id) {
-        String sql = "SELECT p.*, b.nome AS nomeBrand " +
+        String sql = "SELECT p.*, b.nome AS nomeBrand, " + FAM_PRINCIPALE_SUBQUERY + " " +
                      "FROM profumi p " +
                      "JOIN brand b ON p.id_marchio = b.id " +
                      "WHERE p.id_profumo = ?";
@@ -455,6 +488,7 @@ public class ProfumoDAO {
                     AccordoBean b = new AccordoBean();
                     b.setId(rs.getString("id"));
                     b.setNome(rs.getString("nome"));
+                    b.setFamigliaOlfattiva(rs.getString("famiglia_olfattiva"));
                     b.setColoreBarra(rs.getString("colore_barra"));
                     b.setColoreTesto(rs.getString("colore_testo"));
                     b.setConteggioFragranze(rs.getInt("intensita")); 
@@ -486,7 +520,7 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveBySearchQuery(String query, int limit) {
         List<ProfumoBean> lista = new ArrayList<>();
-        String sql = "SELECT p.*, b.nome AS nomeBrand " +
+        String sql = "SELECT p.*, b.nome AS nomeBrand, " + FAM_PRINCIPALE_SUBQUERY + " " +
                      "FROM profumi p " +
                      "LEFT JOIN brand b ON p.id_marchio = b.id " +
                      "WHERE p.nome LIKE ? OR b.nome LIKE ? " +

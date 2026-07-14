@@ -1,22 +1,17 @@
-﻿<%--
-  Created by IntelliJ IDEA.
-  User: Giuseppe
-  Date: 13/05/2026
-  Time: 08:46
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Accedi/Registrati</title>
+    <title>Profumeria G² - Login</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
-    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/custom-modal.css">
 </head>
 <body>
     <jsp:include page="/include/header.jsp" />
@@ -36,23 +31,84 @@
 
             <div class="auth-divider"><span>oppure con l'email</span></div>
 
-            <form action="${pageContext.request.contextPath}/login" method="post">
+            <form id="login-form" action="${pageContext.request.contextPath}/login" method="post">
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="es. mariorossi@email.com" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="********************" required>
+                        <i class="fa-regular fa-eye toggle-password-icon" onclick="togglePasswordVisibility('password', this)"></i>
+                    </div>
                 </div>
                 <input type="submit" value="Accedi">
             </form>
 
-            <a href="${pageContext.request.contextPath}/view/register.jsp" class="auth-footer-link">
+            <a href="${pageContext.request.contextPath}/register" class="auth-footer-link">
                 Non hai un account? <span>Registrati ora</span>
             </a>
         </div>
     </div>
     <jsp:include page="/include/footer.jsp" />
+
+    <script src="${pageContext.request.contextPath}/js/custom-modal.js"></script>
+    <c:if test="${not empty param.error}">
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                let msg = "Credenziali non valide.";
+                if ("${param.error}" === "empty_fields") msg = "Tutti i campi sono obbligatori.";
+                else if ("${param.error}" === "invalid_email") msg = "Formato email non valido.";
+                CustomModal.show({
+                    icon: 'error',
+                    title: 'Accesso non riuscito',
+                    text: msg,
+                    confirmButtonColor: 'var(--color-brown-red)'
+                });
+            });
+        </script>
+    </c:if>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('login-form');
+        form.addEventListener('submit', function(e) {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+
+            let errorMsg = "";
+            if (!email || !password) {
+                errorMsg = "Tutti i campi sono obbligatori.";
+            } else if (!emailRegex.test(email)) {
+                errorMsg = "Inserisci un'email valida.";
+            }
+
+            if (errorMsg !== "") {
+                e.preventDefault();
+                CustomModal.show({
+                    icon: 'error',
+                    title: 'Errore',
+                    text: errorMsg,
+                    confirmButtonColor: 'var(--color-brown-red)'
+                });
+            }
+        });
+    });
+    </script>
+    <script>
+    function togglePasswordVisibility(inputId, iconElement) {
+        const input = document.getElementById(inputId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconElement.classList.remove('fa-eye');
+            iconElement.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            iconElement.classList.remove('fa-eye-slash');
+            iconElement.classList.add('fa-eye');
+        }
+    }
+    </script>
 </body>
 </html>

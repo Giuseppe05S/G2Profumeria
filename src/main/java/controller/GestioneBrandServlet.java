@@ -10,14 +10,14 @@ import model.dao.BrandDAO;
 
 import java.io.IOException;
 
-@WebServlet("/GestioneBrandServlet")
+@WebServlet("/admin/GestioneBrandServlet")
 public class GestioneBrandServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String azione = req.getParameter("azione");
         if (azione == null) {
-            resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+            resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             return;
         }
 
@@ -26,21 +26,21 @@ public class GestioneBrandServlet extends HttpServlet {
         try {
             switch (azione) {
                 case "aggiungi":
-                    req.getRequestDispatcher("/view/admin_brand_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_brand_form.jsp").forward(req, resp);
                     break;
                 case "modifica":
                     String idModifica = req.getParameter("id");
                     BrandBean brandToEdit = brandDAO.doRetrieveById(idModifica);
                     req.setAttribute("brand", brandToEdit);
-                    req.getRequestDispatcher("/view/admin_brand_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_brand_form.jsp").forward(req, resp);
                     break;
                 case "elimina":
                     String idElimina = req.getParameter("id");
                     brandDAO.doDelete(idElimina);
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
                     break;
                 default:
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             }
         } catch (Exception e) {
             throw new ServletException("Errore in GestioneBrandServlet", e);
@@ -72,6 +72,6 @@ public class GestioneBrandServlet extends HttpServlet {
             dao.doSave(b);
         }
         
-        resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+        resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
     }
 }

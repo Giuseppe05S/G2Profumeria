@@ -19,4 +19,15 @@ public class VoceOrdineBean {
     public void setQuantita(int quantita) { this.quantita = quantita; }
     public double getPrezzoUnitario() { return prezzoUnitario; }
     public void setPrezzoUnitario(double prezzoUnitario) { this.prezzoUnitario = prezzoUnitario; }
+
+    private String nomeProfumo;
+    private String fotoPrincipale;
+    private int formatoMl;
+
+    public String getNomeProfumo() { return nomeProfumo; }
+    public void setNomeProfumo(String nomeProfumo) { this.nomeProfumo = nomeProfumo; }
+    public String getFotoPrincipale() { return fotoPrincipale; }
+    public void setFotoPrincipale(String fotoPrincipale) { this.fotoPrincipale = fotoPrincipale; }
+    public int getFormatoMl() { return formatoMl; }
+    public void setFormatoMl(int formatoMl) { this.formatoMl = formatoMl; }
 }

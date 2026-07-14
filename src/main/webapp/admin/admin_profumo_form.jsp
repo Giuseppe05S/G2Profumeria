@@ -11,7 +11,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title><%= isEdit ? "Modifica Profumo" : "Aggiungi Profumo" %></title>
+    <title>Profumeria G² - <%= isEdit ? "Modifica Profumo" : "Aggiungi Profumo" %></title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_dashboard.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_form.css">
@@ -19,7 +19,7 @@
 <body style="background-color: var(--bg-neutral, #f8f9fa); font-family: var(--font-body, sans-serif); padding-bottom: 40px;">
     <div class="form-container">
         <h2><%= isEdit ? "Modifica Profumo: " + p.getNome() : "Aggiungi Nuovo Profumo" %></h2>
-        <form action="${pageContext.request.contextPath}/GestioneProfumoServlet" method="POST">
+        <form action="${pageContext.request.contextPath}/admin/GestioneProfumoServlet" method="POST">
             <input type="hidden" name="azione" value="<%= isEdit ? "salva_modifica" : "salva_nuovo" %>">
             
             <% if (isEdit) { %>
@@ -72,7 +72,7 @@
 
             <div style="margin-top: 30px;">
                 <button type="submit" class="btn-submit">Salva Profumo</button>
-                <a href="${pageContext.request.contextPath}/view/admin_dashboard.jsp" class="btn-cancel">Annulla</a>
+                <a href="${pageContext.request.contextPath}/admin/admin_dashboard.jsp" class="btn-cancel">Annulla</a>
             </div>
         </form>
     </div>

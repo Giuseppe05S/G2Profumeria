@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profumeria G<sup>2</sup> - Home</title>
+    <title>Profumeria G² - Home</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/brands.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/custom-modal.css">
 </head>
 <body>
 
@@ -148,7 +149,7 @@
                             <p class="olfactive-description" id="olfactive-desc">
                                 Fresche, luminose e frizzanti: le note agrumate risvegliano i sensi con energia e vitalit&agrave;.
                             </p>
-                            <a href="${pageContext.request.contextPath}/catalogo?famiglia=agrumate" class="btn-olfactive-explore" id="olfactive-btn">
+                            <a href="${pageContext.request.contextPath}/catalogo?famigliaOlfattiva=Agrumate" class="btn-olfactive-explore" id="olfactive-btn">
                                 Tutti i Profumi Agrumati
                             </a>
                         </div>
@@ -201,9 +202,12 @@
                             <jsp:param name="oldPrice" value="${not empty p.prezzoScontato ? p.prezzoMinimo : ''}" />
                             <jsp:param name="image" value="${pageContext.request.contextPath}/${p.fotoPrincipale}" />
                             <jsp:param name="hoverImage" value="${not empty p.hoverImage ? p.hoverImage : ''}" />
+                            <jsp:param name="rating" value="${not empty p.mediaVoti ? p.mediaVoti : 4.5}" />
+                            <jsp:param name="reviews" value="${not empty p.numeroVoti ? p.numeroVoti : 12}" />
                             <jsp:param name="format" value="${p.concentrazione}" />
                             <jsp:param name="ml" value="${p.formatoMl}" />
                             <jsp:param name="genere" value="${p.genere}" />
+                            <jsp:param name="badge" value="${p.famigliaPrincipale}" />
                         </jsp:include>
                     </c:forEach>
                 </div>
@@ -220,7 +224,7 @@
                 <div class="brand-slider" id="brand-slider" style="animation-duration: ${allBrands.size() * 2.5}s;">
                     <c:forEach begin="1" end="2">
                         <c:forEach items="${allBrands}" var="b">
-                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalog?brandId=${b.id}'" style="cursor: pointer;">
+                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" style="cursor: pointer;">
                                 <img src="${pageContext.request.contextPath}/${b.urlLogo}" alt="${b.nome}" class="brand-logo" draggable="false">
                                 <span class="brand-name">${b.nome}</span>
                             </div>
@@ -243,5 +247,28 @@
     </script>
     <script src="${pageContext.request.contextPath}/js/olfactive-guide.js"></script>
     <jsp:include page="/include/footer.jsp" />
+
+    <script src="${pageContext.request.contextPath}/js/custom-modal.js"></script>
+    <c:if test="${not empty param.success}">
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                let msg = "Operazione completata con successo!";
+                let title = "Successo";
+                if ("${param.success}" === "registered") {
+                    title = "Benvenuto!";
+                    msg = "Registrazione completata con successo.";
+                } else if ("${param.success}" === "logged_in") {
+                    title = "Bentornato!";
+                    msg = "Accesso effettuato con successo.";
+                }
+                CustomModal.show({
+                    icon: 'success',
+                    title: title,
+                    text: msg,
+                    confirmButtonColor: 'var(--color-brown-red)'
+                });
+            });
+        </script>
+    </c:if>
 </body>
 </html>

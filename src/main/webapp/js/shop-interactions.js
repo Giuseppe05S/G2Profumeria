@@ -92,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 cartIconBtn.classList.remove('icon-bounce');
                 void cartIconBtn.offsetWidth;
                 cartIconBtn.classList.add('icon-bounce');
+                setTimeout(() => cartIconBtn.classList.remove('icon-bounce'), 600);
             }
         }
     });

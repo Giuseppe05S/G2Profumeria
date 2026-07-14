@@ -3,6 +3,8 @@ package model.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.List;
+import java.util.ArrayList;
 import java.sql.SQLException;
 import model.ConPool;
 import model.bean.UtenteBean;
@@ -54,7 +56,7 @@ public class UtenteDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Errore recupero utente by id", e);
+            throw new RuntimeException("Errore recupero utente per id", e);
         }
         return null;
     }
@@ -105,6 +107,41 @@ public class UtenteDAO {
             dichiarazione.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Errore aggiornamento password utente", e);
+        }
+    }
+
+    public List<UtenteBean> doRetrieveAll() {
+        String sql = "SELECT * FROM utenti";
+        List<UtenteBean> list = new ArrayList<>();
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql);
+             ResultSet risultato = dichiarazione.executeQuery()) {
+            while (risultato.next()) {
+                UtenteBean utente = new UtenteBean();
+                utente.setId(risultato.getInt("id"));
+                utente.setEmail(risultato.getString("email"));
+                utente.setPasswordHash(risultato.getString("password_hash"));
+                utente.setNome(risultato.getString("nome"));
+                utente.setCognome(risultato.getString("cognome"));
+                utente.setTelefono(risultato.getString("telefono"));
+                utente.setRuolo(risultato.getString("ruolo"));
+                utente.setDataCreazione(risultato.getTimestamp("data_creazione"));
+                list.add(utente);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore recupero tutti gli utenti", e);
+        }
+        return list;
+    }
+
+    public void doDelete(int id) {
+        String sql = "DELETE FROM utenti WHERE id=?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setInt(1, id);
+            dichiarazione.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore eliminazione utente", e);
         }
     }
 }

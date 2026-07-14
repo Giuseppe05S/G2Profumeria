@@ -35,15 +35,25 @@ public class UtenteBean {
     public Timestamp getDataCreazione() { return dataCreazione; }
     public void setDataCreazione(Timestamp dataCreazione) { this.dataCreazione = dataCreazione; }
 
-    public void setPassword(String password) {
+    private String toHash(String password) {
+        String hashString = null;
         try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-1");
-            digest.reset();
-            digest.update(password.getBytes(StandardCharsets.UTF_8));
-            this.passwordHash = String.format("%040x", new BigInteger(1, digest.digest()));
+            MessageDigest digest = MessageDigest.getInstance("SHA-512");
+            byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            hashString = "";
+            for (int i = 0; i < hash.length; i++) {
+                hashString += Integer.toHexString(
+                    (hash[i] & 0xFF) | 0x100
+                ).substring(1,3);
+            }
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
+            System.out.println(e);
         }
+        return hashString;
+    }
+
+    public void setPassword(String password) {
+        this.passwordHash = toHash(password);
     }
 
 }

@@ -44,7 +44,11 @@ public class OrdineDAO {
 
     private List<VoceOrdineBean> doRetrieveVociByOrdine(int idOrdine, Connection connessione) throws SQLException {
         List<VoceOrdineBean> voci = new ArrayList<>();
-        String sql = "SELECT * FROM voci_ordine WHERE id_ordine = ?";
+        String sql = "SELECT vo.*, p.nome, p.foto_principale, fp.formato_ml " +
+                     "FROM voci_ordine vo " +
+                     "JOIN formati_prodotto fp ON vo.id_formato = fp.id " +
+                     "JOIN profumi p ON fp.id_profumo = p.id_profumo " +
+                     "WHERE vo.id_ordine = ?";
         try (PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
             dichiarazione.setInt(1, idOrdine);
             try (ResultSet risultato = dichiarazione.executeQuery()) {
@@ -55,6 +59,9 @@ public class OrdineDAO {
                     voce.setIdFormato(risultato.getInt("id_formato"));
                     voce.setQuantita(risultato.getInt("quantita"));
                     voce.setPrezzoUnitario(risultato.getDouble("prezzo_unitario"));
+                    voce.setNomeProfumo(risultato.getString("nome"));
+                    voce.setFotoPrincipale(risultato.getString("foto_principale"));
+                    voce.setFormatoMl(risultato.getInt("formato_ml"));
                     voci.add(voce);
                 }
             }

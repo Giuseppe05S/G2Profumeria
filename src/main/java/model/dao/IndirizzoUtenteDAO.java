@@ -79,4 +79,36 @@ public class IndirizzoUtenteDAO {
             throw new RuntimeException("Errore cancellazione indirizzo", e);
         }
     }
+    public void setAddressAsDefault(int idIndirizzo, int idUtente) {
+        String sqlReset = "UPDATE indirizzi_utenti SET predefinito = false WHERE id_utente = ?";
+        String sqlSet = "UPDATE indirizzi_utenti SET predefinito = true WHERE id = ? AND id_utente = ?";
+        Connection connessione = null;
+        try {
+            connessione = ConPool.getConnection();
+            connessione.setAutoCommit(false);
+            try (PreparedStatement psReset = connessione.prepareStatement(sqlReset)) {
+                psReset.setInt(1, idUtente);
+                psReset.executeUpdate();
+            }
+            try (PreparedStatement psSet = connessione.prepareStatement(sqlSet)) {
+                psSet.setInt(1, idIndirizzo);
+                psSet.setInt(2, idUtente);
+                psSet.executeUpdate();
+            }
+            connessione.commit();
+        } catch (SQLException e) {
+            if (connessione != null) {
+                try { connessione.rollback(); } catch (SQLException ex) { ex.printStackTrace(); }
+            }
+            throw new RuntimeException("Errore impostazione indirizzo predefinito", e);
+        } finally {
+            if (connessione != null) {
+                try {
+                    connessione.setAutoCommit(true);
+                    connessione.close();
+                } catch (SQLException e) { e.printStackTrace(); }
+            }
+        }
+    }
 }
+

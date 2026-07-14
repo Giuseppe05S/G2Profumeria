@@ -11,14 +11,14 @@ import model.dao.UtenteDAO;
 
 import java.io.IOException;
 
-@WebServlet("/GestioneOrdineServlet")
+@WebServlet("/admin/GestioneOrdineServlet")
 public class GestioneOrdineServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String azione = req.getParameter("azione");
         if (azione == null) {
-            resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+            resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             return;
         }
 
@@ -29,7 +29,7 @@ public class GestioneOrdineServlet extends HttpServlet {
             switch (azione) {
                 case "aggiungi":
                     req.setAttribute("utenti", utenteDAO.doRetrieveAll());
-                    req.getRequestDispatcher("/view/admin_ordine_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_ordine_form.jsp").forward(req, resp);
                     break;
                 case "modifica":
                     String idModifica = req.getParameter("id");
@@ -38,17 +38,17 @@ public class GestioneOrdineServlet extends HttpServlet {
                         req.setAttribute("ordine", ordineToEdit);
                     }
                     req.setAttribute("utenti", utenteDAO.doRetrieveAll());
-                    req.getRequestDispatcher("/view/admin_ordine_form.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/admin/admin_ordine_form.jsp").forward(req, resp);
                     break;
                 case "elimina":
                     String idElimina = req.getParameter("id");
                     if(idElimina != null) {
                         ordineDAO.doDelete(Integer.parseInt(idElimina));
                     }
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
                     break;
                 default:
-                    resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+                    resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
             }
         } catch (Exception e) {
             throw new ServletException("Errore in GestioneOrdineServlet", e);
@@ -80,6 +80,6 @@ public class GestioneOrdineServlet extends HttpServlet {
             dao.doSave(o);
         }
         
-        resp.sendRedirect(req.getContextPath() + "/view/admin_dashboard.jsp");
+        resp.sendRedirect(req.getContextPath() + "/admin/admin_dashboard.jsp");
     }
 }

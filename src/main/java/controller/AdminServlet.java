@@ -1,4 +1,5 @@
 package controller;
+import java.util.List;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -14,9 +15,8 @@ import java.io.PrintWriter;
 import java.beans.BeanInfo;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
-import java.util.List;
 
-@WebServlet("/api/admin/*")
+@WebServlet("/admin/ajax/*")
 public class AdminServlet extends HttpServlet {
 
     @Override

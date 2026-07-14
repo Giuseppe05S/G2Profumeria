@@ -305,3 +305,36 @@ function setupEventListeners() {
 
 // Avvia l'app al caricamento della pagina
 document.addEventListener('DOMContentLoaded', initDashboard);
+
+// Intercetta il form di logout nella admin dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    const adminLogoutForm = document.getElementById('adminLogoutForm');
+    if (adminLogoutForm) {
+        adminLogoutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const action = this.getAttribute('action');
+            
+            fetch(action, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    CustomModal.show({
+                        title: 'Logout Admin',
+                        message: 'Logout eseguito con successo!',
+                        icon: 'success',
+                        confirmText: 'Ok',
+                        onConfirm: () => {
+                            window.location.href = this.action.replace('/logout', '/view/home.jsp');
+                        }
+                    });
+                }
+            })
+            .catch(err => console.error('Errore durante il logout admin', err));
+        });
+    }
+});

@@ -9,6 +9,7 @@
     <!-- Global and Component CSS -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_dashboard.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/custom-modal.css">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -43,6 +44,11 @@
         </nav>
         
         <div class="sidebar-footer">
+            <form id="adminLogoutForm" action="${pageContext.request.contextPath}/common/logout" method="POST" style="margin-bottom: 10px; width: 100%;">
+                <button type="submit" class="btn-return" style="width: 100%; border: none; background: #e74c3c; color: white; cursor: pointer; text-align: left; padding: 12px 20px; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease;">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Esci
+                </button>
+            </form>
             <a href="${pageContext.request.contextPath}/home" class="btn-return">
                 <i class="fa-solid fa-arrow-left"></i> Torna al sito
             </a>
@@ -104,7 +110,7 @@
 
         </div>
         
-        <!-- Welcome Message iniziale -->
+        <!-- Messaggio di benevenuto -->
         <div class="welcome-message" id="welcomeMessage">
             <i class="fa-solid fa-boxes-stacked"></i>
             <h2>Benvenuto nella Dashboard di Amministrazione</h2>
@@ -113,10 +119,12 @@
 
     </main>
     
-    <!-- Inject contextPath and the Dashboard Logic -->
+
     <script>
         const contextPath = "${pageContext.request.contextPath}";
     </script>
-    <script src="${pageContext.request.contextPath}/js/admin_dashboard.js?v=<%= System.currentTimeMillis() %>"></script>
+
+    <script src="${pageContext.request.contextPath}/js/custom-modal.js"></script>
+    <script src="${pageContext.request.contextPath}/js/admin_dashboard.js"></script>
 </body>
 </html>

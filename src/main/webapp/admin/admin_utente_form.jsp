@@ -8,15 +8,15 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title><%= isEdit ? "Modifica Utente" : "Aggiungi Utente" %></title>
+    <title>Profumeria G² - <%= isEdit ? "Modifica Utente" : "Aggiungi Utente" %></title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_dashboard.css?v=<%= System.currentTimeMillis() %>">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_form.css?v=<%= System.currentTimeMillis() %>">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_dashboard.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_form.css">
 </head>
 <body class="admin-form-body">
     <div class="form-container">
         <h2><%= isEdit ? "Modifica Utente: " + u.getNome() + " " + u.getCognome() : "Aggiungi Nuovo Utente" %></h2>
-        <form action="${pageContext.request.contextPath}/GestioneUtenteServlet" method="POST">
+        <form action="${pageContext.request.contextPath}/admin/GestioneUtenteServlet" method="POST">
             <input type="hidden" name="azione" value="<%= isEdit ? "salva_modifica" : "salva_nuovo" %>">
             
             <div class="form-group">
@@ -48,7 +48,7 @@
 
             <div style="margin-top: 30px;">
                 <button type="submit" class="btn-submit">Salva Utente</button>
-                <a href="${pageContext.request.contextPath}/view/admin_dashboard.jsp" class="btn-cancel">Annulla</a>
+                <a href="${pageContext.request.contextPath}/admin/admin_dashboard.jsp" class="btn-cancel">Annulla</a>
             </div>
         </form>
     </div>

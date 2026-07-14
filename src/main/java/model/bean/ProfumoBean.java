@@ -33,10 +33,12 @@ public class ProfumoBean {
     private List<NotaOlfattivaBean> noteFondo = new ArrayList<>();
     private List<ProfumiereBean> profumieri = new ArrayList<>();
     private List<NotaOlfattivaBean> noteGeneriche = new ArrayList<>();
+    private String famigliaPrincipale;
 
     public ProfumoBean() {}
 
-
+    public String getFamigliaPrincipaleStr() { return famigliaPrincipale; }
+    public void setFamigliaPrincipaleStr(String famigliaPrincipale) { this.famigliaPrincipale = famigliaPrincipale; }
 
     public List<AccordoBean> getAccordi() { return accordi; }
     public void setAccordi(List<AccordoBean> accordi) { this.accordi = accordi; }
@@ -55,7 +57,20 @@ public class ProfumoBean {
     public void setFormati(List<FormatoProdottoBean> formati) { this.formati = formati; }
     public String getNomeBrand() { return nomeBrand; }
     public void setNomeBrand(String nomeBrand) { this.nomeBrand = nomeBrand; }
-    public double getPrezzoMinimo() { return prezzoMinimo; }
+    public double getPrezzoMinimo() { 
+        if (prezzoMinimo == 0 && formati != null && !formati.isEmpty()) {
+            return formati.stream()
+                .mapToDouble(f -> {
+                    if (f.getPrezzoScontato() != null && f.getPrezzoScontato() > 0) {
+                        return f.getPrezzoScontato();
+                    }
+                    return f.getPrezzo();
+                })
+                .min()
+                .orElse(0);
+        }
+        return prezzoMinimo; 
+    }
     public void setPrezzoMinimo(double prezzoMinimo) { this.prezzoMinimo = prezzoMinimo; }
 
     public String getIdProfumo() { return idProfumo; }
@@ -95,8 +110,18 @@ public class ProfumoBean {
     public Integer getFormatoMl() { return formatoMl; }
     public void setFormatoMl(Integer formatoMl) { this.formatoMl = formatoMl; }
 
-
-
+    public Double getPrezzoMassimo() {
+        if (formati == null || formati.isEmpty()) return null;
+        return formati.stream()
+            .mapToDouble(f -> {
+                if (f.getPrezzoScontato() != null && f.getPrezzoScontato() > 0) {
+                    return f.getPrezzoScontato();
+                }
+                return f.getPrezzo();
+            })
+            .max()
+            .orElse(0);
+    }
 
     public String getHoverImage() {
         if (immaginiProdotto != null && !immaginiProdotto.trim().isEmpty() && !immaginiProdotto.equals("[]")) {
@@ -181,6 +206,23 @@ public class ProfumoBean {
             }
         }
         return result;
+    }
+
+    public String getFamigliaPrincipale() {
+        if (famigliaPrincipale != null && !famigliaPrincipale.trim().isEmpty()) {
+            return famigliaPrincipale;
+        }
+        if (accordi != null && !accordi.isEmpty()) {
+            for (AccordoBean accordo : accordi) {
+                if (accordo.getFamigliaOlfattiva() != null && !accordo.getFamigliaOlfattiva().trim().isEmpty()) {
+                    return accordo.getFamigliaOlfattiva();
+                }
+            }
+            if (accordi.get(0).getNome() != null) {
+                return accordi.get(0).getNome();
+            }
+        }
+        return "Legnoso";
     }
 }
 
