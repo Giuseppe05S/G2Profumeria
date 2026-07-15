@@ -241,7 +241,7 @@ document.addEventListener('click', async e => {
             let idFormato = selectedBtn?.dataset?.idFormato || addToCartBtn.dataset?.idFormato || card?.dataset?.idFormato || document.querySelector('.variant-button')?.dataset?.idFormato;
             
             if (!idFormato || idFormato === "0") {
-                alert("Internal error: unable to determine the format del prodotto selezionato.");
+                alert("Errore interno: impossibile determinare il formato del prodotto selezionato.");
                 return;
             }
 
