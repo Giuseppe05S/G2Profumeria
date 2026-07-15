@@ -94,6 +94,7 @@
         gap: 30px;
         padding-bottom: 20px;
         background: transparent;
+        position: relative;
     }
     
     .catalog-grid.list-view .product-card:hover {
@@ -128,9 +129,20 @@
     }
 
     /* Nascondi elementi normali della card e mostra extra per list-view */
-    .catalog-grid.list-view .format,
-    .catalog-grid.list-view .card-badges-container {
+    .catalog-grid.list-view .format {
         display: none !important;
+    }
+    
+    .catalog-grid.list-view .card-badges-container {
+        display: flex !important;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 10;
+        margin: 0;
+        width: max-content;
+        height: max-content;
+        align-items: flex-start;
     }
     
     .catalog-grid.list-view .list-view-extra {

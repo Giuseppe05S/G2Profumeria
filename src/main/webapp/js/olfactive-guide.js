@@ -9,49 +9,49 @@
         agrumate: {
             description: "Fresche, luminose e frizzanti: le note agrumate risvegliano i sensi con energia e vitalità.",
             buttonLabel: "Tutti i Profumi Agrumati",
-            targetUrl: contextPath + "/catalogo?famiglia=agrumate",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Agrumate",
             imageUrl: contextPath + "/images/olfactive/citrus_burst.png"
         },
         floreali: {
             description: "Delicate, romantiche e senza tempo: le fragranze floreali sono un inno alla femminilità.",
             buttonLabel: "Tutti i Profumi Floreali",
-            targetUrl: contextPath + "/catalogo?famiglia=floreali",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Floreali",
             imageUrl: contextPath + "/images/olfactive/floral_burst.png"
         },
         legnose: {
             description: "Calde, sofisticate e profonde: i profumi legnosi raccontano una storia di equilibrio e intensità.",
             buttonLabel: "Tutti i Profumi Legnosi",
-            targetUrl: contextPath + "/catalogo?famiglia=legnose",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Legnose",
             imageUrl: contextPath + "/images/olfactive/woody_burst.png"
         },
         aromatiche: {
             description: "Verdi, balsamiche e rinvigorenti: le note aromatiche evocano natura e libertà con il loro carattere vibrante.",
             buttonLabel: "Tutti i Profumi Aromatici",
-            targetUrl: contextPath + "/catalogo?famiglia=aromatiche",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Aromatiche",
             imageUrl: contextPath + "/images/olfactive/aromatic_burst.png"
         },
         cuoiate: {
             description: "Avvolgenti, intense e sofisticate: le note cuoiate seducono con un'eleganza decisa e un fascino senza tempo.",
             buttonLabel: "Vedi Tutti i Profumi Cuoiati",
-            targetUrl: contextPath + "/catalogo?famiglia=cuoiate",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Cuoiate",
             imageUrl: contextPath + "/images/olfactive/leather_burst.png"
         },
         ambrate: {
             description: "Calde, avvolgenti e misteriose: le note ambrate e speziate accarezzano i sensi con un fascino orientale e profondo.",
             buttonLabel: "Tutti i Profumi Ambrati",
-            targetUrl: contextPath + "/catalogo?famiglia=ambrate",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Ambrate",
             imageUrl: contextPath + "/images/olfactive/amber_spicy_burst.png"
         },
         acquatiche: {
             description: "Cristalline, pure e rinfrescanti: le note acquatiche e marine trasportano la mente verso brezze oceaniche.",
             buttonLabel: "Tutti i Profumi Acquatici",
-            targetUrl: contextPath + "/catalogo?famiglia=acquatiche",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Acquatiche",
             imageUrl: contextPath + "/images/olfactive/aquatic_burst.png"
         },
         gourmand: {
             description: "Golose, dolci e irresistibili: le note gourmand tentano il palato con ricordi d'infanzia e puro piacere.",
             buttonLabel: "Tutti i Profumi Gourmand",
-            targetUrl: contextPath + "/catalogo?famiglia=gourmand",
+            targetUrl: contextPath + "/catalogo?famigliaOlfattiva=Gourmand",
             imageUrl: contextPath + "/images/olfactive/gourmand_burst.png"
         }
     };

@@ -3,11 +3,15 @@ package model.bean;
 public class AccordoBean {
     private String id;
     private String nome;
+    private String famigliaOlfattiva;
     private String coloreBarra;
     private String coloreTesto;
     private int conteggioFragranze;
 
     public AccordoBean() {}
+
+    public String getFamigliaOlfattiva() { return famigliaOlfattiva; }
+    public void setFamigliaOlfattiva(String famigliaOlfattiva) { this.famigliaOlfattiva = famigliaOlfattiva; }
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }

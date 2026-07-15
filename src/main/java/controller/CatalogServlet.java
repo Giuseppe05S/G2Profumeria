@@ -42,6 +42,9 @@ public class CatalogServlet extends HttpServlet {
         String[] concentrazioniParam = request.getParameterValues("concentrazione");
         List<String> concentrazioni = concentrazioniParam != null ? Arrays.asList(concentrazioniParam) : null;
         
+        String[] famiglieOlfattiveParam = request.getParameterValues("famigliaOlfattiva");
+        List<String> famiglieOlfattive = famiglieOlfattiveParam != null ? Arrays.asList(famiglieOlfattiveParam) : null;
+        
         String prezzoMinimoStr = request.getParameter("prezzoMinimo");
         Double prezzoMinimo = null;
         if (prezzoMinimoStr != null && !prezzoMinimoStr.isEmpty()) {
@@ -56,7 +59,7 @@ public class CatalogServlet extends HttpServlet {
         
         String sort = request.getParameter("sort");
         if (sort == null || sort.trim().isEmpty()) {
-            sort = "name_asc";
+            sort = "pop";
         }
 
         // Paginazione
@@ -82,8 +85,8 @@ public class CatalogServlet extends HttpServlet {
             totalItems = profumi.size();
             request.setAttribute("searchQuery", query.trim());
         } else {
-            totalItems = profumoDAO.doRetrieveCatalogoCount(brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo);
-            profumi = profumoDAO.doRetrieveCatalogo(brandIds, generi, concentrazioni, prezzoMinimo, prezzoMassimo, sort, limit, offset);
+            totalItems = profumoDAO.doRetrieveCatalogoCount(brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo);
+            profumi = profumoDAO.doRetrieveCatalogo(brandIds, generi, concentrazioni, famiglieOlfattive, prezzoMinimo, prezzoMassimo, sort, limit, offset);
         }
         
         int totalPages = (int) Math.ceil((double) totalItems / limit);
@@ -93,9 +96,7 @@ public class CatalogServlet extends HttpServlet {
             selectedBrand = brandDAO.doRetrieveById(singleBrandId);
         }
         
-        if (singleBrandId == null || singleBrandId.trim().isEmpty()) {
-            request.setAttribute("allBrands", brandDAO.doRetrieveAll());
-        }
+        request.setAttribute("allBrands", brandDAO.doRetrieveAll());
         
         request.setAttribute("profumi", profumi);
         request.setAttribute("risultatiCount", totalItems);

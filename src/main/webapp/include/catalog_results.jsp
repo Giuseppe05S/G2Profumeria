@@ -45,6 +45,7 @@
                     <jsp:param name="genere" value="${p.genere}" />
                     <jsp:param name="rating" value="${p.mediaVoti != null ? p.mediaVoti : 4.5}" />
                     <jsp:param name="reviews" value="${p.numeroVoti != null ? p.numeroVoti : 12}" />
+                    <jsp:param name="badge" value="${p.famigliaPrincipale}" />
                 </jsp:include>
             </c:forEach>
         </c:otherwise>

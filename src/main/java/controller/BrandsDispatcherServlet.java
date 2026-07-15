@@ -1,4 +1,5 @@
 package controller;
+import java.util.*;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -6,11 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+
 import model.bean.BrandBean;
 import model.dao.BrandDAO;
 
@@ -27,7 +24,7 @@ public class BrandsDispatcherServlet extends HttpServlet {
         List<BrandBean> allBrands = brandDAO.doRetrieveAll();
         
         // Ordina alfabeticamente per nome in modo case-insensitive
-        allBrands.sort(java.util.Comparator.comparing(BrandBean::getNome, String.CASE_INSENSITIVE_ORDER));
+        allBrands.sort(Comparator.comparing(BrandBean::getNome, String.CASE_INSENSITIVE_ORDER));
         
         Set<String> availableLetters = new HashSet<>();
         Set<String> availableCountries = new HashSet<>();

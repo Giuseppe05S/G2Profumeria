@@ -13,7 +13,7 @@ const adminConfig = {
         name: "Profumi",
         singular: "Profumo",
         icon: "fa-bottle-droplet",
-        endpoint: contextPath + "/api/admin/profumi",
+        endpoint: contextPath + "/admin/ajax/profumi",
         primaryKey: "idProfumo",
         fields: [
             { key: "idProfumo", label: "ID Profumo", type: "text", required: true },
@@ -36,7 +36,7 @@ const adminConfig = {
         name: "Ordini",
         singular: "Ordine",
         icon: "fa-shopping-cart",
-        endpoint: contextPath + "/api/admin/ordini",
+        endpoint: contextPath + "/admin/ajax/ordini",
         primaryKey: "id",
         fields: [
             { key: "id", label: "ID Ordine", type: "text", required: true },
@@ -55,7 +55,7 @@ const adminConfig = {
         name: "Brands",
         singular: "Brand",
         icon: "fa-tag",
-        endpoint: contextPath + "/api/admin/brands",
+        endpoint: contextPath + "/admin/ajax/brands",
         primaryKey: "id",
         displayKey: "nome",
         fields: [
@@ -74,7 +74,7 @@ const adminConfig = {
         name: "Utenti",
         singular: "Utente",
         icon: "fa-users",
-        endpoint: contextPath + "/api/admin/utenti",
+        endpoint: contextPath + "/admin/ajax/utenti",
         primaryKey: "id",
         fields: [
             { key: "id", label: "ID", type: "text", hidden: true },
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         icon: 'success',
                         confirmText: 'Ok',
                         onConfirm: () => {
-                            window.location.href = this.action.replace('/logout', '/view/home.jsp');
+                            window.location.href = this.action.replace('/common/logout', '/view/home.jsp');
                         }
                     });
                 }

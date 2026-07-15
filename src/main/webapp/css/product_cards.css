@@ -123,7 +123,7 @@
 /* Badge ed Etichette */
 .card-badges-container {
     position: absolute;
-    top: 30px;
+    top: 15px;
     left: 10px;
     z-index: 10;
     display: flex;

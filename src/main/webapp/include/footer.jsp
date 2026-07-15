@@ -96,6 +96,8 @@
     </div>
 </footer>
 
+<jsp:include page="/include/custom_modal.jsp" />
+
 
 
 

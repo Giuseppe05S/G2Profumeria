@@ -4,7 +4,6 @@
     let currentUser = {
         nome: _b.nome || '', cognome: _b.cognome || '', telefono: _b.telefono || '', email: _b.email || ''
     };
-    let cachedOrdini = [];
 
     const switchTab = tabId => {
         document.querySelectorAll('.profile-nav a').forEach(a => a.classList.remove('active'));
@@ -81,7 +80,7 @@
         c.innerHTML = '<div style="text-align:center;padding:40px;color:#888;"><i class="fa-solid fa-spinner fa-spin"></i> Caricamento...</div>';
         try {
             const r = await fetch(ctx + '/profilo/ajax?action=getIndirizzi');
-            if (!r.ok) throw new Error('HTTP ' + r.status);
+            if (!r.ok) { c.innerHTML = '<div style="color:red;padding:20px;">Errore caricamento.</div>'; return; }
             const text = await r.text();
             
             c.innerHTML = '';
@@ -136,7 +135,7 @@
         c.innerHTML = '<div style="text-align:center;padding:40px;color:#888;"><i class="fa-solid fa-spinner fa-spin"></i> Caricamento...</div>';
         try {
             const r = await fetch(ctx + '/profilo/ajax?action=getOrdini');
-            if (!r.ok) throw new Error('HTTP ' + r.status);
+            if (!r.ok) { c.innerHTML = '<div style="color:red;padding:20px;">Errore caricamento.</div>'; return; }
             const text = await r.text();
             c.innerHTML = text;
         } catch(err) { c.innerHTML = '<div style="text-align:center;padding:40px;color:#c0392b;"><i class="fa-solid fa-triangle-exclamation"></i><br>Errore di rete: ' + err.message + '</div>'; }
@@ -180,7 +179,7 @@ document.getElementById('logoutForm')?.addEventListener('submit', async e => {
         if (data.success) {
             CustomModal.show({
                 title: 'Logout', message: 'Logout eseguito con successo!', icon: 'success', confirmText: 'Ok',
-                onConfirm: () => window.location.href = e.target.action.replace('/logout', '/view/home.jsp')
+                onConfirm: () => window.location.href = e.target.action.replace('/common/logout', '/view/home.jsp')
             });
         }
     } catch (err) { console.error('Errore durante il logout', err); }

@@ -1,0 +1,120 @@
+/* =========================================
+   CUSTOM MODAL SYSTEM
+   ========================================= */
+
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.custom-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.custom-modal-box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 400px;
+    padding: 30px 20px;
+    text-align: center;
+    transform: scale(0.8) translateY(-20px);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.custom-modal-overlay.show .custom-modal-box {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.custom-modal-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.custom-modal-icon.success {
+    color: #28a745;
+}
+
+.custom-modal-icon.error {
+    color: #dc3545;
+}
+
+.custom-modal-icon.warning {
+    color: #ffc107;
+}
+
+.custom-modal-icon.info {
+    color: #17a2b8;
+}
+
+.custom-modal-icon.question {
+    color: #6c757d;
+}
+
+.custom-modal-title {
+    font-family: 'Philosopher', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-onyx, #333);
+    margin-bottom: 10px;
+}
+
+.custom-modal-text {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.custom-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.custom-modal-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.custom-modal-btn-confirm {
+    background-color: var(--accent-primary, #a52a2a);
+    color: #ffffff;
+}
+
+.custom-modal-btn-confirm:hover {
+    filter: brightness(0.9);
+}
+
+.custom-modal-btn-cancel {
+    background-color: #e2e6ea;
+    color: #333;
+}
+
+.custom-modal-btn-cancel:hover {
+    background-color: #d2d6da;
+}
