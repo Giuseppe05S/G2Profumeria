@@ -42,6 +42,7 @@
                     <jsp:param name="hoverImage" value="${not empty p.hoverImage ? p.hoverImage : ''}" />
                     <jsp:param name="format" value="${p.concentrazione}" />
                     <jsp:param name="ml" value="${p.formatoMl}" />
+                    <jsp:param name="stock" value="${p.defaultFormato.quantitaMagazzino}" />
                     <jsp:param name="genere" value="${p.genere}" />
                     <jsp:param name="rating" value="${p.mediaVoti != null ? p.mediaVoti : 4.5}" />
                     <jsp:param name="reviews" value="${p.numeroVoti != null ? p.numeroVoti : 12}" />

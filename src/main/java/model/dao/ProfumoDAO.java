@@ -549,15 +549,21 @@ public class ProfumoDAO {
                     bean.setFormati(formati);
                     
                     if (formati != null && !formati.isEmpty()) {
-                        double prezzoMinimo = Double.MAX_VALUE;
-                        double prezzoMassimo = 0.0;
-                        for (model.bean.FormatoProdottoBean f : formati) {
-                            double price = f.getPrezzoScontato() != null ? f.getPrezzoScontato() : f.getPrezzo();
-                            if (price < prezzoMinimo) prezzoMinimo = price;
-                            if (price > prezzoMassimo) prezzoMassimo = price;
+                        model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                        if (def != null) {
+                            bean.setPrezzoMinimo(def.getPrezzo());
+                            bean.setPrezzoScontato(def.getPrezzoScontato());
+                            bean.setFormatoMl(def.getFormatoMl());
+                        } else {
+                            double prezzoMinimo = Double.MAX_VALUE;
+                            double prezzoMassimo = 0.0;
+                            for (model.bean.FormatoProdottoBean f : formati) {
+                                double price = f.getPrezzoScontato() != null ? f.getPrezzoScontato() : f.getPrezzo();
+                                if (price < prezzoMinimo) prezzoMinimo = price;
+                                if (price > prezzoMassimo) prezzoMassimo = price;
+                            }
+                            bean.setPrezzoMinimo(prezzoMinimo);
                         }
-                        bean.setPrezzoMinimo(prezzoMinimo);
-
                     }
                     lista.add(bean);
                 }

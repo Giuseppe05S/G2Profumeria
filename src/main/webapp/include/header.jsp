@@ -212,7 +212,7 @@
             <h4>Aggiungi una nota all'ordine</h4>
         </div>
         <div class="order-note-drawer-body">
-            <textarea id="orderNoteText" rows="4" placeholder="Come possiamo aiutarti?"></textarea>
+            <textarea id="orderNoteText" rows="4" placeholder="Come possiamo aiutarti?"><c:out value="${sessionScope.cart_notes}"/></textarea>
         </div>
         <div class="order-note-drawer-footer">
             <button class="btn-order-note-add" id="saveOrderNoteBtn">SALVA</button>
@@ -251,7 +251,7 @@
     window.isUserLoggedIn = ${not empty sessionScope.utente};
 </script>
 <script src="${pageContext.request.contextPath}/js/custom-modal.js" defer></script>
-<script src="${pageContext.request.contextPath}/js/global-cart.js?" defer></script>
+<script src="${pageContext.request.contextPath}/js/global-cart.js?v=2" defer></script>
 <script src="${pageContext.request.contextPath}/js/shop-interactions.js" defer></script>
 <script src="${pageContext.request.contextPath}/js/search_overlay.js" defer></script>
 

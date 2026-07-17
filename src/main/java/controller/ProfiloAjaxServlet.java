@@ -185,7 +185,7 @@ public class ProfiloAjaxServlet extends HttpServlet {
                     String cap = request.getParameter("cap");
                     String paese = request.getParameter("paese");
                     
-                    if (via == null || via.trim().length() < 5 || citta == null || !citta.matches("^[a-zA-ZÀ-ÿ\\s']{2,50}$") || cap == null || !cap.matches("^\\d{5}$")) {
+                        if (via == null || via.trim().length() < 5 || citta == null || !citta.matches("^[a-zA-Z\\u00C0-\\u017F\\s']{2,50}$") || cap == null || !cap.matches("^\\d{5}$")) {
                         JSONObject err = new JSONObject();
                         err.put("status", "error");
                         err.put("message", "Campi indirizzo non validi");
@@ -197,9 +197,13 @@ public class ProfiloAjaxServlet extends HttpServlet {
                     nuovoInd.setCitta(citta.trim());
                     nuovoInd.setCap(cap.trim());
                     nuovoInd.setPaese(paese.trim());
-                    nuovoInd.setPredefinito("true".equals(request.getParameter("predefinito")));
+                    boolean isPredefinito = "true".equals(request.getParameter("predefinito"));
+                    nuovoInd.setPredefinito(isPredefinito);
                     IndirizzoUtenteDAO indDaoAdd = new IndirizzoUtenteDAO();
-                    indDaoAdd.doSave(nuovoInd);
+                    int newId = indDaoAdd.doSave(nuovoInd);
+                    if (isPredefinito) {
+                        indDaoAdd.setAddressAsDefault(newId, utenteSession.getId());
+                    }
                     JSONObject responseObj = new JSONObject();
                     responseObj.put("status", "success");
                     out.write(responseObj.toJSONString());

@@ -11,6 +11,11 @@
                 <c:if test="${ind.predefinito}">
                     <span class="card-badge"><i class="fa-solid fa-star"></i> Predefinito</span>
                 </c:if>
+                <c:if test="${!ind.predefinito}">
+                    <button type="button" class="btn-set-default" onclick="setDefaultAddress(${ind.id})" title="Imposta come predefinito" style="position: absolute; top: 15px; right: 15px; background: none; border: none; cursor: pointer; color: #ccc; font-size: 1.2rem; transition: color 0.3s;">
+                        <i class="fa-regular fa-star" onmouseover="this.classList.remove('fa-regular'); this.classList.add('fa-solid'); this.style.color='var(--color-brown-red)'" onmouseout="this.classList.remove('fa-solid'); this.classList.add('fa-regular'); this.style.color='#ccc'"></i>
+                    </button>
+                </c:if>
                 <h4><c:out value="${ind.via}"/></h4>
                 <p><c:out value="${ind.cap}"/> <c:out value="${ind.citta}"/></p>
                 <p><c:out value="${ind.paese}"/></p>

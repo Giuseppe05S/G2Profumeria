@@ -18,6 +18,8 @@
     double rating = (ratingStr != null && !ratingStr.isEmpty() && !ratingStr.equals("null")) ? Double.parseDouble(ratingStr) : 4.5;
     String reviewsStr = request.getParameter("reviews");
     int reviews = (reviewsStr != null && !reviewsStr.isEmpty() && !reviewsStr.equals("null")) ? Integer.parseInt(reviewsStr) : 42;
+    String stockStr = request.getParameter("stock");
+    int stock = (stockStr != null && !stockStr.isEmpty() && !stockStr.equals("null")) ? Integer.parseInt(stockStr) : 99;
     String image = request.getParameter("image");
     if (image == null) image = request.getContextPath() + "/images/profumo-base.jpg";
     String genere = request.getParameter("genere");
@@ -63,15 +65,18 @@
    data-name="<%= name %>" 
    data-price="<%= price.replace(",", ".") %>" 
    data-format="<%= format %>" 
+   data-ml="<%= ml %> ML"
    data-id-formato="${requestScope.currentProfumo != null && requestScope.currentProfumo.defaultFormato != null ? requestScope.currentProfumo.defaultFormato.id : (not empty param.idFormato ? param.idFormato : '')}"
+   data-stock="${requestScope.currentProfumo != null && requestScope.currentProfumo.defaultFormato != null ? requestScope.currentProfumo.defaultFormato.quantitaMagazzino : (not empty param.stock ? param.stock : '99')}"
    data-brand="${requestScope.currentProfumo != null ? requestScope.currentProfumo.nomeBrand : param.brand}"
    data-collection="${requestScope.currentProfumo != null ? requestScope.currentProfumo.collezione : ''}"
+   data-concentration="${requestScope.currentProfumo != null ? requestScope.currentProfumo.concentrazione : ''}"
    data-pricemax='<%= priceMax != null ? priceMax : "" %>'
    data-image="<%= image %>">
     <%-- Immagine e Azioni Hover --%>
     <div class="card-image-wrapper">
         <a href="${pageContext.request.contextPath}/prodotto?id=<%= id %>" class="card-image-link">
-            <div class="product-image">
+            <div class="product-image" <%= stock <= 0 ? "style=\"filter: grayscale(100%); opacity: 0.6;\"" : "" %>>
                 <img src="<%= image %>" alt="<%= name %>" class="img-slide slide-active" data-index="0">
                 <% if (hoverImage != null && !hoverImage.isEmpty() && !hoverImage.equals("null")) { %>
                 <img src="${pageContext.request.contextPath}/<%= hoverImage %>" alt="<%= name %> Note" class="img-slide" data-index="1">
@@ -84,8 +89,10 @@
             </div>
         </a>
         <%-- Badges --%>
-        <% if (oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
-            <div class="card-ribbon"><span>Sale</span></div>
+        <% if (stock <= 0) { %>
+            <div class="card-ribbon esaurito"><span>Esaurito</span></div>
+        <% } else if (oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
+            <div class="card-ribbon"><span>Offerta</span></div>
         <% } %>
         <div class="card-badges-container">
             <div class="card-badge">
@@ -95,7 +102,7 @@
         </div>
         <%-- Azioni Hover --%>
         <div class="card-hover-actions">
-            <button class="action-btn add-to-cart-btn" aria-label="Aggiungi al carrello" title="Aggiungi al carrello">
+            <button class="action-btn add-to-cart-btn" aria-label="Aggiungi al carrello" title="Aggiungi al carrello" <%= stock <= 0 ? "disabled style=\"cursor: not-allowed; opacity: 0.5;\"" : "" %>>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="icon-action"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
             </button>
             <button class="action-btn add-to-wishlist-trigger" aria-label="Aggiungi alla Wishlist" title="Aggiungi alla Wishlist">
@@ -136,7 +143,7 @@
             </div>
             <p class="format"><%= format %> - <%= ml %> ML</p>
             <div class="price-container">
-                <% if (oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
+                <% if (stock > 0 && oldPrice != null && !oldPrice.isEmpty() && !oldPrice.equals("null")) { %>
                 <span class="price-old">&euro; <%= oldPrice %></span>
                 <% } %>
                 <span class="price-new">&euro; <%= price %></span>

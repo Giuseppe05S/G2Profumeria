@@ -40,4 +40,17 @@ public class FormatoProdottoDAO {
         }
         return lista;
     }
+
+    public void decrementaStock(int idFormato, int quantita) {
+        String sql = "UPDATE formati_prodotto SET quantita_magazzino = quantita_magazzino - ? WHERE id = ? AND quantita_magazzino >= ?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setInt(1, quantita);
+            dichiarazione.setInt(2, idFormato);
+            dichiarazione.setInt(3, quantita);
+            dichiarazione.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'aggiornamento dello stock", e);
+        }
+    }
 }

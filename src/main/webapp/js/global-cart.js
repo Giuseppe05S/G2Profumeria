@@ -38,8 +38,13 @@ window.syncWishlistHearts = () => {
     document.querySelectorAll('.add-to-wishlist-trigger').forEach(btn => {
         const id = getProfumoIdFromCard(resolveProductCard(btn));
         if (id) {
-            btn.classList.toggle('added', ids.has(id));
-            btn.classList.toggle('active', ids.has(id));
+            const isAdded = ids.has(id);
+            btn.classList.toggle('added', isAdded);
+            btn.classList.toggle('active', isAdded);
+            const textEl = btn.querySelector('.wishlist-text');
+            if (textEl) {
+                textEl.textContent = isAdded ? 'Rimuovi dalla Wishlist' : 'Aggiungi alla Wishlist';
+            }
         }
     });
 };
@@ -82,18 +87,21 @@ window.updateClientCartUI = () => {
         const tot = document.getElementById('cartTotaleDisplay');
         if (tot) tot.innerHTML = '&euro; 0,00';
         if (badge) badge.style.display = 'none';
-        return;
+    } else {
+        document.getElementById('cart-empty-message').style.display = 'none';
+        container.style.display = 'block';
+        if (cartFooter) cartFooter.style.display = 'block';
+        
+        const tot = document.getElementById('cartTotaleDisplay');
+        if (tot) tot.innerHTML = '&euro; ' + total.toFixed(2).replace('.', ',');
+        if (badge) {
+            badge.textContent = count;
+            badge.style.display = 'flex';
+        }
     }
-    
-    document.getElementById('cart-empty-message').style.display = 'none';
-    container.style.display = 'block';
-    if (cartFooter) cartFooter.style.display = 'block';
-    
-    const tot = document.getElementById('cartTotaleDisplay');
-    if (tot) tot.innerHTML = '&euro; ' + total.toFixed(2).replace('.', ',');
-    if (badge) {
-        badge.textContent = count;
-        badge.style.display = 'flex';
+
+    if (window.updateQty) {
+        window.updateQty(0);
     }
 };
 
@@ -209,7 +217,7 @@ document.addEventListener('click', async e => {
         if (addToCartBtn) {
             e.preventDefault();
             e.stopPropagation();
-            let imgSrc = "/Project_G2Profumeria/images/profumo-base.jpg", name = "Prodotto", price = 0, format = "50", qty = 1;
+            let imgSrc = "/Project_G2Profumeria/images/profumo-base.jpg", name = "Prodotto", price = 0, format = "50", qty = 1, collection = "", concentration = "";
             const card = addToCartBtn.closest(".product-card") || addToCartBtn.closest(".collection-product-footer") || addToCartBtn.closest(".purchase-action") || document.getElementById("mainProductCardData");
             
             if (card) {
@@ -218,6 +226,9 @@ document.addEventListener('click', async e => {
                 
                 let selectedFormat = document.querySelector('.format-option.selected') || document.querySelector('.sticky-format-btn.active');
                 format = selectedFormat?.textContent?.replace('ML', '').trim() || card.dataset.format?.replace('ML', '').trim() || format;
+                collection = card.dataset.collection || "";
+                concentration = card.dataset.concentration || "";
+                stock = parseInt(card.dataset.stock) || 99;
                 
                 let pStr = card.dataset.price || card.querySelector('.price-new')?.textContent || document.getElementById('priceDisplay')?.textContent || document.querySelector('.product-info-price')?.textContent || "0";
                 pStr = pStr.replace(/[^0-9,\.]/g, '');
@@ -232,6 +243,7 @@ document.addEventListener('click', async e => {
                 format = document.querySelector('.format-option.selected')?.textContent?.replace('ML', '').trim() || format;
                 price = parseFloat(document.getElementById('priceDisplay')?.textContent?.replace('€', '').replace(',', '.').trim()) || 0;
                 qty = parseInt(document.getElementById('qtyInputMain')?.value) || 1;
+                stock = 99;
             }
             if (name.replace) name = name.replace(/\n|\s+/g, ' ').trim();
             
@@ -240,12 +252,18 @@ document.addEventListener('click', async e => {
             
             let idFormato = selectedBtn?.dataset?.idFormato || addToCartBtn.dataset?.idFormato || card?.dataset?.idFormato || document.querySelector('.variant-button')?.dataset?.idFormato;
             
+            if (selectedBtn && selectedBtn.dataset.stock) {
+                stock = parseInt(selectedBtn.dataset.stock) || stock;
+            }
+            
+            let idProfumo = getProfumoIdFromCard(card);
+            
             if (!idFormato || idFormato === "0") {
                 alert("Errore interno: impossibile determinare il formato del prodotto selezionato.");
                 return;
             }
 
-            const formData = new URLSearchParams({ action: 'add', id_formato: idFormato, qty, name, format, price, image: imgSrc });
+            const formData = new URLSearchParams({ action: 'add', id_formato: idFormato, id_profumo: idProfumo, qty, name, format, price, image: imgSrc, collection, concentration, stock });
 
             const response = await fetch(ctx() + '/cart-ajax', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData.toString() });
             if (!response.ok) throw new Error("HTTP " + response.status);
@@ -265,8 +283,6 @@ document.addEventListener('click', async e => {
                 container.innerHTML = text;
                 if (window.updateClientCartUI) window.updateClientCartUI();
             }
-            
-            if (window.innerWidth >= 992) document.getElementById('sideCart')?.classList.add('open');
             
             if (addToCartBtn) {
                 addToCartBtn.classList.add('added');
@@ -314,17 +330,39 @@ document.addEventListener('click', async e => {
     }
     
     const checkoutBtn = e.target.closest(".btn-checkout");
-    if (checkoutBtn && window.isUserLoggedIn === false) {
+    if (checkoutBtn) {
         e.preventDefault();
-        document.getElementById('sideCart')?.classList.remove('open');
-        if (window.openLoginModal) {
-            window.openLoginModal();
-            setTimeout(() => {
-                const loginHeader = document.querySelector('#loginModal .auth-header p');
-                if (loginHeader) Object.assign(loginHeader, { textContent: "Devi accedere per procedere al checkout.", style: "color: var(--color-brown-red); font-weight: bold;" });
-            }, 100);
+        if (window.isUserLoggedIn === false) {
+            document.getElementById('sideCart')?.classList.remove('open');
+            document.getElementById('cartOverlay')?.classList.remove('active');
+            document.body.style.overflow = '';
+            if (window.CustomModal) {
+                window.CustomModal.show({
+                    title: 'Accesso Richiesto',
+                    html: '<p style="color: var(--color-brown-red); font-weight: bold; margin-bottom: 10px;">Devi accedere per procedere al checkout.</p><p style="color: #666; font-size: 0.9rem; margin-bottom: 25px;">Accedi al tuo account oppure registrati per completare l\'ordine sul nostro sito.</p>',
+                    icon: 'warning',
+                    confirmButtonText: 'Accedi / Registrati',
+                    showCancelButton: true,
+                    cancelButtonText: 'Annulla'
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        window.location.href = ctx() + "/login";
+                    }
+                });
+            } else {
+                window.location.href = ctx() + "/login";
+            }
         } else {
-            window.location.href = ctx() + "/login";
+            let selectedItems = [];
+            document.querySelectorAll('.cart-mini-item').forEach(item => {
+                const id = item.getAttribute('data-id-formato');
+                if (id) selectedItems.push(id);
+            });
+            if (selectedItems.length > 0) {
+                window.location.href = ctx() + "/checkout?items=" + selectedItems.join(',');
+            } else {
+                window.location.href = ctx() + "/checkout";
+            }
         }
     }
 });

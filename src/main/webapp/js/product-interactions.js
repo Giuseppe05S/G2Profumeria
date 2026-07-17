@@ -71,20 +71,101 @@ window.toggleReadMore = (wrapperId, btn) => {
     }
 };
 
-let currentMaxStock = parseInt(document.querySelector('.variant-button.active[data-stock]')?.getAttribute('data-stock')) || 99;
+const getAvailableStock = (btn) => {
+    const stockAttr = btn?.getAttribute('data-stock');
+    const totalStock = stockAttr != null ? parseInt(stockAttr) : 99;
+    const idFormato = btn?.getAttribute('data-id-formato');
+    let qtyInCart = 0;
+    if (idFormato) {
+        const cartItem = document.querySelector(`.cart-mini-item[data-id-formato="${idFormato}"]`);
+        if (cartItem) {
+            qtyInCart = parseInt(cartItem.getAttribute('data-qty')) || 0;
+        }
+    }
+    return Math.max(0, totalStock - qtyInCart);
+};
 
-window.updateQty = change => {
-    const input = document.getElementById('qtyInputMain');
-    if (input) {
-        let current = parseInt(input.value) || 1;
-        input.value = Math.max(1, Math.min(current + change, currentMaxStock));
+window.updateButtonsState = () => {
+    const activeBtn = document.querySelector('.variant-button.active[data-stock]');
+    if (!activeBtn) return;
+    
+    const stockAttr = activeBtn.getAttribute('data-stock');
+    const totalStock = stockAttr != null ? parseInt(stockAttr) : 99;
+    const currentMaxStock = getAvailableStock(activeBtn);
+    
+    const addToCartBtns = document.querySelectorAll('.btn-add-cart-custom');
+    const buyNowBtns = document.querySelectorAll('.btn-buy-now-custom');
+    
+    if (currentMaxStock <= 0) {
+        addToCartBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+            if (totalStock > 0) {
+                btn.textContent = "HAI GIÀ LA QUANTITÀ MASSIMA DISPONIBILE NEL CARRELLO";
+                btn.style.fontSize = '0.75rem';
+                btn.style.lineHeight = '1.2';
+            } else {
+                btn.textContent = "ESAURITO";
+                btn.style.fontSize = '';
+                btn.style.lineHeight = '';
+            }
+        });
+        buyNowBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+        });
+    } else {
+        addToCartBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = '';
+            btn.style.cursor = '';
+            btn.textContent = "Aggiungi al carrello";
+            btn.style.fontSize = '';
+            btn.style.lineHeight = '';
+        });
+        buyNowBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = '';
+            btn.style.cursor = '';
+        });
     }
 };
 
+let currentMaxStock = getAvailableStock(document.querySelector('.variant-button.active[data-stock]'));
+
+window.updateQty = change => {
+    const input = document.getElementById('qtyInputMain');
+    const activeBtn = document.querySelector('.variant-button.active[data-stock]');
+    if (activeBtn) currentMaxStock = getAvailableStock(activeBtn);
+    
+    if (input) {
+        input.max = currentMaxStock;
+        let current = parseInt(input.value) || 0;
+        let newVal = current + change;
+        if (currentMaxStock === 0) {
+            newVal = 0;
+        } else {
+            newVal = Math.max(1, Math.min(newVal, currentMaxStock));
+        }
+        input.value = newVal;
+    }
+    window.updateButtonsState();
+};
+
 window.syncFormat = (btn, formatValue, currentPrice, oldPrice, stock) => {
-    if (stock != null) currentMaxStock = parseInt(stock) || 99;
+    if (btn) {
+        currentMaxStock = getAvailableStock(btn);
+    } else if (stock != null) {
+        currentMaxStock = parseInt(stock) || 99;
+    }
+    
     const qtyInput = document.getElementById('qtyInputMain');
-    if (qtyInput) qtyInput.value = 1;
+    if (qtyInput) {
+        qtyInput.max = currentMaxStock;
+        qtyInput.value = currentMaxStock > 0 ? 1 : 0;
+    }
 
     const mainBtns = document.querySelectorAll('.variant-button');
     mainBtns.forEach(b => b.classList.remove('active'));
@@ -136,7 +217,13 @@ window.syncFormat = (btn, formatValue, currentPrice, oldPrice, stock) => {
         stickyData.setAttribute('data-format', formatValue + ' ML');
         stickyData.setAttribute('data-price', currentPrice);
     }
+    
+    window.updateButtonsState();
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.updateButtonsState();
+});
 
 /* Logica Tab Orizzontali */
 window.openTab = (tabId, btnElement) => {
@@ -170,74 +257,6 @@ window.closeAddonModal = modalId => {
         document.body.style.overflow = '';
     }
 };
-
-window.scrollThumbs = direction => document.getElementById('thumbSlider')?.scrollBy({ top: direction * 150, behavior: 'smooth' });
-
-const checkThumbScroll = () => {
-    const slider = document.getElementById('thumbSlider');
-    if (!slider) return;
-
-    const needsScroll = slider.scrollHeight > Math.ceil(slider.clientHeight) + 2;
-    const fadeTop = document.getElementById('thumbFadeTop');
-    const arrowTop = document.getElementById('thumbArrowTop');
-    const fadeBottom = document.getElementById('thumbFadeBottom');
-    const arrowBottom = document.getElementById('thumbArrowBottom');
-
-    const showTop = slider.scrollTop > 5 && needsScroll;
-    if (fadeTop) fadeTop.style.opacity = showTop ? '1' : '0';
-    if (arrowTop) { arrowTop.style.opacity = showTop ? '1' : '0'; arrowTop.style.pointerEvents = showTop ? 'auto' : 'none'; }
-
-    const showBottom = needsScroll && (slider.scrollHeight - slider.scrollTop - slider.clientHeight >= 5);
-    if (fadeBottom) fadeBottom.style.opacity = showBottom ? '1' : '0';
-    if (arrowBottom) { arrowBottom.style.opacity = showBottom ? '1' : '0'; arrowBottom.style.pointerEvents = showBottom ? 'auto' : 'none'; }
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-    checkThumbScroll();
-    const slider = document.getElementById('thumbSlider');
-    if (slider) {
-        slider.addEventListener('scroll', checkThumbScroll);
-        new ResizeObserver(checkThumbScroll).observe(slider);
-        
-        const mainImg = document.getElementById('mainImage');
-        if (mainImg) mainImg.complete ? checkThumbScroll() : mainImg.addEventListener('load', checkThumbScroll);
-    }
-});
-
-const syncStickyHeight = () => {
-    if (window.innerWidth <= 991) return;
-    const leftCol = document.querySelector('.product-left-column');
-    const rightSticky = document.querySelector('.product-info-column');
-    if (leftCol && rightSticky) rightSticky.style.maxHeight = Math.min(leftCol.offsetHeight, window.innerHeight - 130) + 'px';
-};
-
-window.addEventListener('load', syncStickyHeight);
-window.addEventListener('resize', syncStickyHeight);
-document.addEventListener('DOMContentLoaded', () => {
-    const leftCol = document.querySelector('.product-left-column');
-    if (leftCol) new ResizeObserver(syncStickyHeight).observe(leftCol);
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.btn-buy-now-custom')?.addEventListener('click', e => {
-        e.preventDefault();
-        const viewIndex = window.location.pathname.indexOf('/view');
-        const basePath = viewIndex !== -1 ? window.location.pathname.substring(0, viewIndex) : '';
-        window.location.href = basePath + '/view/carrello.jsp?buyNow=true';
-    });
-
-    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-        btn.addEventListener('click', e => {
-            e.preventDefault();
-            const navCartIcon = document.getElementById('cartIconBtn');
-            if (navCartIcon) {
-                navCartIcon.classList.remove('cart-bounce');
-                void navCartIcon.offsetWidth; 
-                navCartIcon.classList.add('cart-bounce');
-            }
-        });
-    });
-});
 
 window.scrollMiniSlider = direction => {
     const container = document.getElementById('miniSliderContainer');
@@ -294,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (readMoreBtn && descWrapper) {
         readMoreBtn.addEventListener('click', () => {
             descWrapper.classList.toggle('expanded');
-            readMoreBtn.textContent = descWrapper.classList.contains('expanded') ? 'Leggi meno' : 'Leggi di più';
+            readMoreBtn.textContent = descWrapper.classList.contains('expanded') ? 'Leggi meno' : 'Leggi di piÃ¹';
         });
     }
 });
@@ -329,3 +348,52 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
+
+// Gestione della maschera di dissolvenza sulle miniature
+document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.querySelector('.thumb-slider');
+    const container = document.querySelector('.thumb-slider-container');
+    
+    if (slider && container) {
+        const updateMask = () => {
+            // Controlla se il contenitore è scrollabile in verticale (desktop) o orizzontale (mobile)
+            const isVertical = slider.scrollHeight > slider.clientHeight;
+            const isHorizontal = slider.scrollWidth > slider.clientWidth;
+            
+            if (!isVertical && !isHorizontal) {
+                // Non ci sono abbastanza immagini per lo scroll, rimuovi tutte le maschere
+                container.classList.remove('mask-bottom', 'mask-top', 'mask-both');
+                return;
+            }
+            
+            let pos, max;
+            if (isVertical) {
+                pos = slider.scrollTop;
+                max = slider.scrollHeight - slider.clientHeight;
+            } else {
+                pos = slider.scrollLeft;
+                max = slider.scrollWidth - slider.clientWidth;
+            }
+            
+            // Margine di errore di 2px per i decimali di scroll
+            const atStart = pos <= 2;
+            const atEnd = pos >= max - 2;
+            
+            container.classList.remove('mask-bottom', 'mask-top', 'mask-both');
+            
+            if (atStart && !atEnd) {
+                container.classList.add('mask-bottom');
+            } else if (!atStart && atEnd) {
+                container.classList.add('mask-top');
+            } else if (!atStart && !atEnd) {
+                container.classList.add('mask-both');
+            }
+        };
+
+        // Aggiorna la maschera al caricamento, al ridimensionamento della finestra e allo scroll
+        updateMask();
+        slider.addEventListener('scroll', updateMask, { passive: true });
+        window.addEventListener('resize', updateMask);
+    }
+});

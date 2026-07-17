@@ -33,7 +33,7 @@
                         <div class="order-product-row">
                             <c:choose>
                                 <c:when test="${not empty voce.fotoPrincipale}">
-                                    <img src="/${voce.fotoPrincipale}" alt="<c:out value='${voce.nomeProfumo}'/>" class="order-product-img" onerror="this.style.display='none'">
+                                    <img src="${pageContext.request.contextPath}/${voce.fotoPrincipale}" alt="<c:out value='${voce.nomeProfumo}'/>" class="order-product-img" onerror="this.style.display='none'">
                                 </c:when>
                                 <c:otherwise>
                                     <div class="order-product-img-placeholder"><i class="fa-solid fa-spray-can-sparkles"></i></div>

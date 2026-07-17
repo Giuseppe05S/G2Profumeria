@@ -17,20 +17,26 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
-      <link rel="stylesheet" href="${pageContext.request.contextPath}/css/cart.css">
+      <link rel="stylesheet" href="${pageContext.request.contextPath}/css/cart.css?v=fix19">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+          /* Nasconde il numeretto del carrello nella navbar quando si è già sulla pagina carrello */
+          #cartBadgeCount, #overlayCartBadgeCount {
+              display: none !important;
+          }
+      </style>
 </head>  <body>
   <jsp:include page="/include/header.jsp" />
 
   <main class="cart-page-main">
 
-      <div class="cart-page-header">
-          <h1>Il tuo Carrello</h1>
-          <c:if test="${not empty carrello and not empty carrello.voci}">
-              <a href="${pageContext.request.contextPath}/catalogo" style="font-size: 0.95rem; color: #555; text-decoration: none; border-bottom: 1px solid #ccc; padding-bottom: 2px; transition: all 0.3s ease;">&#8592; Continua lo shopping</a>
-          </c:if>
-      </div>
+      <c:if test="${not empty carrello and not empty carrello.voci}">
+          <div class="cart-page-header">
+              <h1>Il tuo Carrello</h1>
+              <a href="${pageContext.request.contextPath}/catalogo" class="cart-continue-link">&#8592; Continua lo shopping</a>
+          </div>
+      </c:if>
 
       <div class="cart-layout">
           <c:choose>
@@ -51,7 +57,7 @@
                       <div class="cart-table-header">
                           <span class="col-product" style="display:flex; align-items:center;"><input type="checkbox" class="cart-select-all" checked style="margin-right: 15px; transform: scale(1.2); cursor: pointer; accent-color: var(--color-onyx);">Prodotto</span>
                           <span class="col-price">Prezzo</span>
-                          <span class="col-qty">QuantitÃ </span>
+                          <span class="col-qty">Quantit&agrave; </span>
                           <span class="col-total">Totale</span>
                       </div>
 
@@ -65,6 +71,9 @@
                                           <c:when test="${fn:startsWith(voce.immagine, 'http')}">
                                               <c:set var="imgUrl" value="${voce.immagine}" />
                                           </c:when>
+                                          <c:when test="${fn:startsWith(voce.immagine, pageContext.request.contextPath)}">
+                                              <c:set var="imgUrl" value="${voce.immagine}" />
+                                          </c:when>
                                           <c:when test="${fn:startsWith(voce.immagine, '/')}">
                                               <c:set var="imgUrl" value="${pageContext.request.contextPath}${voce.immagine}" />
                                           </c:when>
@@ -73,23 +82,57 @@
                                           </c:otherwise>
                                       </c:choose>
                                   </c:if>
-                                  <img src="${imgUrl}" alt="${voce.nomeProfumo}" class="cart-product-img">
+                                    <div class="cart-product-img-wrapper">
+                                        <img src="${imgUrl}" alt="${voce.nomeProfumo}" class="cart-product-img">
+                                    </div>
                                   <div class="cart-product-info">
                                       <h3>${voce.nomeProfumo}</h3>
-                                      <p class="format">${voce.nomeFormato}</p>
+                                      <c:if test="${not empty voce.concentrazione}">
+                                          <div style="font-size: 0.85rem; color: #888; margin-top: 5px;">${voce.concentrazione}</div>
+                                      </c:if>
+                                      <div style="font-size: 0.85rem; color: #888; margin-top: 3px;">${voce.nomeFormato}</div>
                                       <button class="btn-remove-text" data-idformato="${voce.idFormato}" onclick="removeItemFullCart(${voce.idFormato})">Rimuovi</button>
                                   </div>
                               </div>
             
                               <div class="cart-col-price">
                                   <span class="mobile-label">Prezzo:</span>
-                                  &euro; <fmt:formatNumber value="${voce.prezzo}" pattern="#,##0.00" />
+                                  <c:set var="isDiscounted" value="${not empty voce.prezzoOriginale and voce.prezzoOriginale > voce.prezzo}" />
+                                  <c:choose>
+                                      <c:when test="${isDiscounted}">
+                                          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
+                                              <span style="color: #999; text-decoration: line-through; font-size: 0.9rem;">
+                                                  &euro; <fmt:formatNumber value="${voce.prezzoOriginale}" pattern="#,##0.00" />
+                                              </span>
+                                              <c:set var="scontoPerc" value="${(1 - (voce.prezzo / voce.prezzoOriginale)) * 100}" />
+                                              <span style="background: var(--color-brown-red, #a52a2a); color: #fff; padding: 2px 5px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">
+                                                  -<fmt:formatNumber value="${scontoPerc}" maxFractionDigits="0" />%
+                                              </span>
+                                          </div>
+                                          <div style="font-weight: 600; color: var(--color-brown-red, #a52a2a); font-size: 1.15rem;">
+                                              &euro; <fmt:formatNumber value="${voce.prezzo}" pattern="#,##0.00" />
+                                          </div>
+                                      </c:when>
+                                      <c:otherwise>
+                                          <div>&euro; <fmt:formatNumber value="${voce.prezzo}" pattern="#,##0.00" /></div>
+                                      </c:otherwise>
+                                  </c:choose>
                               </div>
             
                               <div class="cart-col-qty">
-                                  <span class="mobile-label">Qt&agrave;:</span>
-                                  <input type="number" value="${voce.quantita}" min="1" max="10" class="cart-qty-input" data-idformato="${voce.idFormato}" onchange="updateItemFullCart(${voce.idFormato}, this.value)">
-                              </div>
+                                    <span class="mobile-label">Qt&agrave;:</span>
+                                    <c:set var="stockDisponibile" value="${voce.stock != null ? voce.stock : 99}" />
+                                    <c:set var="isMaxReached" value="${voce.quantita >= stockDisponibile}" />
+                                    <div class="main-cart-quantity-wrapper">
+                                        <button onclick="updateItemFullCart(${voce.idFormato}, ${voce.quantita - 1})" ${voce.quantita <= 1 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                            <svg fill="none" viewBox="0 0 10 2" width="10"><path fill-rule="evenodd" clip-rule="evenodd" d="M.5 1C.5.7.7.5 1 .5h8a.5.5 0 110 1H1A.5.5 0 01.5 1z" fill="currentColor"></path></svg>
+                                        </button>
+                                        <input type="number" value="${voce.quantita}" min="1" max="${stockDisponibile}" readonly>
+                                        <button onclick="updateItemFullCart(${voce.idFormato}, ${voce.quantita + 1})" ${isMaxReached ? 'disabled style="opacity: 0.5; cursor: not-allowed;" title="Quantit&agrave; massima raggiunta"' : ''}>
+                                            <svg fill="none" viewBox="0 0 10 10" width="10"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z" fill="currentColor"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
             
                               <div class="cart-col-total">
                                   <span class="mobile-label">Totale:</span>
@@ -98,34 +141,38 @@
                           </div>
                       </c:forEach>
                   </div>
-
                   <div class="cart-summary-box">
-                      <h2>Riepilogo Ordine</h2>
-        
-                      <div class="summary-line">
-                          <span id="cart-selected-count">Subtotale (${totalQty != null ? totalQty : 0} articoli)</span>
-                          <span id="cart-subtotal">&euro; <fmt:formatNumber value="${totalPrice != null ? totalPrice : 0}" pattern="#,##0.00" /></span>
-                      </div>
-        
-                      <div class="summary-line">
-                          <span>Spedizione</span>
-                          <span>Gratuita</span>
-                      </div>
-        
-                      <div class="summary-total">
-                          <span>Totale</span>
-                          <span id="cart-total">&euro; <fmt:formatNumber value="${totalPrice != null ? totalPrice : 0}" pattern="#,##0.00" /></span>
-                      </div>
-        
-                      <p class="tax-note">Tasse incluse. I codici sconto possono essere inseriti al momento del checkout.</p>
-        
-                      <button class="btn-checkout-large" id="btnProcediCheckout">Procedi al Checkout</button>
-        
-                      <div class="secure-checkout">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                          Pagamento Sicuro
-                      </div>
-                  </div>
+                        <div class="cart-order-notes">
+                            <label for="order-notes">Istruzioni speciali per l'ordine</label>
+                            <textarea id="order-notes" rows="4" placeholder="" onchange="fetch(window.contextPath + '/cart-ajax', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({action: 'saveNote', note: this.value})})"><c:out value="${sessionScope.cart_notes}"/></textarea>
+                        </div>
+          
+                        <div class="summary-total">
+                            <span id="cart-selected-count">Totale <span style="font-size: 0.95rem; font-weight: normal; color: #666;">(${totalQty != null ? totalQty : 0} articoli)</span></span>
+                            <span id="cart-total" style="white-space: nowrap;">&euro; <fmt:formatNumber value="${totalPrice != null ? totalPrice : 0}" pattern="#,##0.00" /></span>
+                        </div>
+          
+                        <p class="tax-note">Tasse e <span style="color: var(--color-brown-red);">spedizione</span> calcolate al checkout.</p>
+          
+                        <button class="btn-checkout-large" id="btnProcediCheckout">PROCEDI AL CHECKOUT</button>
+          
+                        <div class="secure-checkout">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Pagamento Sicuro
+                        </div>
+                        
+                        <div class="payment-icons">
+                            <img src="${pageContext.request.contextPath}/images/payments/visa.svg" alt="Visa" title="Visa" class="payment-img">
+                            <img src="${pageContext.request.contextPath}/images/payments/mastercard.svg" alt="Mastercard" title="Mastercard" class="payment-img">
+                            <img src="${pageContext.request.contextPath}/images/payments/amex.svg" alt="American Express" title="American Express" class="payment-img">
+                            <img src="${pageContext.request.contextPath}/images/payments/discover.svg" alt="Discover" title="Discover" class="payment-img">
+                            <img src="${pageContext.request.contextPath}/images/payments/maestro.svg" alt="Maestro" title="Maestro" class="payment-img payment-img-boxed">
+                            <img src="${pageContext.request.contextPath}/images/payments/paypal.svg" alt="PayPal" title="PayPal" class="payment-img">
+                            <img src="${pageContext.request.contextPath}/images/payments/klarna.svg" alt="Klarna" title="Klarna" class="payment-img payment-img-boxed">
+                            <img src="${pageContext.request.contextPath}/images/payments/applepay.svg" alt="Apple Pay" title="Apple Pay" class="payment-img payment-img-boxed">
+                            <img src="${pageContext.request.contextPath}/images/payments/googlepay.svg" alt="Google Pay" title="Google Pay" class="payment-img payment-img-boxed">
+                        </div>
+                    </div>
               </c:otherwise>
           </c:choose>
       </div>
@@ -145,6 +192,55 @@
                 recalculateCartTotal();
             });
         }
+        
+        // Lega l'evento di checkout UNA sola volta
+        const btnCheckout = document.getElementById('btnProcediCheckout');
+        if (btnCheckout) {
+            btnCheckout.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (window.isUserLoggedIn === false) {
+                    if (window.CustomModal) {
+                        window.CustomModal.show({
+                            title: 'Accesso Richiesto',
+                            html: '<p style="color: var(--color-brown-red); font-weight: bold; margin-bottom: 10px;">Devi accedere per procedere al checkout.</p><p style="color: #666; font-size: 0.9rem; margin-bottom: 25px;">Accedi al tuo account oppure registrati per completare l\'ordine sul nostro sito.</p>',
+                            icon: 'warning',
+                            confirmButtonText: 'Accedi / Registrati',
+                            showCancelButton: true,
+                            cancelButtonText: 'Annulla'
+                        }).then(result => {
+                            if (result.isConfirmed) {
+                                window.location.href = window.contextPath + "/login";
+                            }
+                        });
+                    } else {
+                        window.location.href = window.contextPath + "/login";
+                    }
+                    return;
+                }
+                
+                let selectedItems = [];
+                document.querySelectorAll('.cart-product-row').forEach(row => {
+                    const checkbox = row.querySelector('.cart-item-select');
+                    if (checkbox && checkbox.checked) {
+                        const removeBtn = row.querySelector('.btn-remove-text');
+                        if (removeBtn) {
+                            const idFormato = removeBtn.getAttribute('data-idformato');
+                            if (idFormato) selectedItems.push(idFormato);
+                        }
+                    }
+                });
+                
+                if (selectedItems.length > 0) {
+                    window.location.href = '${pageContext.request.contextPath}/checkout?items=' + selectedItems.join(',');
+                } else {
+                    alert("Seleziona almeno un prodotto per procedere.");
+                }
+            });
+        }
+        
+        // Inizializza i pulsanti e il totale all'avvio
+        recalculateCartTotal();
     });
 
     function recalculateCartTotal() {
@@ -164,12 +260,10 @@
         });
         
         const formattedTotal = '&euro; ' + subtotal.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const cartSubtotalEl = document.getElementById('cart-subtotal');
-        if (cartSubtotalEl) cartSubtotalEl.innerHTML = formattedTotal;
         const cartTotalEl = document.getElementById('cart-total');
         if (cartTotalEl) cartTotalEl.innerHTML = formattedTotal;
         const cartSelectedCountEl = document.getElementById('cart-selected-count');
-        if (cartSelectedCountEl) cartSelectedCountEl.textContent = 'Subtotale (' + itemCount + ' articoli)';
+        if (cartSelectedCountEl) cartSelectedCountEl.innerHTML = 'Totale <span style="font-size: 0.95rem; font-weight: normal; color: #666;">(' + itemCount + ' articoli)</span>';
         
         const btnCheckout = document.getElementById('btnProcediCheckout');
         if (btnCheckout) {

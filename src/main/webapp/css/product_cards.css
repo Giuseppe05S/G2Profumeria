@@ -179,6 +179,10 @@
     letter-spacing: 1px;
 }
 
+.card-ribbon.esaurito span {
+    background-color: #666;
+}
+
 /* Azioni Hover (Pulsanti Tondi) */
 .card-hover-actions {
     position: absolute;

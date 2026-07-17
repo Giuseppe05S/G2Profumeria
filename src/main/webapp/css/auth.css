@@ -240,3 +240,13 @@
 .toggle-password-icon:hover {
     color: var(--color-brown-red);
 }
+
+@media (max-width: 600px) {
+    .container-login { padding: 40px 15px; }
+    .login { padding: 30px 20px; }
+    .register-form {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .full-width { grid-column: 1; }
+}

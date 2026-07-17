@@ -138,18 +138,27 @@ public class ProfumoBean {
     public FormatoProdottoBean getDefaultFormato() {
         if (formati == null || formati.isEmpty()) return null;
 
+        // Trova il miglior formato disponibile (con stock > 0)
+        FormatoProdottoBean best = findBestFormat(true);
+        if (best != null) return best;
+        
+        // Se tutti i formati sono a stock 0, ripiega sul miglior formato ignorando lo stock
+        return findBestFormat(false);
+    }
+    
+    private FormatoProdottoBean findBestFormat(boolean requireStock) {
         // 1. 100 ML
         for (FormatoProdottoBean f : formati) {
-            if (f.getFormatoMl() == 100) return f;
+            if (f.getFormatoMl() == 100 && (!requireStock || f.getQuantitaMagazzino() > 0)) return f;
         }
         // 2. 50 ML
         for (FormatoProdottoBean f : formati) {
-            if (f.getFormatoMl() == 50) return f;
+            if (f.getFormatoMl() == 50 && (!requireStock || f.getQuantitaMagazzino() > 0)) return f;
         }
         // 3. Tra 100 e 50 (escluso 100, escluso 50) - preferibilmente il più vicino a 100
         FormatoProdottoBean best = null;
         for (FormatoProdottoBean f : formati) {
-            if (f.getFormatoMl() > 50 && f.getFormatoMl() < 100) {
+            if (f.getFormatoMl() > 50 && f.getFormatoMl() < 100 && (!requireStock || f.getQuantitaMagazzino() > 0)) {
                 if (best == null || f.getFormatoMl() > best.getFormatoMl()) {
                     best = f;
                 }
@@ -159,7 +168,7 @@ public class ProfumoBean {
 
         // 4. Tra 50 e 30 (incluso 30, escluso 50)
         for (FormatoProdottoBean f : formati) {
-            if (f.getFormatoMl() >= 30 && f.getFormatoMl() < 50) {
+            if (f.getFormatoMl() >= 30 && f.getFormatoMl() < 50 && (!requireStock || f.getQuantitaMagazzino() > 0)) {
                 if (best == null || f.getFormatoMl() > best.getFormatoMl()) {
                     best = f;
                 }
@@ -169,11 +178,15 @@ public class ProfumoBean {
 
         // 5. 2 ML
         for (FormatoProdottoBean f : formati) {
-            if (f.getFormatoMl() == 2) return f;
+            if (f.getFormatoMl() == 2 && (!requireStock || f.getQuantitaMagazzino() > 0)) return f;
         }
 
         // 6. Fallback al primo disponibile
-        return formati.get(0);
+        for (FormatoProdottoBean f : formati) {
+            if (!requireStock || f.getQuantitaMagazzino() > 0) return f;
+        }
+        
+        return null;
     }
 
 

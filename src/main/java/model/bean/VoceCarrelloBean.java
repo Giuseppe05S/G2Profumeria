@@ -8,8 +8,11 @@ public class VoceCarrelloBean {
 
     // Campi "estesi" per la visualizzazione rapida nel front-end
     private String nomeProfumo;
+    private String collezione;
+    private String concentrazione;
     private String nomeFormato; // es. "50 ML"
     private double prezzo;
+    private Double prezzoOriginale; // Usiamo Double per consentire valori null se non c'è sconto
     private String immagine;
     private String idProfumo;
     private int stock;
@@ -27,10 +30,16 @@ public class VoceCarrelloBean {
 
     public String getNomeProfumo() { return nomeProfumo; }
     public void setNomeProfumo(String nomeProfumo) { this.nomeProfumo = nomeProfumo; }
+    public String getCollezione() { return collezione; }
+    public void setCollezione(String collezione) { this.collezione = collezione; }
+    public String getConcentrazione() { return concentrazione; }
+    public void setConcentrazione(String concentrazione) { this.concentrazione = concentrazione; }
     public String getNomeFormato() { return nomeFormato; }
     public void setNomeFormato(String nomeFormato) { this.nomeFormato = nomeFormato; }
     public double getPrezzo() { return prezzo; }
     public void setPrezzo(double prezzo) { this.prezzo = prezzo; }
+    public Double getPrezzoOriginale() { return prezzoOriginale; }
+    public void setPrezzoOriginale(Double prezzoOriginale) { this.prezzoOriginale = prezzoOriginale; }
     public String getImmagine() { return immagine; }
     public void setImmagine(String immagine) { this.immagine = immagine; }
     

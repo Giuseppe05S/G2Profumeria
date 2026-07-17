@@ -36,6 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
         sideWishlist?.classList.remove('open');
         cartOverlay?.classList.remove('active');
         document.body.style.overflow = '';
+        
+        if (window.location.pathname.includes('/carrello')) {
+            window.location.reload();
+        }
     };
 
     document.getElementById('cartIconBtn')?.addEventListener('click', e => { e.preventDefault(); openMenu(sideCart); });
@@ -48,7 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Order Note Drawer Logic (UI Only)
     const noteDrawer = document.getElementById('orderNoteDrawer');
     document.querySelector('.cart-order-note')?.addEventListener('click', () => noteDrawer?.classList.add('open'));
-    document.getElementById('saveOrderNoteBtn')?.addEventListener('click', () => noteDrawer?.classList.remove('open'));
+    document.getElementById('saveOrderNoteBtn')?.addEventListener('click', () => {
+        noteDrawer?.classList.remove('open');
+        const note = document.getElementById('orderNoteText')?.value || '';
+        const formData = new URLSearchParams({ action: 'saveNote', note: note });
+        fetch(window.contextPath + '/cart-ajax', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: formData.toString()
+        }).catch(err => console.error("Error saving note", err));
+    });
     document.getElementById('cancelOrderNoteBtn')?.addEventListener('click', () => noteDrawer?.classList.remove('open'));
 
     // --- POP-DOWN NOTIFICATION ---

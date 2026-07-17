@@ -30,7 +30,7 @@ const adminConfig = {
         ],
         canAdd: true,
         canEdit: true,
-        servletPath: "/GestioneProfumoServlet"
+        servletPath: "/admin/GestioneProfumoServlet"
     },
     ordini: {
         name: "Ordini",
@@ -49,7 +49,7 @@ const adminConfig = {
         ],
         canAdd: true,
         canEdit: true,
-        servletPath: "/GestioneOrdineServlet"
+        servletPath: "/admin/GestioneOrdineServlet"
     },
     brands: {
         name: "Brands",
@@ -68,7 +68,7 @@ const adminConfig = {
         ],
         canAdd: true,
         canEdit: true,
-        servletPath: "/GestioneBrandServlet"
+        servletPath: "/admin/GestioneBrandServlet"
     },
     utenti: {
         name: "Utenti",
@@ -86,7 +86,7 @@ const adminConfig = {
         ],
         canAdd: true,
         canEdit: true,
-        servletPath: "/GestioneUtenteServlet"
+        servletPath: "/admin/GestioneUtenteServlet"
     }
 };
 
@@ -327,8 +327,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: 'Logout Admin',
                         message: 'Logout eseguito con successo!',
                         icon: 'success',
-                        confirmText: 'Ok',
-                        onConfirm: () => {
+                        confirmText: 'Ok'
+                    }).then(r => {
+                        if (r.isConfirmed) {
                             window.location.href = this.action.replace('/common/logout', '/view/home.jsp');
                         }
                     });

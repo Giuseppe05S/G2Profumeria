@@ -9,11 +9,11 @@ public class CarrelloBean {
     private int idUtente;
     private Timestamp dataCreazione;
     private Timestamp ultimoAggiornamento;
-    private List<VoceCarrelloBean> voci;
+    private String note;
 
-    public CarrelloBean() {
-        this.voci = new ArrayList<>();
-    }
+    private List<VoceCarrelloBean> voci = new ArrayList<>();
+
+    public CarrelloBean() {}
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -23,6 +23,8 @@ public class CarrelloBean {
     public void setDataCreazione(Timestamp dataCreazione) { this.dataCreazione = dataCreazione; }
     public Timestamp getUltimoAggiornamento() { return ultimoAggiornamento; }
     public void setUltimoAggiornamento(Timestamp ultimoAggiornamento) { this.ultimoAggiornamento = ultimoAggiornamento; }
+    public String getNote() { return note; }
+    public void setNote(String note) { this.note = note; }
     
     public List<VoceCarrelloBean> getVoci() { return voci; }
     public void setVoci(List<VoceCarrelloBean> voci) { this.voci = voci; }
@@ -61,5 +63,13 @@ public class CarrelloBean {
             tot += v.getSubtotale();
         }
         return tot;
+    }
+
+    public int getTotaleQuantita() {
+        int qty = 0;
+        for (VoceCarrelloBean v : voci) {
+            qty += v.getQuantita();
+        }
+        return qty;
     }
 }

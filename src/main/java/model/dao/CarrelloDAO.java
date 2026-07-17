@@ -13,7 +13,7 @@ public class CarrelloDAO {
 
     public CarrelloBean getCarrelloByUtente(int idUtente) {
         CarrelloBean carrello = new CarrelloBean();
-        String sqlCarrello = "SELECT id, data_creazione, ultimo_aggiornamento FROM carrelli WHERE id_utente = ?";
+        String sqlCarrello = "SELECT id, data_creazione, ultimo_aggiornamento, note FROM carrelli WHERE id_utente = ?";
         
         try (Connection con = ConPool.getConnection();
              PreparedStatement ps = con.prepareStatement(sqlCarrello)) {
@@ -25,6 +25,7 @@ public class CarrelloDAO {
                     carrello.setIdUtente(idUtente);
                     carrello.setDataCreazione(rs.getTimestamp("data_creazione"));
                     carrello.setUltimoAggiornamento(rs.getTimestamp("ultimo_aggiornamento"));
+                    carrello.setNote(rs.getString("note"));
                 } else {
                     // Crea un nuovo carrello se non esiste
                     return creaCarrello(idUtente);
@@ -34,7 +35,7 @@ public class CarrelloDAO {
             // Ora carica le voci del carrello in JOIN con formati e profumi
             String sqlVoci = "SELECT vc.id, vc.id_formato, vc.quantita, " +
                              "fp.formato_ml, fp.prezzo, fp.prezzo_scontato, fp.quantita_magazzino, fp.id_profumo, " +
-                             "p.nome AS nome_profumo, p.foto_principale " +
+                             "p.nome AS nome_profumo, p.collezione, p.concentrazione, p.foto_principale " +
                              "FROM voci_carrello vc " +
                              "JOIN formati_prodotto fp ON vc.id_formato = fp.id " +
                              "JOIN profumi p ON fp.id_profumo = p.id_profumo " +
@@ -51,6 +52,8 @@ public class CarrelloDAO {
                         voce.setQuantita(rsVoci.getInt("quantita"));
                         
                         voce.setNomeProfumo(rsVoci.getString("nome_profumo"));
+                        voce.setCollezione(rsVoci.getString("collezione"));
+                        voce.setConcentrazione(rsVoci.getString("concentrazione"));
                         voce.setNomeFormato(rsVoci.getInt("formato_ml") + " ML");
                         voce.setImmagine(rsVoci.getString("foto_principale"));
                         voce.setIdProfumo(rsVoci.getString("id_profumo"));
@@ -59,6 +62,7 @@ public class CarrelloDAO {
                         double prezzoScontato = rsVoci.getDouble("prezzo_scontato");
                         if (!rsVoci.wasNull() && prezzoScontato > 0) {
                             voce.setPrezzo(prezzoScontato);
+                            voce.setPrezzoOriginale(rsVoci.getDouble("prezzo"));
                         } else {
                             voce.setPrezzo(rsVoci.getDouble("prezzo"));
                         }
@@ -159,13 +163,44 @@ public class CarrelloDAO {
     }
     
     public void svuotaCarrello(int idCarrello) {
-        String sql = "DELETE FROM voci_carrello WHERE id_carrello = ?";
+        String sqlVoci = "DELETE FROM voci_carrello WHERE id_carrello = ?";
+        String sqlNote = "UPDATE carrelli SET note = NULL WHERE id = ?";
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement psVoci = con.prepareStatement(sqlVoci);
+             PreparedStatement psNote = con.prepareStatement(sqlNote)) {
+             
+            // Svuota i prodotti
+            psVoci.setInt(1, idCarrello);
+            psVoci.executeUpdate();
+            
+            // Svuota le note (previene duplicati permanenti post-checkout)
+            psNote.setInt(1, idCarrello);
+            psNote.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore svuotamento carrello", e);
+        }
+    }
+    
+    public void salvaNote(int idCarrello, String note) {
+        String sql = "UPDATE carrelli SET note = ? WHERE id = ?";
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, note);
+            ps.setInt(2, idCarrello);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore salvataggio note carrello", e);
+        }
+    }
+    
+    public void svuotaNote(int idCarrello) {
+        String sql = "UPDATE carrelli SET note = NULL WHERE id = ?";
         try (Connection con = ConPool.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, idCarrello);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Errore svuotamento carrello", e);
+            throw new RuntimeException("Errore svuotamento note carrello", e);
         }
     }
 }

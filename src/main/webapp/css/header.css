@@ -154,7 +154,7 @@ header:hover, header.scrolled:hover {
     height: 100%;
     border: none;
     outline: none;
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     font-size: 0.9rem;
     color: var(--text-dark);
     background: transparent;
@@ -172,7 +172,7 @@ header:hover, header.scrolled:hover {
     height: 36px;
     padding: 0 20px;
     margin-right: 5px;
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     font-weight: 600;
     font-size: 0.85rem;
     cursor: pointer;
@@ -503,7 +503,7 @@ nav.navbar::before {
     background: none;
     border: none;
     color: var(--accent-primary);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     text-transform: uppercase;
     font-size: 0.9rem;
     cursor: pointer;
@@ -560,7 +560,7 @@ nav.navbar::before {
     background: #fff;
 }
 .cart-header h3 {
-    font-family: var(--font-title);
+    font-family: var(--font-title), serif;
     font-size: 1.6rem;
     font-weight: 500;
     color: #000;
@@ -640,12 +640,17 @@ nav.navbar::before {
     border-radius: 8px;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
     background: #fff;
-    align-items: stretch; /* Match heights */
+    align-items: stretch; /* Allinea le altezze */
 }
 .cart-mini-item:first-child {
     border-top: 1px solid #eee;
 }
-.cart-mini-item-image { width: 110px; height: 110px;
+.cart-mini-item-image { 
+    width: 110px; 
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     border-radius: 4px;
     overflow: hidden;
@@ -659,8 +664,7 @@ nav.navbar::before {
     padding: 10px;
     mix-blend-mode: multiply;
 }
-.cart-mini-item-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; height: 110px; /* Constrain to exact image height */
-}
+.cart-mini-item-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; height: 110px; }
 .cart-mini-item-title {
     font-size: 1rem;
     font-weight: 600;
@@ -674,12 +678,12 @@ nav.navbar::before {
     color: #444;
 }
 .cart-mini-item-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 10px;
+    /* Contenitore wrapper, gli elementi interni hanno posizionamento assoluto */
 }
 .cart-quantity-wrapper {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
     display: flex;
     align-items: center;
     border: 1px solid #ddd;
@@ -906,7 +910,7 @@ nav.navbar::before {
     background: var(--color-onyx, #1a1a1a);
     color: #fff;
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -922,7 +926,7 @@ nav.navbar::before {
     background: #fff;
     color: var(--color-onyx, #1a1a1a);
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -996,7 +1000,7 @@ nav.navbar::before {
     background: var(--color-onyx, #1a1a1a);
     color: #fff;
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -1012,7 +1016,7 @@ nav.navbar::before {
     background: #fff;
     color: var(--color-onyx, #1a1a1a);
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -1100,13 +1104,13 @@ nav.navbar::before {
     padding-bottom: 10px;
 }
 
-/* Hide the duplicate separator since each item has a bottom border */
+/* Nasconde il separatore duplicato */
 .cart-header-separator {
     display: none;
 }
 
 .cart-mini-item:first-child {
-    border-top: none; /* Reference image doesn't have a top border */
+    border-top: none; /* Rimuove il bordo superiore */
 }
 
 .cart-recommendations {
@@ -1119,7 +1123,7 @@ nav.navbar::before {
     z-index: 5;
 }
 
-/* Make recommendations extremely thin as requested */
+/* Sezione consigliati assottigliata */
 .cart-recommendations-header {
     margin-bottom: 5px !important;
 }
@@ -1134,7 +1138,7 @@ nav.navbar::before {
 }
 
 .cart-recommendations .collection-product-footer img {
-    height: 80px !important; /* Smaller images */
+    height: 80px !important; /* Immagini ridotte */
     width: auto !important;
 }
 
@@ -1203,7 +1207,7 @@ nav.navbar::before {
     background: #000;
     color: #fff;
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -1219,7 +1223,7 @@ nav.navbar::before {
     background: #fff;
     color: var(--color-onyx, #1a1a1a);
     border: 1px solid var(--color-onyx, #1a1a1a);
-    font-family: var(--font-body);
+    font-family: var(--font-body), sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s ease;
@@ -1290,137 +1294,6 @@ nav.navbar::before {
     pointer-events: none;
 }
 
-
-.side-cart .cart-body {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    flex: 1;
-    padding-bottom: 0;
-}
-
-.side-cart .cart-items {
-    flex: 1;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding-bottom: 10px;
-}
-
-/* Hide the duplicate separator since each item has a bottom border */
-.cart-header-separator {
-    display: none;
-}
-
-.cart-mini-item:first-child {
-    border-top: none; /* Reference image doesn't have a top border */
-}
-
-.cart-recommendations {
-    flex-shrink: 0;
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-    margin: 0;
-    background: #fff;
-    z-index: 5;
-}
-
-/* Make recommendations extremely thin as requested */
-.cart-recommendations-header {
-    margin-bottom: 5px !important;
-}
-
-.title-collection-cart {
-    font-size: 1.1rem;
-    font-weight: 500;
-}
-
-.cart-recommendations .collection-product-footer {
-    padding: 0px 5px !important;
-}
-
-.cart-recommendations .collection-product-footer img {
-    height: 80px !important; /* Smaller images */
-    width: auto !important;
-}
-
-.cart-recommendations .collection-product-footer__name-product {
-    font-size: 0.85rem !important;
-    margin-bottom: 1px !important;
-}
-
-.cart-recommendations .cart-carousel-price {
-    font-size: 0.85rem !important;
-    margin-bottom: 2px !important;
-}
-
-.cart-recommendations .cart-carousel-add-btn {
-    padding: 2px 5px !important;
-    font-size: 0.7rem !important;
-    border: none !important;
-    text-decoration: underline !important;
-}
-
-.cart-carousel-arrows button.disabled {
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-.cart-carousel-track {
-    padding-bottom: 5px;
-}
-.cart-order-note {
-    margin-top: 15px;
-}
-
-.cart-body {
-    overflow-y: hidden;
-}
-.cart-recommendations {
-    margin-bottom: 10px;
-    padding-bottom: 10px;
-}
-
-.side-cart .cart-items::-webkit-scrollbar {
-    display: none;
-}
-
-.cart-mini-item:hover {
-    box-shadow: 0 4px 15px rgba(230, 216, 212, 0.6);
-    transform: translateY(-2px);
-    border-bottom-color: transparent;
-}
-
-.cart-recommendations .collection-product-footer:hover {
-    box-shadow: 0 4px 15px rgba(230, 216, 212, 0.6);
-    transform: translateY(-2px);
-}
-
-
-
-
-.side-cart .cart-items { padding: 10px 15px !important; }
-
-/* =========================================
-   RESPONSIVE HEADER (Mobile & Tablet)
-   ========================================= */
-
-/* Nascondiamo di default il bottone hamburger e gli elementi duplicati su Desktop */
-.mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text-dark);
-    cursor: pointer;
-    padding: 0;
-}
-
-.mobile-menu-header, 
-.mobile-search-container, 
-.mobile-menu-overlay-backdrop {
-    display: none;
-}
 
 @media (max-width: 991px) {
     /* Disattiviamo backdrop-filter su mobile per evitare il bug del containing block con position: fixed */
@@ -1522,7 +1395,7 @@ nav.navbar::before {
         text-decoration: none;
         color: var(--text-dark);
         font-weight: 600;
-        font-family: var(--font-title);
+        font-family: var(--font-title), serif;
     }
 
     .mobile-menu-close {

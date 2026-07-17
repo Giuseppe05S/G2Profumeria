@@ -29,6 +29,9 @@ public class CartAjaxServlet extends HttpServlet {
         
         if (utente != null) {
             carrello = carrelloDAO.getCarrelloByUtente(utente.getId());
+            if (carrello.getNote() != null) {
+                session.setAttribute("cart_notes", carrello.getNote());
+            }
         } else {
             carrello = (CarrelloBean) session.getAttribute("carrello_guest");
             if (carrello == null) {
@@ -69,10 +72,26 @@ public class CartAjaxServlet extends HttpServlet {
                     // Per il carrello in sessione, ci servono anche i dati grafici (nome, foto) che il JS ci manda come fallback
                     VoceCarrelloBean v = new VoceCarrelloBean();
                     v.setIdFormato(idFormato);
+                    String idProfumoStr = request.getParameter("id_profumo");
+                    if (idProfumoStr != null && !idProfumoStr.trim().isEmpty() && !"undefined".equals(idProfumoStr)) {
+                        v.setIdProfumo(idProfumoStr);
+                    }
                     v.setQuantita(quantita);
                     v.setNomeProfumo(request.getParameter("name"));
+                    v.setCollezione(request.getParameter("collection"));
+                    v.setConcentrazione(request.getParameter("concentration"));
                     v.setNomeFormato(request.getParameter("format") + " ML");
-                    v.setImmagine(request.getParameter("image"));
+                    String imgStr = request.getParameter("image");
+                    if ("undefined".equals(imgStr) || "null".equals(imgStr)) {
+                        imgStr = "";
+                    }
+                    v.setImmagine(imgStr);
+                    String stockStr = request.getParameter("stock");
+                    int s = 99;
+                    if (stockStr != null && !stockStr.isEmpty() && !"undefined".equals(stockStr)) {
+                        s = Integer.parseInt(stockStr);
+                    }
+                    v.setStock(s);
                     String priceStr = request.getParameter("price");
                     double p = 0;
                     if (priceStr != null && !priceStr.isEmpty() && !"undefined".equals(priceStr)) {
@@ -93,14 +112,23 @@ public class CartAjaxServlet extends HttpServlet {
                 }
             } else if ("remove".equals(action)) {
                 int idFormato = Integer.parseInt(request.getParameter("id_formato"));
-                
-                if (utente != null) {
-                    carrelloDAO.rimuoviVoce(carrello.getId(), idFormato);
-                    carrello = carrelloDAO.getCarrelloByUtente(utente.getId());
-                } else {
-                    carrello.removeVoce(idFormato);
-                }
-            } else if ("list".equals(action)) {
+                                if (utente != null) {
+                      carrelloDAO.rimuoviVoce(carrello.getId(), idFormato);
+                      carrello = carrelloDAO.getCarrelloByUtente(utente.getId());
+                  } else {
+                      carrello.removeVoce(idFormato);
+                  }
+              } else if ("saveNote".equals(action)) {
+                  String note = request.getParameter("note");
+                  request.getSession().setAttribute("cart_notes", note != null ? note : "");
+                  if (utente != null) {
+                      carrello.setNote(note);
+                      carrelloDAO.salvaNote(carrello.getId(), note);
+                  }
+                  response.setStatus(HttpServletResponse.SC_OK);
+                  response.getWriter().write("ok");
+                  return;
+              } else if ("list".equals(action)) {
                 // Non facciamo nulla, restituiamo solo il JSON sottostante
             }
 

@@ -679,7 +679,9 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
     cursor: default;
-    width: 100%;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
 }
 .carousel-track::-webkit-scrollbar {
     display: none;
@@ -1930,7 +1932,7 @@
 
 .brand-story-logo-circle {
     position: absolute;
-    top: -60px; /* Half outside, half inside */
+    top: -60px; /* Metà sporgente verso l'esterno */
     left: 50%;
     transform: translateX(-50%);
     width: 120px;

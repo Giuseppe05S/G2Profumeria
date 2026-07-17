@@ -8,7 +8,7 @@
     <c:set var="itemLink" value="${not empty item.idProfumo ? pageContext.request.contextPath.concat('/prodotto?id=').concat(item.idProfumo) : '#'}" />
     <c:set var="isMaxReached" value="${item.quantita >= item.stock}" />
     
-    <div class="cart-mini-item">
+    <div class="cart-mini-item" data-id-formato="${item.idFormato}" data-qty="${item.quantita}">
         <a href="${itemLink}" class="cart-mini-item-image">
             <img src="${item.immagine}" alt="<c:out value='${item.nomeProfumo}'/>" />
         </a>
@@ -17,7 +17,17 @@
                 <a href="${itemLink}" class="cart-mini-item-title"><c:out value="${item.nomeProfumo}"/></a>
                 <div class="cart-mini-item-price">&euro; <fmt:formatNumber value="${item.prezzo}" pattern="#,##0.00" /></div>
             </div>
-            <div style="font-size: 0.75rem; color: #888; margin-bottom: 8px;"><c:out value="${item.nomeFormato}"/></div>
+            <c:if test="${not empty item.collezione}">
+                <div style="font-size: 0.85rem; color: #666; font-family: 'Philosopher', serif; font-style: italic; margin-bottom: 2px;">
+                    <c:out value="${item.collezione}"/>
+                </div>
+            </c:if>
+            <div style="font-size: 0.75rem; color: #888; margin-bottom: 8px;">
+                <c:if test="${not empty item.concentrazione}">
+                    <c:out value="${item.concentrazione}"/> &mdash;
+                </c:if>
+                <c:out value="${item.nomeFormato}"/>
+            </div>
             <div class="cart-mini-item-actions">
                 <div class="cart-quantity-wrapper">
                     <button class="cart-quantity-btn cart-quantity-minus" onclick="window.updateClientCartQtyById(${item.idFormato}, -1, ${item.stock}, ${item.quantita})">

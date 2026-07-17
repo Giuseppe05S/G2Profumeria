@@ -6,7 +6,7 @@
 
 <html>
 <head>
-  <title>${profumo.nomeBrand} - ${profumo.nome}</title>
+  <title>Profumeria G² - ${profumo.nomeBrand} - ${profumo.nome}</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product_cards.css?v=fix6">
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product.css?v=fix7">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product.css?v=fix8">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/brands.css">
 </head>
@@ -37,21 +37,13 @@
           <div class="product-gallery-left-thumbnails">
               <!-- Colonna Thumbnail a sinistra -->
               <div class="thumb-slider-container">
-                    <div class="thumb-fade-overlay-top" id="thumbFadeTop" style="opacity: 0;"></div>
-                    <button class="thumb-scroll-arrow-top" id="thumbArrowTop" onclick="scrollThumbs(-1)" style="opacity: 0;">
-                        <i class="fa-solid fa-chevron-up"></i>
-                    </button>
                     
-                    <div class="thumb-slider" id="thumbSlider" onscroll="checkThumbScroll()">
+                    <div class="thumb-slider" id="thumbSlider">
                         <c:forEach items="${profumo.tutteLeImmagini}" var="img" varStatus="loop">
                             <img src="${img}" class="thumb ${loop.first ? 'active' : ''}" onclick="cambiaImmagine(this)">
                         </c:forEach>
                     </div>
 
-                    <div class="thumb-fade-overlay" id="thumbFadeBottom"></div>
-                    <button class="thumb-scroll-arrow" id="thumbArrowBottom" onclick="scrollThumbs(1)">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
                 </div>
                 
               <!-- Immagine Principale -->
@@ -86,10 +78,22 @@
                           ${profumo.collezione} Collection
                       </div>
                   </c:if>
-                  <div style="font-size: 0.95rem; color: #888; margin-top: 5px; letter-spacing: 0.5px; text-transform: uppercase;">
-                      ${not empty profumo.concentrazione ? profumo.concentrazione : ''} &mdash; ${not empty profumo.annoUscita ? profumo.annoUscita : 'N/D'}
-                  </div>
-              </div>
+                    <c:if test="${not empty profumo.concentrazione or not empty profumo.annoUscita}">
+                        <div style="font-size: 0.95rem; color: #888; margin-top: 5px; letter-spacing: 0.5px; text-transform: uppercase;">
+                            <c:choose>
+                                <c:when test="${not empty profumo.concentrazione and not empty profumo.annoUscita}">
+                                    ${profumo.concentrazione} &mdash; ${profumo.annoUscita}
+                                </c:when>
+                                <c:when test="${not empty profumo.concentrazione}">
+                                    ${profumo.concentrazione}
+                                </c:when>
+                                <c:otherwise>
+                                    ${profumo.annoUscita}
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </c:if>
+                </div>
             <button class="product-info-wishlist add-to-wishlist-trigger" aria-label="Aggiungi alla wishlist">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="heart-icon">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -157,11 +161,7 @@
               <span>Guida ai Formati</span>
             </button>
             
-            <button type="button" class="addon-btn compare-hover-btn" onclick="openAddonModal('modal-compare')">
-              <svg class="compare-icon" style="width: 20px; height: 20px; transition: color 0.3s ease;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"></path></svg>
-              <span class="compare-text">Confronta Formati</span>
-            </button>
-          </div>
+            </div>
   
           <!-- VARIANTI -->
         <div class="product-options">
@@ -176,7 +176,7 @@
                   <c:set var="oldPrice" value="${not empty f.prezzoScontato ? f.prezzo : ''}" />
                   
                   <button type="button" class="variant-button ${isActive ? 'active' : ''}" 
-                          ${isOutOfStock ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ''}
+                          ${isOutOfStock ? 'disabled style="opacity:0.5; cursor:not-allowed; text-decoration: line-through;"' : ''}
                           data-stock="${f.quantitaMagazzino}"
                           data-id-formato="${f.id}"
                           onclick="syncFormat(this, '${f.formatoMl}', '${currentPrice}', '${oldPrice}', ${f.quantitaMagazzino})">
@@ -195,7 +195,9 @@
               data-price="${not empty defFormato.prezzoScontato ? defFormato.prezzoScontato : defFormato.prezzo}" 
               data-brand="${profumo.nomeBrand}"
               data-collection="${profumo.collezione}"
+              data-concentration="${profumo.concentrazione}"
               data-format="${defFormato.formatoMl} ML" 
+              data-stock="${defFormato.quantitaMagazzino}"
               data-image="${not empty profumo.tutteLeImmagini ? profumo.tutteLeImmagini[0] : pageContext.request.contextPath.concat('/images/profumo-base.jpg')}" 
               id="mainProductCardData">
               
@@ -259,6 +261,7 @@
                                   <jsp:param name="ml" value="${simile.formatoMl}" />
                                   <jsp:param name="genere" value="${simile.genere}" />
                                   <jsp:param name="format" value="${simile.concentrazione}" />
+                                  <jsp:param name="badge" value="${simile.famigliaPrincipale}" />
                               </jsp:include>
                           </div>
                       </c:forEach>
@@ -627,22 +630,14 @@
                   <div class="perfumer-cards-container" style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;">
                       <c:forEach items="${profumo.profumieri}" var="profumiere">
                           <div class="perfumer-card" style="text-align: center;">
-                              <img src="${profumiere.urlFoto}" alt="${profumiere.nome}" class="nose-img">
-                              <div style="font-weight: bold; font-size: 1.2rem; font-family: 'Playfair Display', serif;">${profumiere.nome}</div>
+                            <img src="${pageContext.request.contextPath}/${not empty profumiere.urlFoto ? profumiere.urlFoto : 'images/default-avatar.png'}" alt="${profumiere.nome}" class="nose-img" onerror="this.style.display='none'">
+                            <div style="font-weight: bold; font-size: 1.2rem; font-family: 'Playfair Display', serif;">${profumiere.nome}</div>
                           </div>
                       </c:forEach>
                   </div>
               </div>
 
-  <div id="imageLightbox" class="lightbox-modal">
-      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" onclick="changeLightboxImage(-1)">&#10094;</button>
-      <div class="lightbox-content-container">
-          <img id="lightboxImage" class="lightbox-image" src="">
-      </div>
-      <button class="lightbox-nav lightbox-next" id="lightboxNext" onclick="changeLightboxImage(1)">&#10095;</button>
-      <div class="lightbox-counter" id="lightboxCounter">1 / 2</div>
-  </div>
+
 
 <!-- CAROSELLO COLLEZIONE -->
 
@@ -676,6 +671,7 @@
                             <jsp:param name="ml" value="${coll.formatoMl}" />
                             <jsp:param name="genere" value="${coll.genere}" />
                             <jsp:param name="format" value="${coll.concentrazione}" />
+                            <jsp:param name="badge" value="${coll.famigliaPrincipale}" />
                         </jsp:include>
                 </c:forEach>
             </div>
@@ -762,6 +758,7 @@
                             <jsp:param name="reviews" value="${pBrand.numeroVoti != null ? pBrand.numeroVoti : 12}" />
                             <jsp:param name="ml" value="${pBrand.formatoMl != null ? pBrand.formatoMl : 50}" />
                             <jsp:param name="genere" value="${pBrand.genere}" />
+                            <jsp:param name="badge" value="${pBrand.famigliaPrincipale}" />
                     </jsp:include>
                 </c:forEach>
             </div>
@@ -830,30 +827,6 @@
       </div>
     </div>
   </div>
-
-  <!-- MODALE CONFRONTA -->
-  <div id="modal-compare" class="addon-modal">
-    <div class="addon-modal-backdrop" onclick="closeAddonModal('modal-compare')"></div>
-    <div class="addon-modal-content">
-      <div class="addon-modal-header">
-        <h3>Confronta Formati</h3>
-        <button class="addon-modal-close" onclick="closeAddonModal('modal-compare')"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="addon-modal-body">
-        <p>I formati pi&ugrave; grandi garantiscono un notevole risparmio sul costo al millilitro:</p>
-        <ul style="line-height: 1.8; margin-top: 15px; padding-left: 20px;">
-            <li><strong>50 ML:</strong> &euro; 4,40 / ml</li>
-            <li><strong>100 ML:</strong> &euro; 3,20 / ml <span class="format-discount">(-27%)</span></li>
-            <li><strong>250 ML:</strong> &euro; 1,98 / ml <span class="format-discount">(-55%)</span></li>
-            <li><strong>500 ML:</strong> &euro; 1,69 / ml <span class="format-discount">(-61%)</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-
-
-  
         <!-- SEZIONE SLIDER BRAND -->
         <section class="trusted-brands-section reveal" style="margin-top: -50px; padding-top: 0;">
             <h2 class="section-title">I nostri brand</h2>
@@ -863,7 +836,7 @@
                 <div class="brand-slider" id="brand-slider" style="animation-duration: ${allBrands.size() * 2.5}s;">
                     <c:forEach begin="1" end="2">
                         <c:forEach items="${allBrands}" var="b">
-                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brand=${b.id}'" style="cursor: pointer;">
+                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" style="cursor: pointer;">
                                 <img src="${pageContext.request.contextPath}/${b.urlLogo}" alt="${b.nome}" class="brand-logo" draggable="false">
                                 <span class="brand-name">${b.nome}</span>
                             </div>
@@ -882,7 +855,7 @@
         </section>
 
   <jsp:include page="/include/footer.jsp" />
-  <script src="${pageContext.request.contextPath}/js/product-interactions.js"></script>
+  <script src="${pageContext.request.contextPath}/js/product-interactions.js?v=<%= System.currentTimeMillis() %>"></script>
 
     <script>
         if (typeof contextPath === 'undefined') {
@@ -891,8 +864,6 @@
         
 
     </script>
-    <script src="${pageContext.request.contextPath}/js/brand-slider.js"></script>
-
 
 <script>
     // Inietta i dati JSON in variabili globali JS se disponibili

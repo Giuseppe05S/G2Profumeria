@@ -124,6 +124,7 @@
         const contextPath = "${pageContext.request.contextPath}";
     </script>
 
+    <jsp:include page="/include/custom_modal.jsp" />
     <script src="${pageContext.request.contextPath}/js/custom-modal.js"></script>
     <script src="${pageContext.request.contextPath}/js/admin_dashboard.js"></script>
 </body>

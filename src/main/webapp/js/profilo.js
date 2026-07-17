@@ -129,6 +129,17 @@
         });
     };
 
+    window.setDefaultAddress = id => {
+        CustomModal.fire({ title: "Impostare come predefinito?", icon: 'question', showCancelButton: true, confirmButtonColor: '#3085d6', confirmButtonText: 'Si, imposta', cancelButtonText: 'Annulla' }).then(async r => {
+            if (!r.isConfirmed) return;
+            try {
+                const res = await fetch(ctx + '/profilo/ajax?action=setDefaultAddress&id=' + id, { method: 'POST' });
+                const response = await res.json();
+                if (response.status === 'success') loadIndirizzi();
+            } catch (error) { CustomModal.fire('Errore', 'Errore di rete', 'error'); }
+        });
+    };
+
     const loadOrdini = async () => {
         const c = document.getElementById('orders-container');
         if (!c) return;
