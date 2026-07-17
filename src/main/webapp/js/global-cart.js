@@ -69,7 +69,7 @@ window.updateClientCartUI = () => {
     if (!container) return;
 
     const cartFooter = document.getElementById('cartFooter');
-    const badge = document.getElementById('cartBadgeCount');
+    const badge = document.getElementById('cartBadge');
     
     const meta = document.getElementById('cart-ajax-meta');
     let count = 0;
@@ -309,7 +309,11 @@ document.addEventListener('click', async e => {
             try {
                 const data = JSON.parse(text);
                 if (data.error) throw new Error(data.error);
-            } catch(e) {}
+            } catch(e) {
+                if (e.message !== "Unexpected token '<', \"<div id=\"wi\"... is not valid JSON" && !e.message.includes("Unexpected token")) {
+                    throw e;
+                }
+            }
             
             const container = document.getElementById('wishlistItemsContainer');
             if (container) {
