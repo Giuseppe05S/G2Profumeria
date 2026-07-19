@@ -11,10 +11,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css?v=fix1">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product_cards.css?v=fix6">
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product.css?v=fix8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product.css?v=fix46">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/brands.css">
 </head>
@@ -246,7 +246,7 @@
                     </div>
                 </div>
                 
-                  <div class="mini-slider-container" id="miniSliderContainer" style="display: flex; gap: 15px; overflow-x: hidden; scroll-behavior: smooth; padding-top: 15px; padding-bottom: 15px;">
+                  <div class="mini-slider-container" id="miniSliderContainer" style="display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; padding-top: 15px; padding-bottom: 15px;">
                       <c:forEach items="${profumiSimili}" var="simile">
                           <div style="flex: 0 0 280px; width: 280px; max-width: 100%;">
                               <c:set var="currentProfumo" value="${simile}" scope="request" />
@@ -308,7 +308,19 @@
 
         <!-- SEZIONE TAB ORIZZONTALI -->
     <div class="product-tabs-section fade-in-section">
-        <div class="tabs-header" style="justify-content: center; flex-wrap: wrap; gap: 35px; border-bottom: 1px solid #ddd; margin-bottom: 0;">
+        <div class="mobile-tabs-dropdown" style="display: none;">
+            <select onchange="openTab(this.value, null)">
+                <option value="tab-descrizione">Descrizione</option>
+                <option value="tab-piramide">Piramide e Accordi</option>
+                <option value="tab-performance">Performance</option>
+                <option value="tab-quando">Quando indossarlo?</option>
+                <option value="tab-pro-contro">Pro e Contro</option>
+                <option value="tab-nasi">Nasi Profumieri</option>
+            </select>
+            <div class="dropdown-icon"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        
+        <div class="tabs-header" style="border-bottom: 1px solid #ddd; margin-bottom: 0;">
             <button class="tab-btn active" onclick="openTab('tab-descrizione', this)" style="white-space: nowrap;">Descrizione</button>
             <button class="tab-btn" onclick="openTab('tab-piramide', this)" style="white-space: nowrap;">Piramide e Accordi</button>
             <button class="tab-btn" onclick="openTab('tab-performance', this)" style="white-space: nowrap;">Performance</button>
@@ -426,7 +438,7 @@
                     <div class="community-stat-group">
                         <h5 class="stat-title" style="margin-top: 0; text-align: left; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Longevità<span class="info-tooltip"><i class="fa-solid fa-circle-info info-icon"></i><span class="tooltip-text">Indica quanto tempo il profumo rimane percettibile sulla pelle dopo l'applicazione.</span></span></h5>
                         <div style="display: inline-block; width: 100%;">
-                            <div class="stat-cards-row" style="flex-wrap: nowrap; justify-content: flex-start; gap: 15px;">
+                            <div class="stat-cards-row">
                                 <div class="stat-card" style="flex: 1;"><i class="fa-solid fa-battery-empty card-icon" style="color: #ccc;"></i><span class="card-title">Molto debole</span><span class="card-votes">306 voti</span></div>
                                 <div class="stat-card" style="flex: 1;"><i class="fa-solid fa-battery-quarter card-icon" style="color: #e57373;"></i><span class="card-title">Debole</span><span class="card-votes">690 voti</span></div>
                                 <div class="stat-card active-card" style="flex: 1;"><i class="fa-solid fa-battery-half card-icon" style="color: #ffb74d;"></i><span class="card-title">Moderata</span><span class="card-votes">1925 voti</span></div>
@@ -440,7 +452,7 @@
                     </div>
                     <div class="community-stat-group">
                         <h5 class="stat-title" style="margin-top: 0; text-align: left; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Proiezione <span class="info-tooltip"><i class="fa-solid fa-circle-info info-icon"></i><span class="tooltip-text">Indica la distanza a cui il profumo puÃ² essere percepito dalle altre persone attorno a te (scia).</span></span></h5>
-                        <div class="stat-cards-row" style="flex-wrap: nowrap; justify-content: flex-start; gap: 15px;">
+                        <div class="stat-cards-row">
                             <div class="stat-card" style="flex: 1;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-icon" style="color: #e57373;"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0" stroke="#c0c0c0"/><path d="M5 12.859a10 10 0 0 1 14 0" stroke="#c0c0c0"/><path d="M2 8.82a15 15 0 0 1 20 0" stroke="#c0c0c0"/></svg>
                                 <span class="card-title">Intima</span><span class="card-votes">1051 voti</span>

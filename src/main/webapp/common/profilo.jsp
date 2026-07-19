@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/custom-modal.css">
 
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/profilo.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/profilo.css?v=fix1">
 </head>
 <body data-nome="<%= _uNome %>" data-cognome="<%= _uCognome %>" data-telefono="<%= _uTelefono %>" data-email="<%= _uEmail %>">
 

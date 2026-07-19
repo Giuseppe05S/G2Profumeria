@@ -17,7 +17,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
-      <link rel="stylesheet" href="${pageContext.request.contextPath}/css/cart.css?v=fix19">
+      <link rel="stylesheet" href="${pageContext.request.contextPath}/css/cart.css?v=fix21">
       <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
       <style>
