@@ -8,8 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import model.ConPool;
 import model.bean.ProfumoBean;
-import java.util.Comparator;
-import java.util.Collections;
 import model.bean.AccordoBean;
 import model.dao.FormatoProdottoDAO;
 import model.bean.NotaOlfattivaBean;
@@ -176,7 +174,7 @@ public class ProfumoDAO {
                     ProfumoBean bean = mappaRisultato(rs);
                     bean.setNomeBrand(rs.getString("brand_name"));
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -398,7 +396,7 @@ public class ProfumoDAO {
                     if (!risultato.wasNull()) bean.setFormatoMl(fml);
                     
                     bean.setFormati(fDao.doRetrieveByProfumo(bean.getIdProfumo()));
-                    model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                    FormatoProdottoBean def = bean.getDefaultFormato();
                     if (def != null) {
                         bean.setPrezzoMinimo(def.getPrezzo());
                         bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -545,11 +543,11 @@ public class ProfumoDAO {
                     bean.setNomeBrand(risultato.getString("nomeBrand"));
                     
                     // Recupera formati per calcolare prezzo min/max
-                    List<model.bean.FormatoProdottoBean> formati = fDao.doRetrieveByProfumo(bean.getIdProfumo());
+                    List<FormatoProdottoBean> formati = fDao.doRetrieveByProfumo(bean.getIdProfumo());
                     bean.setFormati(formati);
                     
                     if (formati != null && !formati.isEmpty()) {
-                        model.bean.FormatoProdottoBean def = bean.getDefaultFormato();
+                        FormatoProdottoBean def = bean.getDefaultFormato();
                         if (def != null) {
                             bean.setPrezzoMinimo(def.getPrezzo());
                             bean.setPrezzoScontato(def.getPrezzoScontato());
@@ -557,7 +555,7 @@ public class ProfumoDAO {
                         } else {
                             double prezzoMinimo = Double.MAX_VALUE;
                             double prezzoMassimo = 0.0;
-                            for (model.bean.FormatoProdottoBean f : formati) {
+                            for (FormatoProdottoBean f : formati) {
                                 double price = f.getPrezzoScontato() != null ? f.getPrezzoScontato() : f.getPrezzo();
                                 if (price < prezzoMinimo) prezzoMinimo = price;
                                 if (price > prezzoMassimo) prezzoMassimo = price;

@@ -7,6 +7,8 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import model.bean.UtenteBean;
 import model.bean.CarrelloBean;
+import model.dao.CarrelloDAO;
+import model.bean.VoceCarrelloBean;
 
 @WebServlet("/carrello")
 public class CarrelloServlet extends HttpServlet {
@@ -14,16 +16,16 @@ public class CarrelloServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try {
             HttpSession session = request.getSession();
-            model.bean.UtenteBean utente = (model.bean.UtenteBean) session.getAttribute("utente");
+            UtenteBean utente = (UtenteBean) session.getAttribute("utente");
             
-            model.bean.CarrelloBean carrello = null;
+            CarrelloBean carrello = null;
             if (utente != null) {
-                model.dao.CarrelloDAO carrelloDAO = new model.dao.CarrelloDAO();
+                CarrelloDAO carrelloDAO = new CarrelloDAO();
                 carrello = carrelloDAO.getCarrelloByUtente(utente.getId());
             } else {
-                carrello = (model.bean.CarrelloBean) session.getAttribute("carrello_guest");
+                carrello = (CarrelloBean) session.getAttribute("carrello_guest");
                 if (carrello == null) {
-                    carrello = new model.bean.CarrelloBean();
+                    carrello = new CarrelloBean();
                     session.setAttribute("carrello_guest", carrello);
                 }
             }
@@ -31,7 +33,7 @@ public class CarrelloServlet extends HttpServlet {
             int totalQty = 0;
             double totalPrice = 0.0;
             if (carrello != null) {
-                for (model.bean.VoceCarrelloBean v : carrello.getVoci()) {
+                for (VoceCarrelloBean v : carrello.getVoci()) {
                     totalQty += v.getQuantita();
                     totalPrice += v.getPrezzo() * v.getQuantita();
                 }

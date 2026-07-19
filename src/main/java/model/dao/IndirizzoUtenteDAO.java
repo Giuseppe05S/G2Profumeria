@@ -35,10 +35,10 @@ public class IndirizzoUtenteDAO {
         return lista;
     }
 
-    public void doSave(IndirizzoUtenteBean indirizzo) {
+    public int doSave(IndirizzoUtenteBean indirizzo) {
         String sql = "INSERT INTO indirizzi_utenti (id_utente, via, citta, cap, paese, predefinito) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection connessione = ConPool.getConnection();
-             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
             dichiarazione.setInt(1, indirizzo.getIdUtente());
             dichiarazione.setString(2, indirizzo.getVia());
             dichiarazione.setString(3, indirizzo.getCitta());
@@ -46,6 +46,14 @@ public class IndirizzoUtenteDAO {
             dichiarazione.setString(5, indirizzo.getPaese());
             dichiarazione.setBoolean(6, indirizzo.isPredefinito());
             dichiarazione.executeUpdate();
+            try (ResultSet rs = dichiarazione.getGeneratedKeys()) {
+                if (rs.next()) {
+                    int id = rs.getInt(1);
+                    indirizzo.setId(id);
+                    return id;
+                }
+            }
+            return -1;
         } catch (SQLException e) {
             throw new RuntimeException("Errore salvataggio indirizzo", e);
         }

@@ -120,10 +120,10 @@ public class OrdineDAO {
         return null;
     }
 
-    public void doSave(OrdineBean ordine) {
+    public int doSave(OrdineBean ordine) {
         String sql = "INSERT INTO ordini (id_utente, stato, importo_totale, costo_spedizione, id_indirizzo_spedizione, note_ordine) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection connessione = ConPool.getConnection();
-             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
             dichiarazione.setInt(1, ordine.getIdUtente());
             dichiarazione.setString(2, ordine.getStato());
             dichiarazione.setDouble(3, ordine.getImportoTotale());
@@ -131,6 +131,30 @@ public class OrdineDAO {
             dichiarazione.setInt(5, ordine.getIdIndirizzoSpedizione());
             dichiarazione.setString(6, ordine.getNoteOrdine());
             dichiarazione.executeUpdate();
+            
+            int idOrdine = -1;
+            try (ResultSet rs = dichiarazione.getGeneratedKeys()) {
+                if (rs.next()) {
+                    idOrdine = rs.getInt(1);
+                    ordine.setId(idOrdine);
+                }
+            }
+            
+            if (idOrdine != -1 && ordine.getVoci() != null && !ordine.getVoci().isEmpty()) {
+                String sqlVoce = "INSERT INTO voci_ordine (id_ordine, id_formato, quantita, prezzo_unitario) VALUES (?, ?, ?, ?)";
+                try (PreparedStatement psVoce = connessione.prepareStatement(sqlVoce)) {
+                    for (VoceOrdineBean voce : ordine.getVoci()) {
+                        psVoce.setInt(1, idOrdine);
+                        psVoce.setInt(2, voce.getIdFormato());
+                        psVoce.setInt(3, voce.getQuantita());
+                        psVoce.setDouble(4, voce.getPrezzoUnitario());
+                        psVoce.addBatch();
+                    }
+                    psVoce.executeBatch();
+                }
+            }
+            
+            return idOrdine;
         } catch (SQLException e) {
             throw new RuntimeException("Errore salvataggio ordine", e);
         }

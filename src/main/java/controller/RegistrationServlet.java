@@ -4,6 +4,12 @@ import java.util.List;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import model.dao.UtenteDAO;
+import model.bean.UtenteBean;
+import model.dao.ListaDesideriDAO;
+import model.dao.CarrelloDAO;
+import model.bean.CarrelloBean;
+import model.bean.VoceCarrelloBean;
 
 import java.io.IOException;
 
@@ -41,13 +47,13 @@ public class RegistrationServlet extends HttpServlet {
             return;
         }
 
-        model.dao.UtenteDAO utenteDAO = new model.dao.UtenteDAO();
+        UtenteDAO utenteDAO = new UtenteDAO();
         if (utenteDAO.doRetrieveByEmail(email) != null) {
             response.sendRedirect(request.getContextPath() + "/register?error=email_exists");
             return;
         }
 
-        model.bean.UtenteBean utente = new model.bean.UtenteBean();
+        UtenteBean utente = new UtenteBean();
         utente.setNome(nome);
         utente.setCognome(cognome);
         utente.setTelefono(telefono);
@@ -62,11 +68,11 @@ public class RegistrationServlet extends HttpServlet {
         session.setAttribute("isAdmin", false);
 
         
-        model.bean.CarrelloBean guestCart = (model.bean.CarrelloBean) session.getAttribute("carrello_guest");
+        CarrelloBean guestCart = (CarrelloBean) session.getAttribute("carrello_guest");
         if (guestCart != null && !guestCart.getVoci().isEmpty()) {
-            model.dao.CarrelloDAO carrelloDAO = new model.dao.CarrelloDAO();
-            model.bean.CarrelloBean userCart = carrelloDAO.getCarrelloByUtente(utente.getId());
-            for (model.bean.VoceCarrelloBean v : guestCart.getVoci()) {
+            CarrelloDAO carrelloDAO = new CarrelloDAO();
+            CarrelloBean userCart = carrelloDAO.getCarrelloByUtente(utente.getId());
+            for (VoceCarrelloBean v : guestCart.getVoci()) {
                 if (v.getIdFormato() > 0) {
                     try {
                         carrelloDAO.salvaVoce(userCart.getId(), v);
@@ -82,7 +88,7 @@ public class RegistrationServlet extends HttpServlet {
         @SuppressWarnings("unchecked")
         List<String> guestWishlist = (List<String>) session.getAttribute("wishlist_guest");
         if (guestWishlist != null && !guestWishlist.isEmpty()) {
-            model.dao.ListaDesideriDAO listaDAO = new model.dao.ListaDesideriDAO();
+            ListaDesideriDAO listaDAO = new ListaDesideriDAO();
             for (String pid : guestWishlist) {
                 listaDAO.addProfumoToWishlist(utente.getId(), pid);
             }

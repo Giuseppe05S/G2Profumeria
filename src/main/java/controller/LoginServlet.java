@@ -4,6 +4,12 @@ import java.util.List;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import model.bean.CarrelloBean;
+import model.dao.CarrelloDAO;
+import model.dao.UtenteDAO;
+import model.bean.UtenteBean;
+import model.bean.VoceCarrelloBean;
+import model.dao.ListaDesideriDAO;
 
 import java.io.IOException;
 
@@ -29,12 +35,12 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        model.dao.UtenteDAO utenteDAO = new model.dao.UtenteDAO();
-        model.bean.UtenteBean utente = utenteDAO.doRetrieveByEmail(email.trim());
+        UtenteDAO utenteDAO = new UtenteDAO();
+        UtenteBean utente = utenteDAO.doRetrieveByEmail(email.trim());
 
         if (utente != null) {
             // Verifica la password sfruttano lo stesso algoritmo di hashing
-            model.bean.UtenteBean temp = new model.bean.UtenteBean();
+            UtenteBean temp = new UtenteBean();
             temp.setPassword(password);
 
             if (temp.getPasswordHash() != null && temp.getPasswordHash().equals(utente.getPasswordHash())) {
@@ -43,11 +49,11 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("isAdmin", "admin".equalsIgnoreCase(utente.getRuolo()));
 
                 
-                model.bean.CarrelloBean guestCart = (model.bean.CarrelloBean) session.getAttribute("carrello_guest");
+                CarrelloBean guestCart = (CarrelloBean) session.getAttribute("carrello_guest");
                 if (guestCart != null && !guestCart.getVoci().isEmpty()) {
-                    model.dao.CarrelloDAO carrelloDAO = new model.dao.CarrelloDAO();
-                    model.bean.CarrelloBean userCart = carrelloDAO.getCarrelloByUtente(utente.getId());
-                    for (model.bean.VoceCarrelloBean v : guestCart.getVoci()) {
+                    CarrelloDAO carrelloDAO = new CarrelloDAO();
+                    CarrelloBean userCart = carrelloDAO.getCarrelloByUtente(utente.getId());
+                    for (VoceCarrelloBean v : guestCart.getVoci()) {
                         if (v.getIdFormato() > 0) {
                             try {
                                 carrelloDAO.salvaVoce(userCart.getId(), v);
@@ -62,7 +68,7 @@ public class LoginServlet extends HttpServlet {
                 @SuppressWarnings("unchecked")
                 List<String> guestWishlist = (List<String>) session.getAttribute("wishlist_guest");
                 if (guestWishlist != null && !guestWishlist.isEmpty()) {
-                    model.dao.ListaDesideriDAO listaDAO = new model.dao.ListaDesideriDAO();
+                    ListaDesideriDAO listaDAO = new ListaDesideriDAO();
                     for (String pid : guestWishlist) {
                         listaDAO.addProfumoToWishlist(utente.getId(), pid);
                     }
