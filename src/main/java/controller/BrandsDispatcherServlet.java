@@ -14,7 +14,6 @@ import model.dao.BrandDAO;
 // Mappiamo la servlet all'URL /brands
 @WebServlet(name = "BrandsDispatcherServlet", value = "/brands")
 public class BrandsDispatcherServlet extends HttpServlet {
-    private static final long serialVersionUID = 1L;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

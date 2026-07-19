@@ -28,8 +28,6 @@ public class RegistrationServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        String confermaPassword = request.getParameter("confermaPassword");
-
         if (nome == null || !nome.matches("^[a-zA-ZÀ-ÿ\\s']{2,50}$")) {
             response.sendRedirect(request.getContextPath() + "/register?error=invalid_nome");
             return;

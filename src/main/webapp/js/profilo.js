@@ -189,8 +189,11 @@ document.getElementById('logoutForm')?.addEventListener('submit', async e => {
         const data = await res.json();
         if (data.success) {
             CustomModal.show({
-                title: 'Logout', message: 'Logout eseguito con successo!', icon: 'success', confirmText: 'Ok',
-                onConfirm: () => window.location.href = e.target.action.replace('/common/logout', '/view/home.jsp')
+                title: 'Logout', text: 'Logout eseguito con successo!', icon: 'success', confirmButtonText: 'Ok'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = e.target.action.replace('/common/logout', '/view/home.jsp');
+                }
             });
         }
     } catch (err) { console.error('Errore durante il logout', err); }

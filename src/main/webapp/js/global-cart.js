@@ -69,7 +69,7 @@ window.updateClientCartUI = () => {
     if (!container) return;
 
     const cartFooter = document.getElementById('cartFooter');
-    const badge = document.getElementById('cartBadge');
+    const badges = [document.getElementById('cartBadgeCount'), document.getElementById('overlayCartBadgeCount')];
     
     const meta = document.getElementById('cart-ajax-meta');
     let count = 0;
@@ -86,7 +86,7 @@ window.updateClientCartUI = () => {
         if (cartFooter) cartFooter.style.display = 'none';
         const tot = document.getElementById('cartTotaleDisplay');
         if (tot) tot.innerHTML = '&euro; 0,00';
-        if (badge) badge.style.display = 'none';
+        badges.forEach(b => { if (b) b.style.display = 'none'; });
     } else {
         document.getElementById('cart-empty-message').style.display = 'none';
         container.style.display = 'block';
@@ -94,10 +94,12 @@ window.updateClientCartUI = () => {
         
         const tot = document.getElementById('cartTotaleDisplay');
         if (tot) tot.innerHTML = '&euro; ' + total.toFixed(2).replace('.', ',');
-        if (badge) {
-            badge.textContent = count;
-            badge.style.display = 'flex';
-        }
+        badges.forEach(b => {
+            if (b) {
+                b.textContent = count;
+                b.style.display = 'flex';
+            }
+        });
     }
 
     if (window.updateQty) {
