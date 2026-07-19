@@ -73,20 +73,7 @@ public class ProdottoServlet extends HttpServlet {
                     }
                 }
 
-                if (brandBanners.isEmpty()) {
-                    String basePath = req.getServletContext().getRealPath("/images/banner-brands/");
-                    if (basePath != null) {
-                        java.io.File dir = new java.io.File(basePath);
-                        if (dir.exists() && dir.isDirectory()) {
-                            java.io.File[] files = dir.listFiles((d, name) -> name.startsWith(brand.getId() + "_banner_") && name.toLowerCase().endsWith(".png"));
-                            if (files != null) {
-                                for (java.io.File file : files) {
-                                    brandBanners.add("/images/banner-brands/" + file.getName());
-                                }
-                            }
-                        }
-                    }
-                }
+
 
                 if (!brandBanners.isEmpty()) {
                     brandBanners.sort((p1, p2) -> {

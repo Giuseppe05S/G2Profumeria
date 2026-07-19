@@ -18,10 +18,14 @@ public class AccessControlFilter extends HttpFilter implements Filter {
         HttpServletResponse httpServletResponse = (HttpServletResponse) response;
 
         Boolean isAdmin = (Boolean) httpServletRequest.getSession().getAttribute("isAdmin");
+        Object utente = httpServletRequest.getSession().getAttribute("utente");
         String path = httpServletRequest.getServletPath();
         System.out.println(path);
 
-        if (path.contains("/common/") && isAdmin == null) {
+        if (path.contains("/checkout") && utente == null) {
+            httpServletResponse.sendRedirect(httpServletRequest.getContextPath() + "/login");
+            return;
+        } else if (path.contains("/common/") && isAdmin == null) {
             httpServletResponse.sendRedirect(httpServletRequest.getContextPath() + "/login");
             return;
         } else if (path.contains("/admin/") && (isAdmin == null || !isAdmin)) {
