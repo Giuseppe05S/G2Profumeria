@@ -91,7 +91,7 @@ body {
 }
 
 .back-to-top:hover {
-    background-color: var(--color-brown-red); /* Effetto hover rossoà */
+    background-color: var(--color-brown-red);
     color: var(--color-warm-white);
     transform: translateY(-5px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.2);

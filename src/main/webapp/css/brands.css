@@ -1,4 +1,14 @@
 /* =========================================
+   ELEMENTI MOBILE (Nascosti su Desktop)
+   ========================================= */
+.mobile-brand-filter-btn,
+.mobile-brand-close-btn,
+.filter-overlay,
+.sidebar-header-mobile {
+    display: none;
+}
+
+/* =========================================
    PAGINA BRAND
    ========================================= */
 
@@ -74,7 +84,10 @@ body {
 
 /* --- TENDINA FILTRO ORIGINE --- */
 .brands-filter-container {
-    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
     margin: 0;
     position: relative;
     z-index: 200;
@@ -515,19 +528,152 @@ body {
 
 /* --- RESPONSIVITÀ --- */
 @media (max-width: 1024px) {
-    .brands-anchor {
-        flex-direction: column;
-        padding: 20px;
-        border-radius: 20px;
+    .custom-container {
+        padding: 40px 10px 80px 10px; /* Spazio sopra per staccare dall'hero, spazio sotto per il bottone fixed */
     }
+    
+    /* Offcanvas Sidebar */
+    .mobile-brand-filter-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        bottom: 30px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: var(--color-onyx);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 900;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    
+    .mobile-brand-filter-btn:active {
+        transform: scale(0.95);
+        background: #000;
+    }
+    
+    .filter-overlay {
+        display: block; /* Overridden by JS or inline style, but usually handled by active class */
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .brands-anchor {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 320px;
+        max-width: 85vw;
+        height: 100vh;
+        background: var(--color-warm-white);
+        z-index: 1000;
+        margin: 0;
+        padding: 20px;
+        border-radius: 0;
+        overflow-y: auto;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+    
+    .brands-anchor.active {
+        left: 0;
+    }
+    
+    .sidebar-header-mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    
+    .sidebar-header-mobile h3 {
+        margin: 0;
+        font-family: 'Philosopher', serif;
+        font-size: 1.5rem;
+    }
+    
+    .mobile-filter-close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--color-onyx);
+    }
+    
     .brands-alphabet {
         flex-wrap: wrap;
         gap: 8px;
-        justify-content: center;
+        justify-content: flex-start;
+    }
+    .brands-alphabet li a {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
     }
     .brands-filter-container {
-        text-align: center;
-        margin-top: 10px;
+        justify-content: flex-start;
+        margin-top: 15px;
+        margin-bottom: 20px;
+        width: 100%;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .custom-dropdown {
+        width: 100%;
+        max-width: 100%;
+    }
+    .view-toggles {
+        display: none !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .brand-grid {
+        /* Usiamo minmax(0, 1fr) invece di 1fr per evitare che il contenuto troppo lungo (es. nomi brand lunghi) allarghi la griglia */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .custom-card {
+        padding: 15px 10px;
+        min-height: 160px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .custom-card-img-wrap {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 12px;
+    }
+    .custom-card-title {
+        width: 100%;
+    }
+    .custom-card-title span {
+        font-size: 1rem;
+        display: block;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 }
 
@@ -701,4 +847,29 @@ body {
 .discover-all-brands-btn:hover .btn-icon {
     opacity: 1;
     transform: translateX(0);
+}
+
+/* --- MOBILE RESPONSIVE HERO --- */
+@media (max-width: 768px) {
+    .brands-hero {
+        padding: 130px 20px 50px;
+    }
+    
+    .brands-hero::before {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 100%);
+    }
+    
+    .brands-hero-title {
+        font-size: 3.2rem;
+        word-wrap: break-word;
+    }
+    
+    .brands-hero-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        margin-top: 10px;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        font-weight: 500;
+        color: #ffffff;
+    }
 }

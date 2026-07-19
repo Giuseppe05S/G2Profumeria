@@ -10,7 +10,7 @@
     <title>Profumeria G² - Brand</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/global.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/brands.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/brands.css?v=fix11">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -19,11 +19,22 @@
 
 <section class="brands-hero">
     <h1 class="brands-hero-title">I Maestri Profumieri</h1>
-    <p class="brands-hero-subtitle">Una selezione curata delle maison piÃ¹ prestigiose al mondo.</p>
+    <p class="brands-hero-subtitle">Una selezione curata delle maison pi&ugrave; prestigiose al mondo.</p>
 </section>
 <div class="custom-container">
-    <div class="brands-anchor">
-        <div class="brands-filter-container" style="display:flex; align-items:center; gap:15px; justify-content:flex-end;">
+    <!-- Bottone apertura filtri (solo mobile) -->
+    <button type="button" id="mobile-brand-filter-open" class="mobile-brand-filter-btn" title="Filtra Brand">
+        <i class="fa-solid fa-sliders"></i>
+    </button>
+    <!-- Overlay scuro -->
+    <div id="mobile-brand-filter-overlay" class="filter-overlay"></div>
+
+    <div class="brands-anchor" id="brands-sidebar">
+        <div class="sidebar-header-mobile">
+            <h3>Filtri</h3>
+            <button type="button" id="mobile-brand-filter-close" class="mobile-filter-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="brands-filter-container">
             
             <div class="view-toggles">
                 <button class="view-btn active" id="btn-grid" title="Vista a Griglia">
@@ -195,6 +206,39 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }   
     
+    // Gestione Sidebar Mobile
+    const mobileOpenBtn = document.getElementById('mobile-brand-filter-open');
+    const mobileCloseBtn = document.getElementById('mobile-brand-filter-close');
+    const mobileOverlay = document.getElementById('mobile-brand-filter-overlay');
+    const sidebar = document.getElementById('brands-sidebar');
+
+    if(mobileOpenBtn && mobileCloseBtn && mobileOverlay && sidebar) {
+        mobileOpenBtn.addEventListener('click', function() {
+            sidebar.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // blocca scroll
+        });
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileCloseBtn.addEventListener('click', closeSidebar);
+        mobileOverlay.addEventListener('click', closeSidebar);
+        
+        // Chiudi la sidebar se si clicca su una lettera su mobile
+        const letterLinks = sidebar.querySelectorAll('.brands-alphabet li a');
+        letterLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 1024) {
+                    closeSidebar();
+                }
+            });
+        });
+    }
+
 });
 </script>
 

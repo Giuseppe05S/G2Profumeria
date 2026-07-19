@@ -184,6 +184,9 @@ window.initProductCardsHover = () => {
         };
     
         const startSlideshow = () => {
+            // Disabilita lo slideshow automatico su tablet e smartphone
+            if (window.matchMedia("(max-width: 1024px)").matches) return;
+
             const barsContainer = imageContainer.querySelector('.card-progress-bars');
             if (barsContainer) barsContainer.style.opacity = '1';
             

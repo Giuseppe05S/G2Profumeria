@@ -378,20 +378,25 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        width: 100%;
-        padding: 15px;
+        position: fixed;
+        bottom: 30px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
         background: #111;
         color: #fff;
         border: none;
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.1rem;
+        border-radius: 50%;
+        font-size: 1.5rem;
         cursor: pointer;
-        margin-bottom: 25px;
-        border-radius: 4px;
-        transition: background 0.2s;
+        z-index: 900;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease, background 0.2s ease;
     }
-    .mobile-filter-open-btn:active { background: #333; }
+    .mobile-filter-open-btn:active { 
+        transform: scale(0.95);
+        background: #000; 
+    }
     
     /* Overlay */
     .filter-overlay {
@@ -420,6 +425,9 @@
         width: 300px;
         max-width: 85vw;
         height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
         background: #fff;
         z-index: 1050;
         overflow-y: auto;

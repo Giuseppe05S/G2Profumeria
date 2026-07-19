@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/home.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/product_cards.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog.css?v=2">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog.css?v=5">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -26,8 +26,8 @@
     <main class="catalog-container">
         
         <!-- Bottone apertura filtri (solo mobile) -->
-        <button type="button" id="mobile-filter-open" class="mobile-filter-open-btn">
-            <i class="fa-solid fa-sliders"></i> Filtra e Ordina
+        <button type="button" id="mobile-filter-open" class="mobile-filter-open-btn" title="Filtra e Ordina">
+            <i class="fa-solid fa-sliders"></i>
         </button>
         <!-- Overlay scuro -->
         <div id="mobile-filter-overlay" class="filter-overlay"></div>

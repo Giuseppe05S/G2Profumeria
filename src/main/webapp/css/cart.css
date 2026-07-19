@@ -304,6 +304,16 @@
     height: 40px;
 }
 @media (max-width: 992px) {
+    .cart-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+    }
+    .cart-page-header h1 {
+        font-size: 1.8rem;
+    }
     .cart-layout {
         grid-template-columns: 1fr;
         gap: 30px;
@@ -316,21 +326,47 @@
         display: none;
     }
     .cart-product-row {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
         padding: 20px 0;
         position: relative;
     }
-    .cart-col-product { margin-bottom: 15px; }
-    .cart-col-price, .cart-col-qty, .cart-col-total {
+    .cart-col-product { 
+        width: 100%;
+        margin-bottom: 5px; 
+    }
+    
+    /* Riduzione testi solo su mobile */
+    .cart-product-info h3 { 
+        font-size: 1.1rem; 
+    }
+    .cart-col-price, .cart-col-total { 
+        font-size: 1rem; 
+    }
+    
+    /* Layout orizzontale affiancato */
+    .cart-col-price {
+        display: none !important;
+    }
+    .cart-col-qty, .cart-col-total {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        flex: 1;
+        margin: 0;
     }
+    
+    .cart-col-qty { justify-content: flex-start; }
+    .cart-col-total { justify-content: flex-end; }
+    
+    /* Nascondi etichette ripetitive su mobile */
     .mobile-label {
-        display: block;
-        font-weight: 600;
-        color: #555;
+        display: none !important;
     }
-    .main-cart-quantity-wrapper { margin: 0; }
+    .main-cart-quantity-wrapper { 
+        margin: 0; 
+        height: 28px; /* Leggermente più compatto su mobile */
+        width: 80px;
+    }
 }
