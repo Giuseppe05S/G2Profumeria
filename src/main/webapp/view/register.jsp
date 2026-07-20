@@ -91,7 +91,7 @@
             <label for="password">Password</label>
             <div class="password-wrapper">
                 <input type="password" id="password" name="password" placeholder="Inserisci una password sicura" required>
-                <i class="fa-regular fa-eye toggle-password-icon" onclick="togglePasswordVisibility('password', this)"></i>
+                <i class="fa-regular fa-eye toggle-password-icon" tabindex="0" role="button" aria-label="Mostra o nascondi password" onclick="togglePasswordVisibility('password', this)" onkeydown="if(event.key === 'Enter'){this.click();}"></i>
             </div>
             <ul style="font-size: 0.8rem; color: #666; margin-top: 5px; padding-left: 20px; font-family: var(--font-body); list-style-type: disc;">
                 <li>Almeno 8 caratteri</li>

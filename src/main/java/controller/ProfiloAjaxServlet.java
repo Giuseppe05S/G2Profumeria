@@ -99,6 +99,19 @@ public class ProfiloAjaxServlet extends HttpServlet {
                     uUpdate.setEmail(email.trim());
 
                     UtenteDAO uDaoUpdate = new UtenteDAO();
+                    
+                    // Controllo unicità email
+                    if (!email.trim().equalsIgnoreCase(utenteSession.getEmail())) {
+                        UtenteBean existingUser = uDaoUpdate.doRetrieveByEmail(email.trim());
+                        if (existingUser != null && existingUser.getId() != utenteSession.getId()) {
+                            JSONObject err = new JSONObject();
+                            err.put("status", "error");
+                            err.put("message", "L'email inserita è già in uso da un altro account.");
+                            out.write(err.toJSONString());
+                            break;
+                        }
+                    }
+
                     uDaoUpdate.doUpdate(uUpdate);
 
                     utenteSession.setNome(nome);
@@ -257,7 +270,12 @@ public class ProfiloAjaxServlet extends HttpServlet {
                     List<OrdineBean> ordini = ordDao.doRetrieveByUtente(utenteSession.getId());
                     
                     if (ordini != null) {
-                        // Niente più mappe e json array manuali, passiamo direttamente i Bean
+                        String sort = request.getParameter("sort");
+                        if ("asc".equals(sort)) {
+                            ordini.sort((o1, o2) -> o1.getDataOrdine().compareTo(o2.getDataOrdine()));
+                        } else {
+                            ordini.sort((o1, o2) -> o2.getDataOrdine().compareTo(o1.getDataOrdine()));
+                        }
                         request.setAttribute("ordini", ordini);
                     }
                     request.getRequestDispatcher("/include/profilo_ordini_ajax.jsp").forward(request, response);

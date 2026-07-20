@@ -45,11 +45,7 @@ public class CarrelloServlet extends HttpServlet {
             
             request.getRequestDispatcher("/view/carrello.jsp").forward(request,response);
         } catch (Exception e) {
-            response.setContentType("text/html");
-            java.io.PrintWriter out = response.getWriter();
-            out.println("<html><body><h1>Errore in CarrelloServlet</h1><pre>");
-            e.printStackTrace(out);
-            out.println("</pre></body></html>");
+            throw new ServletException("Errore in CarrelloServlet", e);
         }
     }
 

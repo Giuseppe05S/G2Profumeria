@@ -40,7 +40,7 @@
                     
                     <div class="thumb-slider" id="thumbSlider">
                         <c:forEach items="${profumo.tutteLeImmagini}" var="img" varStatus="loop">
-                            <img src="${img}" class="thumb ${loop.first ? 'active' : ''}" onclick="cambiaImmagine(this)">
+                            <img src="${img}" class="thumb ${loop.first ? 'active' : ''}" tabindex="0" role="button" aria-label="Seleziona immagine" onclick="cambiaImmagine(this)" onkeydown="if(event.key === 'Enter'){this.click();}">
                         </c:forEach>
                     </div>
 
@@ -241,8 +241,8 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <h3 class="pairs-well-title">Fragranze simili</h3>
                     <div class="mini-slider-arrows" style="display: flex; gap: 8px;">
-                        <button onclick="scrollMiniSlider(-1)" id="miniSliderLeftArrow" class="mini-slider-btn"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button onclick="scrollMiniSlider(1)" id="miniSliderRightArrow" class="mini-slider-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button onclick="scrollMiniSlider(-1)" id="miniSliderLeftArrow" class="mini-slider-btn" aria-label="Scorri miniature a sinistra"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button onclick="scrollMiniSlider(1)" id="miniSliderRightArrow" class="mini-slider-btn" aria-label="Scorri miniature a destra"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
                 
@@ -658,7 +658,7 @@
     <section class="collection-carousel-section">
         <h2 class="collection-carousel-title">Esplora la collezione <em class="text-brand-red-italic">${profumo.collezione}</em></h2>
         <div class="carousel-wrapper">
-            <button class="carousel-nav carousel-prev" onclick="scrollCarousel(-1)">&#10094;</button>
+            <button class="carousel-nav carousel-prev" aria-label="Scorri recensioni a sinistra" onclick="scrollCarousel(-1)">&#10094;</button>
             <div class="carousel-track" id="collectionCarousel">
                 <c:forEach items="${profumiCollezione}" var="coll">
                     <c:set var="currentProfumo" value="${coll}" scope="request" />
@@ -687,7 +687,7 @@
                         </jsp:include>
                 </c:forEach>
             </div>
-            <button class="carousel-nav carousel-next" onclick="scrollCarousel(1)">&#10095;</button>
+            <button class="carousel-nav carousel-next" aria-label="Scorri recensioni a destra" onclick="scrollCarousel(1)">&#10095;</button>
         </div>
     </section>
 </c:if>
@@ -745,7 +745,7 @@
         <p class="collection-carousel-subtitle" style="text-align: center; margin-bottom: 20px;">Queste sono le fragranze pi&ugrave; apprezzate del brand.</p>
         
         <div class="carousel-wrapper" style="max-width: 1200px; margin: 0 auto; overflow: hidden; position: relative; padding: 15px 40px;">
-            <button class="carousel-nav carousel-prev" onclick="scrollSimilarCarousel(-1)" style="left: 0;">&#10094;</button>
+            <button class="carousel-nav carousel-prev" aria-label="Scorri prodotti a sinistra" onclick="scrollSimilarCarousel(-1)" style="left: 0;">&#10094;</button>
             
             <div class="carousel-track" id="similarCarouselTrack" style="display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;">
                 <c:forEach var="pBrand" items="${profumiBrand}">
@@ -775,7 +775,7 @@
                 </c:forEach>
             </div>
             
-            <button class="carousel-nav carousel-next" onclick="scrollSimilarCarousel(1)" style="right: 0;">&#10095;</button>
+            <button class="carousel-nav carousel-next" aria-label="Scorri prodotti a destra" onclick="scrollSimilarCarousel(1)" style="right: 0;">&#10095;</button>
         </div>
         
         <c:if test="${hasMoreBrandPerfumes}">
@@ -848,7 +848,7 @@
                 <div class="brand-slider" id="brand-slider" style="animation-duration: ${allBrands.size() * 2.5}s;">
                     <c:forEach begin="1" end="2">
                         <c:forEach items="${allBrands}" var="b">
-                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" style="cursor: pointer;">
+                            <div class="brand-item" tabindex="0" role="link" aria-label="Vai ai prodotti del brand ${b.nome}" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" onkeydown="if(event.key === 'Enter'){this.click();}" style="cursor: pointer;">
                                 <img src="${pageContext.request.contextPath}/${b.urlLogo}" alt="${b.nome}" class="brand-logo" draggable="false">
                                 <span class="brand-name">${b.nome}</span>
                             </div>

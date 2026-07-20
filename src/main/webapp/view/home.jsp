@@ -224,7 +224,7 @@
                 <div class="brand-slider" id="brand-slider" style="animation-duration: ${allBrands.size() * 2.5}s;">
                     <c:forEach begin="1" end="2">
                         <c:forEach items="${allBrands}" var="b">
-                            <div class="brand-item" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" style="cursor: pointer;">
+                            <div class="brand-item" tabindex="0" role="link" aria-label="Vai ai prodotti del brand ${b.nome}" onclick="window.location.href='${pageContext.request.contextPath}/catalogo?brandId=${b.id}'" onkeydown="if(event.key === 'Enter'){this.click();}" style="cursor: pointer;">
                                 <img src="${pageContext.request.contextPath}/${b.urlLogo}" alt="${b.nome}" class="brand-logo" draggable="false">
                                 <span class="brand-name">${b.nome}</span>
                             </div>

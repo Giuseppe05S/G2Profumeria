@@ -145,7 +145,8 @@
         if (!c) return;
         c.innerHTML = '<div style="text-align:center;padding:40px;color:#888;"><i class="fa-solid fa-spinner fa-spin"></i> Caricamento...</div>';
         try {
-            const r = await fetch(ctx + '/profilo/ajax?action=getOrdini');
+            const sortVal = document.getElementById('order-sort')?.value || 'desc';
+            const r = await fetch(ctx + '/profilo/ajax?action=getOrdini&sort=' + sortVal);
             if (!r.ok) { c.innerHTML = '<div style="color:red;padding:20px;">Errore caricamento.</div>'; return; }
             const text = await r.text();
             c.innerHTML = text;
@@ -161,7 +162,7 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('order-sort')?.addEventListener('change', renderOrdini);
+        document.getElementById('order-sort')?.addEventListener('change', loadOrdini);
     });
 
     // Event Delegation per i click globali del profilo
