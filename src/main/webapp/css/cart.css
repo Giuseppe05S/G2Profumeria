@@ -141,7 +141,7 @@
     border-radius: 6px;
     overflow: hidden;
     height: 32px;
-    width: 90px;
+    width: 105px;
     background: #fff;
 }
 .main-cart-quantity-wrapper button {
@@ -367,6 +367,6 @@
     .main-cart-quantity-wrapper { 
         margin: 0; 
         height: 28px; /* Leggermente più compatto su mobile */
-        width: 80px;
+        width: 95px;
     }
 }

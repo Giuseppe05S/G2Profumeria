@@ -181,7 +181,7 @@
   <jsp:include page="/include/footer.jsp" />
 
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    function initCartEvents() {
         const selectAllCheckbox = document.querySelector('.cart-select-all');
         if (selectAllCheckbox) {
             selectAllCheckbox.addEventListener('change', function() {
@@ -193,7 +193,6 @@
             });
         }
         
-        // Lega l'evento di checkout UNA sola volta
         const btnCheckout = document.getElementById('btnProcediCheckout');
         if (btnCheckout) {
             btnCheckout.addEventListener('click', function(e) {
@@ -238,9 +237,11 @@
                 }
             });
         }
-        
-        // Inizializza i pulsanti e il totale all'avvio
         recalculateCartTotal();
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        initCartEvents();
     });
 
     function recalculateCartTotal() {
@@ -273,13 +274,39 @@
         }
     }
 
+    function reloadCartMain() {
+        return fetch(window.location.href)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newMain = doc.querySelector('.cart-page-main');
+                if (newMain) {
+                    document.querySelector('.cart-page-main').innerHTML = newMain.innerHTML;
+                    initCartEvents();
+                }
+                
+                // Aggiorniamo silenziosamente anche il carrello laterale in modo che sia sempre in sync
+                fetch(window.contextPath + '/cart-ajax?action=list')
+                    .then(r => r.text())
+                    .then(t => {
+                        const sideContainer = document.getElementById('cartItemsContainer');
+                        if (sideContainer) {
+                            sideContainer.innerHTML = t;
+                            if (window.updateClientCartUI) window.updateClientCartUI();
+                        }
+                    });
+            })
+            .catch(err => console.error("Error refreshing cart DOM", err));
+    }
+
     function removeItemFullCart(idFormato) {
         const formData = new URLSearchParams({ action: 'remove', id_formato: idFormato });
         fetch(window.contextPath + '/cart-ajax', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: formData.toString()
-        }).then(() => window.location.reload())
+        }).then(() => reloadCartMain())
           .catch(err => console.error("Remove error", err));
     }
 
@@ -289,7 +316,7 @@
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: formData.toString()
-        }).then(() => window.location.reload())
+        }).then(() => reloadCartMain())
           .catch(err => console.error("Update error", err));
     }
   </script>

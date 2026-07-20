@@ -483,3 +483,11 @@
     fill: var(--color-brown-red);
 }
 
+/* Nascondiamo i pulsanti rapidi sulle card per schermi mobili e tablet (<= 768px)*/
+@media (max-width: 768px) {
+    .card-hover-actions,
+    .collection-buy-btn {
+        display: none !important;
+    }
+}
+
