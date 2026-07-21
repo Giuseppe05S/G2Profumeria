@@ -325,9 +325,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if(data.success) {
                     CustomModal.show({
                         title: 'Logout Admin',
-                        message: 'Logout eseguito con successo!',
+                        text: 'Logout eseguito con successo!',
                         icon: 'success',
-                        confirmText: 'Ok'
+                        confirmButtonText: 'Ok'
                     }).then(r => {
                         if (r.isConfirmed) {
                             window.location.href = this.action.replace('/common/logout', '/view/home.jsp');

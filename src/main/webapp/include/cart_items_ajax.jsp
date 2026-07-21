@@ -18,15 +18,15 @@
                 <div class="cart-mini-item-price">&euro; <fmt:formatNumber value="${item.prezzo}" pattern="#,##0.00" /></div>
             </div>
             <c:if test="${not empty item.collezione}">
-                <div style="font-size: 0.85rem; color: #666; font-family: 'Philosopher', serif; font-style: italic; margin-bottom: 2px;">
+                <div class="cart-mini-item-collection" style="font-size: 0.85rem; color: #666; font-family: 'Philosopher', serif; font-style: italic; margin-bottom: 2px;">
                     <c:out value="${item.collezione}"/>
                 </div>
             </c:if>
-            <div style="font-size: 0.75rem; color: #888; margin-bottom: 8px;">
+            <div class="cart-mini-item-meta" style="font-size: 0.75rem; color: #888; margin-bottom: 8px;">
                 <c:if test="${not empty item.concentrazione}">
-                    <c:out value="${item.concentrazione}"/> &mdash;
+                    <span class="cart-mini-item-concentration"><c:out value="${item.concentrazione}"/> &mdash;</span>
                 </c:if>
-                <c:out value="${item.nomeFormato}"/>
+                <span class="cart-mini-item-format"><c:out value="${item.nomeFormato}"/></span>
             </div>
             <div class="cart-mini-item-actions">
                 <div class="cart-quantity-wrapper">

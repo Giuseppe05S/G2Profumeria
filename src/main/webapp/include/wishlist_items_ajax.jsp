@@ -21,7 +21,7 @@
                 </c:if>
                 <a href="${itemLink}" class="cart-mini-item-title" style="margin-bottom: 2px;"><c:out value="${item.nome}"/></a>
                 <c:if test="${not empty item.collezione}">
-                    <div style="font-size: 0.85rem; color: #888; font-style: italic; font-family: 'Philosopher', serif; margin-bottom: 5px;"><c:out value="${item.collezione}"/> Collection</div>
+                    <div class="wishlist-mini-collection" style="font-size: 0.85rem; color: #888; font-style: italic; font-family: 'Philosopher', serif; margin-bottom: 5px;"><c:out value="${item.collezione}"/> Collection</div>
                 </c:if>
                 <div class="cart-mini-item-price">
                     <c:choose>
