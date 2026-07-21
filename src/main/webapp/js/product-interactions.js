@@ -224,13 +224,6 @@ window.syncFormat = (btn, formatValue, currentPrice, oldPrice, stock) => {
 document.addEventListener('DOMContentLoaded', () => {
     window.updateButtonsState();
     
-    document.querySelector('.btn-buy-now-custom')?.addEventListener('click', e => {
-        e.preventDefault();
-        const viewIndex = window.location.pathname.indexOf('/view');
-        const basePath = viewIndex !== -1 ? window.location.pathname.substring(0, viewIndex) : '';
-        window.location.href = basePath + '/view/carrello.jsp?buyNow=true';
-    });
-
     document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
         btn.addEventListener('click', e => {
             const navCartIcon = document.getElementById('cartIconBtn');

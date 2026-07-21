@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 
 <div id="cart-ajax-meta" data-count="${totalQty}" data-total="${totalPrice}" style="display:none;"></div>
 
@@ -9,8 +10,25 @@
     <c:set var="isMaxReached" value="${item.quantita >= item.stock}" />
     
     <div class="cart-mini-item" data-id-formato="${item.idFormato}" data-qty="${item.quantita}">
+        <c:set var="imgUrl" value="${pageContext.request.contextPath}/images/profumo-base.jpg" />
+        <c:if test="${not empty item.immagine}">
+            <c:choose>
+                <c:when test="${fn:startsWith(item.immagine, 'http')}">
+                    <c:set var="imgUrl" value="${item.immagine}" />
+                </c:when>
+                <c:when test="${fn:startsWith(item.immagine, pageContext.request.contextPath)}">
+                    <c:set var="imgUrl" value="${item.immagine}" />
+                </c:when>
+                <c:when test="${fn:startsWith(item.immagine, '/')}">
+                    <c:set var="imgUrl" value="${pageContext.request.contextPath}${item.immagine}" />
+                </c:when>
+                <c:otherwise>
+                    <c:set var="imgUrl" value="${pageContext.request.contextPath}/${item.immagine}" />
+                </c:otherwise>
+            </c:choose>
+        </c:if>
         <a href="${itemLink}" class="cart-mini-item-image">
-            <img src="${item.immagine}" alt="<c:out value='${item.nomeProfumo}'/>" />
+            <img src="${imgUrl}" alt="<c:out value='${item.nomeProfumo}'/>" />
         </a>
         <div class="cart-mini-item-content">
             <div class="cart-mini-item-header">

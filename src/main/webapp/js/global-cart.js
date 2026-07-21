@@ -1,13 +1,4 @@
-window.clientCart = [];
-window.clientWishlist = [];
-
 const ctx = () => window.contextPath || '';
-
-window.wishlistImageUrl = img => {
-    if (!img) return ctx() + '/images/profumo-base.jpg';
-    if (img.startsWith('http://') || img.startsWith('https://')) return img;
-    return ctx() + (img.startsWith('/') ? img : '/' + img);
-};
 
 const resolveProductCard = trigger => trigger.closest('.product-card') || document.getElementById('mainProductCardData') || trigger.closest('.purchase-action') || trigger.closest('.product-info-header');
 
@@ -215,7 +206,7 @@ window.removeClientWishlistItemById = async idProfumo => {
 
 document.addEventListener('click', async e => {
     try {
-        const addToCartBtn = e.target.closest(".add-to-cart-btn") || e.target.closest(".cart-carousel-add-btn");
+        const addToCartBtn = e.target.closest(".add-to-cart-btn") || e.target.closest(".cart-carousel-add-btn") || e.target.closest(".btn-buy-now-custom");
         if (addToCartBtn) {
             e.preventDefault();
             e.stopPropagation();
@@ -223,22 +214,24 @@ document.addEventListener('click', async e => {
             const card = addToCartBtn.closest(".product-card") || addToCartBtn.closest(".collection-product-footer") || addToCartBtn.closest(".purchase-action") || document.getElementById("mainProductCardData");
             
             if (card) {
-                imgSrc = card.dataset.image || card.querySelector('img')?.src || document.getElementById('mainImage')?.src || imgSrc;
-                name = card.dataset.name || document.querySelector('.product-info-title')?.textContent?.trim() || document.querySelector('.modal-title')?.textContent?.trim() || name;
+                let isMain = card.id === 'mainProductCardData' || (card.classList && card.classList.contains('purchase-action'));
+                imgSrc = card.dataset.image || card.querySelector('img')?.src || (isMain ? document.getElementById('mainImage')?.src : null) || imgSrc;
+                name = card.dataset.name || (isMain ? document.querySelector('.product-info-title')?.textContent?.trim() : null) || document.querySelector('.modal-title')?.textContent?.trim() || name;
                 
-                let selectedFormat = document.querySelector('.format-option.selected') || document.querySelector('.sticky-format-btn.active');
-                format = selectedFormat?.textContent?.replace('ML', '').trim() || card.dataset.format?.replace('ML', '').trim() || format;
+                let mainFmt = isMain ? (document.querySelector('.format-option.selected')?.textContent || document.querySelector('.sticky-format-btn.active')?.textContent) : null;
+                format = card.dataset.format?.replace('ML', '').trim() || (mainFmt ? mainFmt.replace('ML', '').trim() : null) || format;
+                
                 collection = card.dataset.collection || "";
                 concentration = card.dataset.concentration || "";
                 stock = parseInt(card.dataset.stock) || 99;
                 
-                let pStr = card.dataset.price || card.querySelector('.price-new')?.textContent || document.getElementById('priceDisplay')?.textContent || document.querySelector('.product-info-price')?.textContent || "0";
+                let pStr = card.dataset.price || card.querySelector('.price-new')?.textContent || (isMain ? (document.getElementById('priceDisplay')?.textContent || document.querySelector('.product-info-price')?.textContent) : null) || "0";
                 pStr = pStr.replace(/[^0-9,\.]/g, '');
                 if (pStr.includes(',') && pStr.includes('.')) pStr = pStr.replace('.', '').replace(',', '.');
                 else if (pStr.includes(',')) pStr = pStr.replace(',', '.');
                 price = parseFloat(pStr) || 0;
                 
-                qty = parseInt(card.querySelector('.inline-qty-input')?.value || card.querySelector('.qty-input-text')?.value || document.getElementById('qtyInputMain')?.value) || 1;
+                qty = parseInt(card.querySelector('.inline-qty-input')?.value || card.querySelector('.qty-input-text')?.value || (isMain ? document.getElementById('qtyInputMain')?.value : null)) || 1;
             } else {
                 imgSrc = document.querySelector('.main-image')?.src || document.querySelector('.main-image-container img')?.src || imgSrc;
                 name = document.querySelector('.product-info-title')?.textContent?.trim() || name;
@@ -249,8 +242,9 @@ document.addEventListener('click', async e => {
             }
             if (name.replace) name = name.replace(/\n|\s+/g, ' ').trim();
             
-            let selectedBtn = card?.id === 'mainProductCardData' ? document.querySelector('.variant-button.active') : card?.querySelector('.variant-button.active');
-            selectedBtn = selectedBtn || document.querySelector('.sticky-format-btn.active');
+            let isMainBtn = card?.id === 'mainProductCardData' || (card?.classList && card.classList.contains('purchase-action'));
+            let selectedBtn = isMainBtn ? document.querySelector('.variant-button.active') : card?.querySelector('.variant-button.active');
+            selectedBtn = selectedBtn || (isMainBtn ? document.querySelector('.sticky-format-btn.active') : null);
             
             let idFormato = selectedBtn?.dataset?.idFormato || addToCartBtn.dataset?.idFormato || card?.dataset?.idFormato || document.querySelector('.variant-button')?.dataset?.idFormato;
             
@@ -289,6 +283,10 @@ document.addEventListener('click', async e => {
             if (addToCartBtn) {
                 addToCartBtn.classList.add('added');
                 setTimeout(() => addToCartBtn.classList.remove('added'), 2000);
+                
+                if (addToCartBtn.classList.contains('btn-buy-now-custom')) {
+                    window.location.href = ctx() + '/carrello?buyNow=' + idFormato;
+                }
             }
         }
     } catch(err) {

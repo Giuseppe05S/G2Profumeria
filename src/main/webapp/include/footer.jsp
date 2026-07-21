@@ -47,10 +47,10 @@
             <div class="footer-col">
                 <h4 class="footer-subtitle">Esplora</h4>
                 <ul class="footer-links">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/catalogo">Catalogo</a></li>
-                    <li><a href="#">Collezioni</a></li>
-                    <li><a href="#">Brand</a></li>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="${pageContext.request.contextPath}/catalogo">Catalogo</a></li>
+                    <li><a href="${pageContext.request.contextPath}/#prodotti">Novità</a></li>
+                    <li><a href="${pageContext.request.contextPath}/brands">Brands</a></li>
                 </ul>
             </div>
 
