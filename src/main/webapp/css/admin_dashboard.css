@@ -372,3 +372,33 @@
     font-style: italic;
 }
 
+.admin-logout-form {
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.btn-admin-logout {
+    width: 100%;
+    border: none;
+    background: var(--accent-primary);
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-admin-logout:hover {
+    background: var(--accent-hover);
+}
+
+.action-card {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}

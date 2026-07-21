@@ -287,8 +287,8 @@ function renderTable(searchTerm = "") {
         if (config.canEdit) {
             const tdAzioni = document.createElement('td');
             tdAzioni.innerHTML = 
-                '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-primary" style="margin-right: 5px;" title="Modifica"><i class="fa-solid fa-pencil"></i></a> ' +
-                '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" class="btn btn-sm btn-outline-danger" title="Elimina" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');"><i class="fa-solid fa-trash"></i></a>';
+                '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" style="margin-right: 10px; font-size: 1.1em; text-decoration: none;" title="Modifica"><i class="fa-solid fa-pencil" style="color: #a22c29 !important;"></i></a> ' +
+                '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" style="font-size: 1.1em; text-decoration: none;" title="Elimina" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');"><i class="fa-solid fa-trash" style="color: #a22c29 !important;"></i></a>';
             tr.appendChild(tdAzioni);
         }
         

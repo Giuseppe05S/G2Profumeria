@@ -55,9 +55,10 @@
             imageUrl: contextPath + "/images/olfactive/gourmand_burst.png"
         }
     };
-
+    //Codice per lo scambio di informazioni quando si passa da una famiglia ad un altra
     categoryTabs.forEach(selectedTab => {
         selectedTab.addEventListener("click", () => {
+            //Evita di rimostrare l'animazione se si clicca sulla stessa famiglia
             if (selectedTab.classList.contains("active")) {
                 return;
             }

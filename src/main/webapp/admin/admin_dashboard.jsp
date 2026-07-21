@@ -44,8 +44,8 @@
         </nav>
         
         <div class="sidebar-footer">
-            <form id="adminLogoutForm" action="${pageContext.request.contextPath}/common/logout" method="POST" style="margin-bottom: 10px; width: 100%;">
-                <button type="submit" class="btn-return" style="width: 100%; border: none; background: #e74c3c; color: white; cursor: pointer; text-align: left; padding: 12px 20px; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease;">
+            <form id="adminLogoutForm" class="admin-logout-form" action="${pageContext.request.contextPath}/common/logout" method="POST">
+                <button type="submit" class="btn-return btn-admin-logout">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Esci
                 </button>
             </form>
@@ -75,7 +75,7 @@
                     </div>
                 </div>
                 
-                <div class="admin-card action-card" id="addRecordCard" style="display: none; cursor: pointer; text-decoration: none; color: inherit;">
+                <div class="admin-card action-card" id="addRecordCard" style="display: none;">
                     <div class="card-icon add-icon">
                         <i class="fa-solid fa-plus"></i>
                     </div>
