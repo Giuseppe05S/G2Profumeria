@@ -127,11 +127,8 @@
             </div>
 
             <ul class="category">
-                <li class="links"><a href="#">Novit&agrave;</a></li>
-                <li class="links"><a href="#">Best Seller</a></li>
+                <li class="links"><a href="${pageContext.request.contextPath}/#prodotti">Novit&agrave;</a></li>
                 <li class="links"><a href="${pageContext.request.contextPath}/catalogo">Profumi</a></li>
-                <li class="links"><a href="#">Linea Corpo</a></li>
-                <li class="links"><a href="#">Cofanetti</a></li>
                 <li class="links"><a href="${pageContext.request.contextPath}/brands">Brands</a></li>
             </ul>
         </div>
@@ -177,7 +174,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="6rem" style="margin-bottom: 25px; color: var(--color-ash-grey);">
                 <path fill="currentColor" d="M31.71,15.29c-4.09-4.08-4-4.07-4.28-4.19l-7-3.19a1,1,0,1,0-.82,1.82l5,2.27L16,15.9,7.42,12l5-2.27a1,1,0,0,0-.82-1.82c-4.87,2.21-7.13,3.25-7,3.19-.24.12-.13.05-4.28,4.19a1,1,0,0,0,.3,1.62l11,5a1,1,0,0,0,1.12-.2L15,19.41v10L6,25.36V22a1,1,0,0,0-2,0c0,4.42,0,4.2.18,4.54a.6.6,0,0,0,.3.29c.1.07,0,.05.13.09C16.59,32.36,15.69,32,16,32s-.5.32,11.41-5.09A1,1,0,0,0,28,26V18.46l3.41-1.55A1,1,0,0,0,31.71,15.29ZM11.78,19.8l-9-4.11L5.22,13.2l9.05,4.11ZM26,25.36l-9,4.09v-10C19.46,21.87,19.45,22,20,22c.33,0,.07.07,6-2.63ZM20.22,19.8l-2.49-2.49,9.05-4.11,2.49,2.49Z"></path><path fill="currentColor" d="M15,8.91a3.61,3.61,0,0,1,2-3.16,2,2,0,0,0,1-2.12,2,2,0,1,0-3.86,1,1,1,0,0,1-.6,1.27,1,1,0,0,1-1.28-.61,4,4,0,1,1,5.7,2.17A1.67,1.67,0,0,0,17,8.91,1,1,0,1,1,15,8.91Z"></path><path fill="currentColor" d="M16,13a1,1,0,1,1,1-1A1,1,0,0,1,16,13Z"></path>
             </svg>
-            <h4 style="font-family: var(--font-primary), 'Philosopher', serif; font-size: 1.6rem; color: #000; margin-bottom: 15px;">Carrello Vuoto</h4>
+            <h4 style="font-family: 'Philosopher', serif; font-size: 1.6rem; color: #000; margin-bottom: 15px;">Carrello Vuoto</h4>
             <p style="color: #666; margin-bottom: 30px; font-size: 1rem; max-width: 300px; line-height: 1.5;">Puoi sfogliare i nostri prodotti ed effettuare i tuoi acquisti.</p>
             <a href="${pageContext.request.contextPath}/catalogo" class="btn-continue" style="flex: 0 0 auto; display: inline-block; padding: 15px 30px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; background: var(--color-brown-red); color: #fff; text-decoration: none;" onclick="document.getElementById('closeCartBtn')?.click();">Continua lo Shopping</a>
         </div>
@@ -235,7 +232,7 @@
         </div>
         <div id="wishlist-empty-message" style="display:none; text-align: center; padding: 60px 20px; flex: 1; flex-direction: column; align-items: center; justify-content: center;">
             <svg fill="#000000" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" width="5rem" style="margin-bottom: 25px; opacity: 0.5;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>broken-heart</title> <path d="M23.304 1.591c-2.089-0.004-4.219 0.839-5.893 2.693l2.322 9.057-2.086 0.002 2.205 8.242-7.283-11.754 3.122 0.335-3.056-7.215c-5.121-3.042-12.339-0.432-12.105 6.916 0.275 8.638 11.93 11.519 15.438 20.693 3.705-9.175 15.678-11.502 15.391-20.693-0.16-5.119-4.031-8.27-8.055-8.277v0z"></path> </g></svg>
-            <h4 style="font-family: var(--font-primary), 'Philosopher', serif; font-size: 1.6rem; color: #000; margin-bottom: 15px;">La lista dei desideri &egrave; vuota</h4>
+            <h4 style="font-family: 'Philosopher', serif; font-size: 1.6rem; color: #000; margin-bottom: 15px;">La lista dei desideri &egrave; vuota</h4>
             <p style="margin: 0 0 30px; color: #666; font-size: 1rem; max-width: 300px; line-height: 1.5;">Ogni profumo &egrave; un ricordo in attesa di essere vissuto.</p>
             <a href="${pageContext.request.contextPath}/catalogo" class="btn-continue" style="flex: 0 0 auto; display: inline-block; padding: 15px 30px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; background: var(--color-brown-red); color: #fff; text-decoration: none; border:none; cursor:pointer;" onclick="document.getElementById('closeWishlistBtn')?.click();">Continua lo Shopping</a>
         </div>
