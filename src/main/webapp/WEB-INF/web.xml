@@ -17,5 +17,23 @@
       <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
 
+  <!-- Forza l'utilizzo di HTTPS per tutta l'applicazione -->
+  <security-constraint>
+      <web-resource-collection>
+          <web-resource-name>Tutta l'applicazione</web-resource-name>
+          <url-pattern>/*</url-pattern>
+      </web-resource-collection>
+      <user-data-constraint>
+          <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+      </user-data-constraint>
+  </security-constraint>
+
+  <!-- Configura il cookie di sessione (JSESSIONID) affinché viaggia solo su HTTPS -->
+  <session-config>
+      <cookie-config>
+          <secure>true</secure>
+      </cookie-config>
+  </session-config>
+
 </web-app>
 
