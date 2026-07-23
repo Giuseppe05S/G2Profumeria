@@ -190,8 +190,10 @@ window.removeClientWishlistItemById = async idProfumo => {
         
         try {
             const data = JSON.parse(text);
-            if (data.error) throw new Error(data.error);
-        } catch(e) {}
+            if (data.error) { alert(data.error); return; }
+        } catch(e) {
+
+        }
         
         const container = document.getElementById('wishlistItemsContainer');
         if (container) {
@@ -308,11 +310,9 @@ document.addEventListener('click', async e => {
             
             try {
                 const data = JSON.parse(text);
-                if (data.error) throw new Error(data.error);
+                if (data.error) { alert(data.error); return; }
             } catch(e) {
-                if (e.message !== "Unexpected token '<', \"<div id=\"wi\"... is not valid JSON" && !e.message.includes("Unexpected token")) {
-                    throw e;
-                }
+
             }
             
             const container = document.getElementById('wishlistItemsContainer');
