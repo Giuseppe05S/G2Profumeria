@@ -148,6 +148,9 @@ public class OrdineDAO {
                         psVoce.setInt(2, voce.getIdFormato());
                         psVoce.setInt(3, voce.getQuantita());
                         psVoce.setDouble(4, voce.getPrezzoUnitario());
+                        /*questo metodo permette di aggiungere tutte comprimere tutte le insert
+                        * in un unico blocco, per evitare di inviare più insert, le carichiamo
+                        * prima tutte e poi le eseguiamo con executeBatch*/
                         psVoce.addBatch();
                     }
                     psVoce.executeBatch();

@@ -240,7 +240,7 @@
     
     <div class="cart-footer" id="wishlistFooter" style="text-align: center; padding: 20px; display: none;">
         <p style="margin: 10px 0 20px; color: #555; font-size: 1rem; font-family: 'Philosopher', serif;">Ogni profumo &egrave; un ricordo in attesa di essere vissuto.</p>
-        <button class="btn-checkout" style="width: 100%;" onclick="document.getElementById('closeWishlistBtn').click();">Continua lo Shopping</button>
+        <a href="${pageContext.request.contextPath}/catalogo" style="width: 100%; display: block; box-sizing: border-box; text-align: center; padding: 15px 30px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; background: var(--color-brown-red); color: #fff; text-decoration: none; border:none; cursor:pointer; font-weight: 600;" onclick="document.getElementById('closeWishlistBtn').click();">Continua lo Shopping</a>
     </div>
 </div>
 <script>
