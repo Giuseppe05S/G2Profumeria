@@ -15,7 +15,7 @@ import model.bean.ProfumiereBean;
 import model.bean.FormatoProdottoBean;
 
 public class ProfumoDAO {
-    
+    /*La variabile salva la nota olfattiva principale, quella mostrata in alto a sinistra nella card*/
     private static final String FAM_PRINCIPALE_SUBQUERY = "(SELECT a.famiglia_olfattiva FROM profumi_accordi pa JOIN accordi a ON pa.id_accordo = a.id WHERE pa.id_profumo = p.id_profumo ORDER BY pa.intensita DESC LIMIT 1) AS famigliaPrincipale";
 
     private ProfumoBean mappaRisultato(ResultSet risultato) throws SQLException {
@@ -635,7 +635,7 @@ public class ProfumoDAO {
 
     public void doDelete(String idProfumo) {
         try (Connection con = ConPool.getConnection()) {
-            // Eliminiamo anche le dipendenze nella tabella ponte (opzionale, ma sicuro se DB non ha cascade)
+            // Eliminiamo anche le dipendenze nella tabella ponte
             PreparedStatement psNotes = con.prepareStatement("DELETE FROM profumi_note WHERE id_profumo=?");
             psNotes.setString(1, idProfumo);
             psNotes.executeUpdate();
