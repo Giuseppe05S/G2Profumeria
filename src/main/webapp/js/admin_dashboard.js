@@ -23,6 +23,13 @@ const adminConfig = {
             { key: "genere", label: "Genere", type: "select", options: ["Uomo", "Donna", "Unisex", "Neutro"] },
             { key: "concentrazione", label: "Concentrazione", type: "text" },
             { key: "collezione", label: "Collezione", type: "text" },
+            { key: "formati", label: "Formati", type: "custom", render: function(row) {
+                if (!row.formati || row.formati.length === 0) return '-';
+                return row.formati.map(f => {
+                    let priceHtml = f.prezzoScontato > 0 ? `<del>&euro;${f.prezzo.toFixed(2)}</del> <strong style="color:var(--color-brown-red);">&euro;${f.prezzoScontato.toFixed(2)}</strong>` : `&euro;${f.prezzo.toFixed(2)}`;
+                    return `<span style="white-space: nowrap;"><b>${f.formatoMl}ml</b> - ${priceHtml}</span>`;
+                }).join('<br>');
+            }},
             { key: "fotoPrincipale", label: "Foto Principale", type: "text" },
             { key: "descrizione", label: "Descrizione", type: "text", hidden: true },
             { key: "mediaVoti", label: "Media Voti", type: "number" },
@@ -265,8 +272,10 @@ function renderTable(searchTerm = "") {
                 const td = document.createElement('td');
                 let cellValue = row[field.key];
                 
-                // Formattazione speciale se è una FK (Mostriamo il nome invece dell'ID se possibile)
-                if (field.type === 'fk' && adminConfig[field.fkEntity]) {
+                // Formattazione speciale
+                if (field.type === 'custom' && typeof field.render === 'function') {
+                    cellValue = field.render(row);
+                } else if (field.type === 'fk' && adminConfig[field.fkEntity]) {
                     const relatedEntityConfig = adminConfig[field.fkEntity];
                     const fkData = currentFkData[relatedEntityConfig.endpoint];
                     if (fkData) {
@@ -286,9 +295,12 @@ function renderTable(searchTerm = "") {
         
         if (config.canEdit) {
             const tdAzioni = document.createElement('td');
-            tdAzioni.innerHTML = 
-                '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" style="margin-right: 10px; font-size: 1.1em; text-decoration: none;" title="Modifica"><i class="fa-solid fa-pencil" style="color: #a22c29 !important;"></i></a> ' +
-                '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" style="font-size: 1.1em; text-decoration: none;" title="Elimina" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');"><i class="fa-solid fa-trash" style="color: #a22c29 !important;"></i></a>';
+            let actionsHtml = '<a href="' + contextPath + config.servletPath + '?azione=modifica&id=' + row[config.primaryKey] + '" style="margin-right: 10px; font-size: 1.1em; text-decoration: none;" title="Modifica"><i class="fa-solid fa-pencil" style="color: #a22c29 !important;"></i></a> ';
+            if (currentEntityKey === 'ordini') {
+                actionsHtml += '<a href="javascript:void(0)" onclick="viewOrdineVoci(' + row[config.primaryKey] + ')" style="margin-right: 10px; font-size: 1.1em; text-decoration: none;" title="Vedi Voci Ordine"><i class="fa-solid fa-eye" style="color: #a22c29 !important;"></i></a> ';
+            }
+            actionsHtml += '<a href="' + contextPath + config.servletPath + '?azione=elimina&id=' + row[config.primaryKey] + '" style="font-size: 1.1em; text-decoration: none;" title="Elimina" onclick="return confirm(\'Sei sicuro di voler eliminare questo record?\');"><i class="fa-solid fa-trash" style="color: #a22c29 !important;"></i></a>';
+            tdAzioni.innerHTML = actionsHtml;
             tr.appendChild(tdAzioni);
         }
         
@@ -339,3 +351,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Funzioni Globali per Azioni Custom
+window.viewOrdineVoci = function(idOrdine) {
+    const ordine = currentData.find(o => String(o.id) === String(idOrdine));
+    if (!ordine || !ordine.voci || ordine.voci.length === 0) {
+        CustomModal.show({title: 'Voci Ordine', text: 'Nessuna voce trovata per questo ordine.', icon: 'info'});
+        return;
+    }
+    
+    let html = `<table class="table table-striped text-start" style="width:100%; margin-top:15px; font-size: 0.9em;">
+            <thead><tr><th>Profumo</th><th>Formato</th><th>Q.tà</th><th>Prezzo</th></tr></thead>
+            <tbody>`;
+            
+    ordine.voci.forEach(v => {
+        html += `<tr>
+            <td>${v.nomeProfumo}</td>
+            <td>${v.formatoMl} ml</td>
+            <td>${v.quantita}</td>
+            <td>&euro; ${v.prezzoUnitario.toFixed(2)}</td>
+        </tr>`;
+    });
+    
+    html += `</tbody></table>`;
+    
+    CustomModal.show({
+        title: 'Dettaglio Ordine #' + idOrdine,
+        html: html,
+        confirmButtonText: 'Chiudi'
+    });
+};

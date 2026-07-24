@@ -53,4 +53,42 @@ public class FormatoProdottoDAO {
             throw new RuntimeException("Errore durante l'aggiornamento dello stock", e);
         }
     }
+
+    public void doUpdate(FormatoProdottoBean f) {
+        String sql = "UPDATE formati_prodotto SET prezzo = ?, prezzo_scontato = ?, quantita_magazzino = ? WHERE id = ?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setDouble(1, f.getPrezzo());
+            if (f.getPrezzoScontato() > 0) {
+                dichiarazione.setDouble(2, f.getPrezzoScontato());
+            } else {
+                dichiarazione.setNull(2, java.sql.Types.DECIMAL);
+            }
+            dichiarazione.setInt(3, f.getQuantitaMagazzino());
+            dichiarazione.setInt(4, f.getId());
+            dichiarazione.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore aggiornamento formato", e);
+        }
+    }
+    public void doSave(FormatoProdottoBean f) {
+        String sql = "INSERT INTO formati_prodotto (id_profumo, sku, formato_ml, prezzo, prezzo_scontato, quantita_magazzino, attivo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setString(1, f.getIdProfumo());
+            dichiarazione.setString(2, f.getSku());
+            dichiarazione.setInt(3, f.getFormatoMl());
+            dichiarazione.setDouble(4, f.getPrezzo());
+            if (f.getPrezzoScontato() != null && f.getPrezzoScontato() > 0) {
+                dichiarazione.setDouble(5, f.getPrezzoScontato());
+            } else {
+                dichiarazione.setNull(5, java.sql.Types.DECIMAL);
+            }
+            dichiarazione.setInt(6, f.getQuantitaMagazzino());
+            dichiarazione.setBoolean(7, f.isAttivo());
+            dichiarazione.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore inserimento nuovo formato", e);
+        }
+    }
 }

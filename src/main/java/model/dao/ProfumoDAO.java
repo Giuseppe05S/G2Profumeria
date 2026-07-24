@@ -44,12 +44,28 @@ public class ProfumoDAO {
 
     public List<ProfumoBean> doRetrieveAll() {
         List<ProfumoBean> lista = new ArrayList<>();
-        String sql = "SELECT p.*, " + FAM_PRINCIPALE_SUBQUERY + " FROM profumi p LIMIT 100";
+        String sql = "SELECT p.*, b.nome as brand_name, " + FAM_PRINCIPALE_SUBQUERY + " FROM profumi p LEFT JOIN brand b ON p.id_marchio = b.id LIMIT 100";
         try (Connection connessione = ConPool.getConnection();
              PreparedStatement dichiarazione = connessione.prepareStatement(sql);
              ResultSet risultato = dichiarazione.executeQuery()) {
+             
+            FormatoProdottoDAO fDao = new FormatoProdottoDAO();
             while (risultato.next()) {
-                lista.add(mappaRisultato(risultato));
+                ProfumoBean bean = mappaRisultato(risultato);
+                bean.setNomeBrand(risultato.getString("brand_name"));
+                
+                List<FormatoProdottoBean> formati = fDao.doRetrieveByProfumo(bean.getIdProfumo());
+                bean.setFormati(formati);
+                
+                if (formati != null && !formati.isEmpty()) {
+                    FormatoProdottoBean def = bean.getDefaultFormato();
+                    if (def != null) {
+                        bean.setPrezzoMinimo(def.getPrezzo());
+                        bean.setPrezzoScontato(def.getPrezzoScontato());
+                        bean.setFormatoMl(def.getFormatoMl());
+                    }
+                }
+                lista.add(bean);
             }
         } catch (SQLException e) {
             throw new RuntimeException("Errore recupero profumi", e);

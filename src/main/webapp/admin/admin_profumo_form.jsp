@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_dashboard.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin_form.css">
 </head>
-<body style="background-color: var(--bg-neutral, #f8f9fa); font-family: var(--font-body, sans-serif); padding-bottom: 40px;">
+<body class="admin-form-body">
     <div class="form-container">
         <h2><%= isEdit ? "Modifica Profumo: " + p.getNome() : "Aggiungi Nuovo Profumo" %></h2>
         <form action="${pageContext.request.contextPath}/admin/GestioneProfumoServlet" method="POST">
@@ -28,10 +28,10 @@
 
             <div class="form-group">
                 <label>Nome</label>
-                <input type="text" name="nome" class="form-control" style="margin-bottom: 15px;" required value="<%= isEdit && p.getNome() != null ? p.getNome().replace("\"", "&quot;") : "" %>">
+                <input type="text" name="nome" class="form-control" required value="<%= isEdit && p.getNome() != null ? p.getNome().replace("\"", "&quot;") : "" %>">
 
                 <label>Brand</label>
-                <select name="idMarchio" class="form-control" style="margin-bottom: 15px;" required>
+                <select name="idMarchio" class="form-control" required>
                     <option value="">Seleziona un Brand</option>
                     <% if (brands != null) {
                         for(BrandBean b : brands) { 
@@ -70,7 +70,73 @@
             <input type="hidden" name="mediaVoti" value="<%= isEdit ? p.getMediaVoti() : 0 %>">
             <input type="hidden" name="numeroVoti" value="<%= isEdit ? p.getNumeroVoti() : 0 %>">
 
-            <div style="margin-top: 30px;">
+            <%
+                List<model.bean.FormatoProdottoBean> formati = (List<model.bean.FormatoProdottoBean>) request.getAttribute("formati");
+                if (formati != null && !formati.isEmpty()) {
+            %>
+                <hr class="form-divider">
+                <h3 class="section-title">Gestione Prezzi Formati e Magazzino</h3>
+                <% for(model.bean.FormatoProdottoBean f : formati) { %>
+                    <div class="formato-row-existing">
+                        <strong class="formato-row-title">Formato: <%= f.getFormatoMl() %> ml (SKU: <%= f.getSku() %>)</strong>
+                        <div class="formato-flex-container">
+                            <div class="formato-flex-item">
+                                <label class="formato-label">Prezzo (&euro;)</label>
+                                <input type="number" step="0.01" name="prezzo_<%= f.getId() %>" value="<%= f.getPrezzo() %>" class="form-control" required>
+                            </div>
+                            <div class="formato-flex-item">
+                                <label class="formato-label">Prezzo Scontato (&euro;)</label>
+                                <input type="number" step="0.01" name="sconto_<%= f.getId() %>" value="<%= (f.getPrezzoScontato() != null && f.getPrezzoScontato() > 0) ? f.getPrezzoScontato() : "" %>" class="form-control">
+                            </div>
+                            <div class="formato-flex-item">
+                                <label class="formato-label">Qtà. Magazzino</label>
+                                <input type="number" name="qta_<%= f.getId() %>" value="<%= f.getQuantitaMagazzino() %>" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            <% } %>
+            
+            <hr class="form-divider">
+            <h3 class="section-title">Aggiungi Nuovi Formati</h3>
+            <div id="new-formati-container">
+                <div class="new-formato-row">
+                    <div class="new-formato-flex">
+                        <div class="new-formato-item" style="min-width: 80px;">
+                            <label class="formato-label">Formato (ml)</label>
+                            <input type="number" name="new_formatoMl" class="form-control" placeholder="es. 50">
+                        </div>
+                        <div class="new-formato-item">
+                            <label class="formato-label">Prezzo (&euro;)</label>
+                            <input type="number" step="0.01" name="new_prezzo" class="form-control">
+                        </div>
+                        <div class="new-formato-item">
+                            <label class="formato-label">Scontato (&euro;)</label>
+                            <input type="number" step="0.01" name="new_sconto" class="form-control">
+                        </div>
+                        <div class="new-formato-item">
+                            <label class="formato-label">Qtà</label>
+                            <input type="number" name="new_qta" class="form-control" placeholder="es. 10">
+                        </div>
+                        <div class="new-formato-item">
+                            <label class="formato-label">SKU (Opzionale)</label>
+                            <input type="text" name="new_sku" class="form-control" placeholder="es. PR-50-ABC">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addFormatoRow()">+ Aggiungi un altro formato</button>
+            
+            <script>
+            function addFormatoRow() {
+                const container = document.getElementById('new-formati-container');
+                const row = document.querySelector('.new-formato-row').cloneNode(true);
+                row.querySelectorAll('input').forEach(input => input.value = '');
+                container.appendChild(row);
+            }
+            </script>
+
+            <div class="form-actions">
                 <button type="submit" class="btn-submit">Salva Profumo</button>
                 <a href="${pageContext.request.contextPath}/admin/admin_dashboard.jsp" class="btn-cancel">Annulla</a>
             </div>
