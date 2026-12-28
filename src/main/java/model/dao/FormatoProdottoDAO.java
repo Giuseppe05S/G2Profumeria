@@ -41,6 +41,36 @@ public class FormatoProdottoDAO {
         return lista;
     }
 
+    public FormatoProdottoBean doRetrieveById(int idFormato) {
+        String sql = "SELECT * FROM formati_prodotto WHERE id = ?";
+        try (Connection connessione = ConPool.getConnection();
+             PreparedStatement dichiarazione = connessione.prepareStatement(sql)) {
+            dichiarazione.setInt(1, idFormato);
+            try (ResultSet risultato = dichiarazione.executeQuery()) {
+                if (risultato.next()) {
+                    FormatoProdottoBean bean = new FormatoProdottoBean();
+                    bean.setId(risultato.getInt("id"));
+                    bean.setIdProfumo(risultato.getString("id_profumo"));
+                    bean.setSku(risultato.getString("sku"));
+                    bean.setFormatoMl(risultato.getInt("formato_ml"));
+                    bean.setPrezzo(risultato.getDouble("prezzo"));
+
+                    double sconto = risultato.getDouble("prezzo_scontato");
+                    if (!risultato.wasNull()) {
+                        bean.setPrezzoScontato(sconto);
+                    }
+
+                    bean.setQuantitaMagazzino(risultato.getInt("quantita_magazzino"));
+                    bean.setAttivo(risultato.getBoolean("attivo"));
+                    return bean;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore recupero formato per id", e);
+        }
+        return null;
+    }
+
     public void decrementaStock(int idFormato, int quantita) {
         String sql = "UPDATE formati_prodotto SET quantita_magazzino = quantita_magazzino - ? WHERE id = ? AND quantita_magazzino >= ?";
         try (Connection connessione = ConPool.getConnection();
