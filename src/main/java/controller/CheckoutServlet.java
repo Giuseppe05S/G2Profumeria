@@ -102,6 +102,7 @@ public class CheckoutServlet extends HttpServlet {
 
         // Gestione Indirizzo
         int idIndirizzo = -1;
+        IndirizzoUtenteBean nuovoIndirizzo = null;
         String idIndirizzoScelto = request.getParameter("id_indirizzo");
         IndirizzoUtenteDAO indirizzoDAO = new IndirizzoUtenteDAO();
         
@@ -129,21 +130,12 @@ public class CheckoutServlet extends HttpServlet {
                 return;
             }
 
-            IndirizzoUtenteBean indirizzo = new IndirizzoUtenteBean();
-            indirizzo.setIdUtente(utente.getId());
-            indirizzo.setVia(via);
-            indirizzo.setCitta(citta);
-            indirizzo.setCap(cap);
-            indirizzo.setPaese(paese);
-            
-            List<IndirizzoUtenteBean> existings = indirizzoDAO.doRetrieveByUtente(utente.getId());
-            if (existings == null || existings.isEmpty()) {
-                indirizzo.setPredefinito(true);
-            } else {
-                indirizzo.setPredefinito(false);
-            }
-            
-            idIndirizzo = indirizzoDAO.doSave(indirizzo);
+            nuovoIndirizzo = new IndirizzoUtenteBean();
+            nuovoIndirizzo.setIdUtente(utente.getId());
+            nuovoIndirizzo.setVia(via);
+            nuovoIndirizzo.setCitta(citta);
+            nuovoIndirizzo.setCap(cap);
+            nuovoIndirizzo.setPaese(paese);
         }
 
         // Validazione Carta di Credito
@@ -211,6 +203,22 @@ public class CheckoutServlet extends HttpServlet {
                 vo.setPrezzoUnitario(voce.getPrezzo());
                 vociOrdine.add(vo);
             }
+        }
+
+        if (vociOrdine.isEmpty()) {
+            response.sendRedirect(request.getContextPath() + "/carrello");
+            return;
+        }
+
+        // Salva il nuovo indirizzo solo dopo che tutte le validazioni (carta e giacenze) hanno avuto successo
+        if (nuovoIndirizzo != null) {
+            List<IndirizzoUtenteBean> existings = indirizzoDAO.doRetrieveByUtente(utente.getId());
+            if (existings == null || existings.isEmpty()) {
+                nuovoIndirizzo.setPredefinito(true);
+            } else {
+                nuovoIndirizzo.setPredefinito(false);
+            }
+            idIndirizzo = indirizzoDAO.doSave(nuovoIndirizzo);
         }
 
         double costoSpedizione = (subtotale >= 50.0) ? 0.0 : 5.90;

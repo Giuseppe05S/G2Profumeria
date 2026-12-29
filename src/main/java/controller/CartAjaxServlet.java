@@ -8,9 +8,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import model.bean.CarrelloBean;
+import model.bean.FormatoProdottoBean;
 import model.bean.UtenteBean;
 import model.bean.VoceCarrelloBean;
 import model.dao.CarrelloDAO;
+import model.dao.FormatoProdottoDAO;
 
 
 import java.io.IOException;
@@ -18,6 +20,7 @@ import java.io.IOException;
 @WebServlet("/cart-ajax")
 public class CartAjaxServlet extends HttpServlet {
     private CarrelloDAO carrelloDAO = new CarrelloDAO();
+    private FormatoProdottoDAO formatoProdottoDAO = new FormatoProdottoDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -59,7 +62,43 @@ public class CartAjaxServlet extends HttpServlet {
                 }
                 
                 int quantita = 1;
-                if(qtyStr != null) quantita = Integer.parseInt(qtyStr);
+                if (qtyStr != null && !qtyStr.trim().isEmpty()) {
+                    quantita = Integer.parseInt(qtyStr.trim());
+                }
+
+                if (quantita <= 0) {
+                    response.setContentType("application/json");
+                    org.json.simple.JSONObject err = new org.json.simple.JSONObject();
+                    err.put("error", "Quantità non valida: deve essere maggiore di zero.");
+                    response.getWriter().print(err.toJSONString());
+                    return;
+                }
+
+                FormatoProdottoBean formato = formatoProdottoDAO.doRetrieveById(idFormato);
+                if (formato == null) {
+                    response.setContentType("application/json");
+                    org.json.simple.JSONObject err = new org.json.simple.JSONObject();
+                    err.put("error", "Formato prodotto non trovato.");
+                    response.getWriter().print(err.toJSONString());
+                    return;
+                }
+
+                int stockDisponibile = formato.getQuantitaMagazzino();
+                int qtyInCarrello = 0;
+                for (VoceCarrelloBean voceEsistente : carrello.getVoci()) {
+                    if (voceEsistente.getIdFormato() == idFormato) {
+                        qtyInCarrello = voceEsistente.getQuantita();
+                        break;
+                    }
+                }
+
+                if (quantita > stockDisponibile || (qtyInCarrello + quantita) > stockDisponibile) {
+                    response.setContentType("application/json");
+                    org.json.simple.JSONObject err = new org.json.simple.JSONObject();
+                    err.put("error", "Quantità richiesta superiore alla giacenza disponibile (" + stockDisponibile + ").");
+                    response.getWriter().print(err.toJSONString());
+                    return;
+                }
                 
                 // Per il carrello DB
                 if (utente != null) {
@@ -86,12 +125,7 @@ public class CartAjaxServlet extends HttpServlet {
                         imgStr = "";
                     }
                     v.setImmagine(imgStr);
-                    String stockStr = request.getParameter("stock");
-                    int s = 99;
-                    if (stockStr != null && !stockStr.isEmpty() && !"undefined".equals(stockStr)) {
-                        s = Integer.parseInt(stockStr);
-                    }
-                    v.setStock(s);
+                    v.setStock(stockDisponibile);
                     String priceStr = request.getParameter("price");
                     double p = 0;
                     if (priceStr != null && !priceStr.isEmpty() && !"undefined".equals(priceStr)) {
